@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://streetdare.com/img/og.png">
 <meta name="theme-color" content="#fbf8ef">
 <link rel="preload" href="../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/style.css?v=20261129">
 <script src="../js/night.js"></script>
 </head>
 <body class="scanpage">
@@ -132,8 +132,45 @@
         <a class="btn" id="newBtn2" href="/?home=1#join"></a>
       </div>
     </section>
+    <!-- ===== INTRO 1: whose shirt this is (new 29 Nov 2026) ===== -->
+    <section class="play intro" id="v-hi" hidden>
+      <div class="ibar"><span></span><div class="idots" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
+      <svg class="istar" viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" transform="translate(2 2) scale(.96)" d="M16.38 99.33C14.01 98.73 12.62 96.57 12.24 92.89C11.86 89.30 12.26 85.23 13.59 79.13C14.80 73.58 14.96 72.84 14.89 72.78C14.86 72.74 14.33 72.49 13.72 72.22C7.42 69.40 3.03 66.02 1.12 62.52C-0.15 60.20 -0.28 57.25 0.77 54.60C2.29 50.78 5.34 47.26 10.07 43.87C12.96 41.80 17.30 39.44 23.13 36.76C24.58 36.09 25.82 35.49 25.88 35.43C25.94 35.37 26.17 34.76 26.39 34.07C27.77 29.87 30.64 22.38 32.58 17.95C37.56 6.57 41.10 1.81 45.45 0.67C46.25 0.47 47.85 0.48 48.75 0.71C51.07 1.30 53.21 2.62 55.60 4.94C58.84 8.10 61.50 11.90 65.83 19.61C66.64 21.05 67.36 22.25 67.42 22.28C67.48 22.30 68.52 22.13 69.73 21.89C80.86 19.71 87.67 19.37 92.71 20.73C95.15 21.39 97.25 22.63 98.42 24.12C98.98 24.81 99.56 26.01 99.77 26.87C100.01 27.84 99.99 29.57 99.72 30.84C99.06 34.00 96.89 37.81 93.25 42.18C91.40 44.40 85.59 50.11 82.69 52.56L82.41 52.79L84.09 56.72C86.56 62.49 88.75 67.82 89.79 70.61C92.34 77.42 93.52 82.84 93.20 86.22C92.85 89.89 91.25 92.40 88.34 93.81C85.28 95.30 81.36 95.41 75.48 94.19C69.75 93.00 62.40 90.72 51.92 86.87C46.61 84.92 44.53 84.20 44.43 84.27C44.37 84.30 43.71 84.79 42.96 85.36C35.23 91.21 28.75 95.44 24.25 97.60C22.64 98.37 21.62 98.76 20.25 99.14C19.09 99.46 17.24 99.55 16.38 99.33ZM21.69 93.91C23.55 93.29 26.55 91.55 30.42 88.83C33.43 86.73 39.19 82.34 39.11 82.21C39.09 82.16 38.69 82.00 38.22 81.83C37.76 81.67 36.10 81.08 34.53 80.52C30.26 79.01 26.40 77.56 23.06 76.21C21.42 75.54 20.03 75.00 19.99 75.00C19.83 75.00 18.22 81.78 17.86 83.97C17.39 86.76 17.28 89.92 17.59 91.44C18.10 93.93 19.37 94.69 21.69 93.91ZM83.29 88.91C85.70 88.61 86.79 87.39 87.04 84.69C87.33 81.75 86.21 76.70 84.02 70.97C81.41 64.17 78.29 56.72 78.05 56.72C77.99 56.72 77.06 57.47 76.00 58.40C74.93 59.32 73.72 60.36 73.32 60.70C72.91 61.04 71.70 62.08 70.62 63.01C66.29 66.73 58.00 73.52 51.93 78.31C50.67 79.32 49.63 80.16 49.62 80.19C49.61 80.26 59.17 83.40 62.57 84.44C72.37 87.46 76.04 88.36 80.95 88.95C81.56 89.02 82.52 89.01 83.29 88.91ZM44.75 77.84C46.81 76.19 49.82 73.73 51.92 71.99C54.15 70.14 55.36 69.14 57.01 67.80C57.24 67.61 58.69 66.44 60.22 65.21C65.57 60.90 68.38 58.52 73.54 53.95C75.67 52.06 76.01 51.73 75.95 51.55C75.81 51.11 72.34 43.80 70.82 40.74C69.11 37.31 66.67 32.67 65.33 30.32C64.88 29.53 64.42 28.70 64.31 28.48C64.18 28.22 64.04 28.07 63.92 28.07C63.46 28.07 58.34 29.31 55.71 30.05C49.03 31.94 41.75 34.35 35.36 36.79C32.29 37.96 30.87 38.53 30.74 38.66C30.68 38.72 29.96 40.78 29.14 43.23C27.59 47.90 27.39 48.51 26.59 51.10C25.61 54.26 25.43 54.84 24.63 57.63C22.45 65.16 21.34 69.31 21.46 69.43C21.61 69.57 26.13 71.48 29.03 72.63C32.19 73.88 34.04 74.58 38.15 76.05C43.17 77.86 44.00 78.15 44.18 78.16C44.27 78.16 44.53 78.02 44.75 77.84ZM17.14 63.77C18.52 58.31 19.99 53.39 22.60 45.45C23.27 43.43 23.80 41.76 23.78 41.75C23.73 41.70 18.97 44.06 17.85 44.69C14.26 46.72 11.94 48.39 9.76 50.52C7.98 52.26 6.75 53.98 6.23 55.46C5.94 56.29 5.88 57.62 6.09 58.35C6.72 60.53 8.99 62.82 12.72 65.05C13.79 65.68 16.17 66.94 16.26 66.91C16.31 66.89 16.70 65.48 17.14 63.77ZM82.82 45.38C87.88 40.24 91.14 35.69 92.40 32.02C92.71 31.10 92.75 30.89 92.75 29.99C92.75 29.05 92.73 28.95 92.47 28.48C91.66 27.00 89.83 26.10 86.66 25.60C85.13 25.37 80.36 25.37 78.21 25.61C75.33 25.93 70.12 26.72 69.99 26.86C69.96 26.89 70.72 28.37 71.67 30.15C74.48 35.44 76.78 40.12 79.19 45.49C79.67 46.55 80.10 47.51 80.14 47.63L80.23 47.86L80.59 47.57C80.79 47.41 81.79 46.43 82.82 45.38ZM36.22 31.22C42.21 28.95 52.00 25.98 59.76 24.09L61.60 23.63L61.33 23.19C61.18 22.95 60.55 21.88 59.93 20.83C55.98 14.14 53.55 10.68 51.09 8.28C49.05 6.28 47.69 5.76 46.29 6.43C43.45 7.80 38.87 16.50 33.60 30.52C33.23 31.52 32.92 32.37 32.92 32.41C32.92 32.45 33.21 32.37 33.57 32.23C33.92 32.10 35.11 31.64 36.22 31.22Z"/></svg>
+      <h1 class="display" id="hiH"></h1>
+      <div class="ipic" id="hiPicBox"><img id="hiPic" alt="" hidden><b id="hiInit"></b></div>
+      <p class="sub" id="hiP"></p>
+      <div class="stack">
+        <button class="btn red" type="button" id="hiBtn"></button>
+        <button class="btn plain" type="button" id="hiSkip"></button>
+      </div>
+    </section>
+    <!-- ===== INTRO 2: why the shirt ===== -->
+    <section class="play intro" id="v-why" hidden>
+      <div class="ibar"><button class="iback" type="button" data-back="hi" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="iwho"><span class="imini"><img alt="" hidden><b></b></span><span class="iname"></span></div><div class="idots" aria-hidden="true"><i></i><i class="on"></i><i></i></div></div>
+      <h1 class="display left" id="whyH"></h1>
+      <p class="sub left" id="whyP"></p>
+      <div class="icount" id="whyCount" hidden><b id="whyN"></b><span id="whyNL"></span></div>
+      <div class="istack" id="whyPics" hidden></div>
+      <div class="stack"><button class="btn red" type="button" id="whyBtn"></button></div>
+    </section>
+    <!-- ===== INTRO 3: how it works, as a path ===== -->
+    <section class="play intro" id="v-how" hidden>
+      <div class="ibar"><button class="iback" type="button" data-back="why" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="iwho"><span class="imini"><img alt="" hidden><b></b></span><span class="iname"></span></div><div class="idots" aria-hidden="true"><i></i><i></i><i class="on"></i></div></div>
+      <h1 class="display left" id="howH"></h1>
+      <div class="ipath">
+        <svg class="iline" viewBox="0 0 292 372" aria-hidden="true"><defs><mask id="ipm" maskUnits="userSpaceOnUse" x="0" y="0" width="292" height="372"><path class="idraw" d="M232 118 C232 158 40 128 26 196 C16 282 168 272 190 278" pathLength="1"/></mask></defs><path class="idash" d="M232 118 C232 158 40 128 26 196 C16 282 168 272 190 278" mask="url(#ipm)"/><path class="ihead if3" d="M181 270l9 8-10 4"/><circle class="if2" cx="26" cy="196" r="6"/></svg>
+        <svg class="ifig f1 if1" viewBox="0 0 92 112" aria-hidden="true"><circle cx="50" cy="16" r="10"/><path d="M50 26v44M50 70l-14 34M50 70l14 34M50 40l-20 6M50 44l-16 10"/><rect class="red" x="16" y="34" width="15" height="23" rx="3"/></svg>
+        <div class="istep s1 if1"><div><i>1</i><b id="hS1"></b></div><span id="hS1p"></span></div>
+        <div class="istep s2 if2"><div><i>2</i><b id="hS2"></b></div><span id="hS2p"></span></div>
+        <svg class="ifig f3 if3" viewBox="0 0 118 140" aria-hidden="true"><g transform="translate(43 0) scale(.32)"><path class="red" d="M96.3 34.8 L94.9 33.4 L92.6 32.0 L83.2 28.4 L76.6 26.7 L69.9 25.4 L66.9 19.8 L64.2 15.2 L61.8 11.9 L59.9 9.6 L57.6 7.4 L55.3 5.7 L53.3 4.7 L50.8 4.2 L48.4 4.4 L45.8 5.4 L44.0 6.5 L41.2 9.2 L37.4 14.1 L33.1 20.8 L31.7 23.5 L31.2 24.0 L23.6 24.8 L17.3 26.0 L12.3 27.8 L9.1 29.3 L6.4 30.9 L3.8 33.4 L3.0 34.6 L2.4 36.0 L2.0 37.4 L2.0 40.2 L2.9 43.5 L4.8 47.3 L8.1 51.8 L16.4 60.3 L16.4 60.9 L14.6 66.5 L13.1 72.4 L10.9 83.2 L10.5 86.6 L10.5 88.7 L10.9 90.9 L11.8 92.9 L12.5 93.7 L14.0 94.7 L17.2 95.6 L21.8 95.6 L26.0 94.9 L30.9 93.6 L36.1 91.8 L45.6 87.7 L51.8 84.6 L52.3 84.6 L63.0 90.0 L68.6 92.5 L72.4 93.8 L76.7 94.8 L79.4 94.9 L81.1 94.6 L82.8 93.7 L84.2 92.0 L85.0 89.9 L85.4 87.9 L85.6 83.4 L85.4 80.2 L84.6 74.2 L82.3 63.2 L87.1 57.9 L91.3 52.9 L94.9 47.8 L96.7 44.6 L97.6 41.9 L97.9 38.9 L97.3 36.5Z"/></g><circle cx="30" cy="54" r="10"/><path d="M30 64v42M30 106l-12 32M30 106l12 32M30 76l28 12"/><circle cx="88" cy="54" r="10"/><path d="M88 64v42M88 106l-12 32M88 106l12 32M88 76l-28 12"/><circle class="red" cx="59" cy="88" r="4.5"/></svg>
+        <div class="istep s3 if3"><div><i>3</i><b id="hS3"></b></div><span id="hS3p"></span></div>
+      </div>
+      <div class="iagain"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></span><div><b id="hAgain"></b><small id="hAgainP"></small></div></div>
+      <div class="stack"><button class="btn red" type="button" id="howBtn"></button></div>
+    </section>
     <!-- ===== SPIN ===== -->
     <section class="play" id="v-spin" hidden>
+      <div class="ibar spinbar"><button class="iback" type="button" data-back="how" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
       <a class="kicker" id="mineLink" href="/me/" hidden style="display:block;margin-bottom:10px;color:var(--ink);text-decoration:underline"></a>
       <div class="who">
         <img class="ownerpic" id="ownerPic" alt="" hidden role="button" tabindex="0">
@@ -365,7 +402,7 @@
 <script src="../js/common.js"></script>
 <script src="../js/quests.js"></script>
 <script src="../js/shirts.js"></script>
-<script src="../js/play.js"></script>
+<script src="../js/play.js?v=20261129"></script>
 <script src="../js/wordfilter.js"></script>
 <script src="../js/memories.js"></script>
 <script src="../js/passbar.js"></script>

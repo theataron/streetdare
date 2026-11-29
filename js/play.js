@@ -1,5 +1,5 @@
 /* ===== STREETDARE - the page a shirt's QR code opens ===== */
-const VIEWS = ['spin','show','accept','confirm','done','bye','sent','thanks'];
+const VIEWS = ['hi','why','how','spin','show','accept','confirm','done','bye','sent','thanks'];
 let owner = SHIRTS[SHIRT.toLowerCase()] || null;
 const demo = !SHIRT || SHIRT === 'demo';
 let current = null, spinning = false, seen = [];
@@ -400,8 +400,82 @@ function byeBye(){ $('leaveBtn').hidden = true; $('igLocked').hidden = true; $('
 $('leaveBtn').onclick = () => (window.sdMem && sdMem.canSayBye()) ? sdMem.toGoodbye() : byeBye();
 $('igReveal').addEventListener('click', () => sbLog('ig_click'));
 
+/* ----- the three intro screens before the spin (29 Nov 2026): who this is, why the shirt, how it works ----- */
+const INTRO = {
+  en:{ hiH:'You just scanned {name}’s shirt', hiHAnon:'You just scanned a STREETDARE shirt', hiP1:'This is {name}.', hiP2:'Open-minded and really down to meet new people, so feel free to go up and say hi.',
+       hiBtn:'How?', skip:'Not your first time? Skip to the dares',
+       whyH:'{name} wants to do dares with strangers', whyHAnon:'They want to do dares with strangers', whyP:'That’s what the shirt is for. STREETDARE is a shirt with a game inside: you scan it, get a dare and do it together.',
+       nL:'dares done with strangers so far', done:'Dare done ✓', whyBtn:'How does it work?',
+       howH:'Here’s how it works', s1:'Spin a dare', s1p:'Right here on your phone.', s2:'Go up to {name}', s2Anon:'Go up to them', s2p:'Show them the dare on your screen.',
+       s3:'Do the dare together', s3p:'That’s it.', ag:'Don’t like the dare? Spin again.', agp:'As many times as you want. Either of you can always say no.', howBtn:'Spin a dare' },
+  es:{ hiH:'Acabas de escanear la camiseta de {name}', hiHAnon:'Acabas de escanear una camiseta STREETDARE', hiP1:'Te presentamos a {name}.', hiP2:'Mente abierta y con muchas ganas de conocer gente nueva, así que acércate sin miedo.',
+       hiBtn:'¿Cómo?', skip:'¿No es tu primera vez? Ir directo a los retos',
+       whyH:'{name} quiere hacer retos con desconocidos', whyHAnon:'Quiere hacer retos con desconocidos', whyP:'Para eso es la camiseta. STREETDARE es una camiseta con un juego dentro: la escaneas, te sale un reto y lo hacéis juntos.',
+       nL:'retos hechos con desconocidos', done:'Reto hecho ✓', whyBtn:'¿Cómo funciona?',
+       howH:'Así funciona', s1:'Saca un reto', s1p:'Aquí mismo, en tu móvil.', s2:'Acércate a {name}', s2Anon:'Acércate', s2p:'Enséñale el reto en tu pantalla.',
+       s3:'Haced el reto juntos', s3p:'Y ya está.', ag:'¿No te gusta el reto? Gira otra vez.', agp:'Todas las veces que quieras. Cualquiera de los dos puede decir que no.', howBtn:'Saca un reto' },
+  hu:{ hiH:'Most szkennelted be {name} pólóját', hiHAnon:'Most szkenneltél be egy STREETDARE pólót', hiP1:'Ő itt {name}.', hiP2:'Nyitott, és nagyon szívesen ismerkedik új emberekkel, úgyhogy nyugodtan menj oda hozzá.',
+       hiBtn:'Hogyan?', skip:'Nem először jársz itt? Ugorj a kihívásokhoz',
+       whyH:'{name} kihívásokat akar csinálni idegenekkel', whyHAnon:'Kihívásokat akar csinálni idegenekkel', whyP:'Ezért hordja a pólót. A STREETDARE egy póló, benne egy játékkal: beszkenneled, kapsz egy kihívást, és együtt megcsináljátok.',
+       nL:'kihívás idegenekkel eddig', done:'Kihívás kész ✓', whyBtn:'Hogy működik?',
+       howH:'Így működik', s1:'Pörgess egy kihívást', s1p:'Itt, a telefonodon.', s2:'Menj oda hozzá', s2Anon:'Menj oda hozzá', s2p:'Mutasd meg neki a kihívást a képernyődön.',
+       s3:'Csináljátok meg együtt', s3p:'Ennyi.', ag:'Nem tetszik a kihívás? Pörgess újra.', agp:'Ahányszor csak akarod. Bármelyikőtök mondhat nemet.', howBtn:'Pörgess egy kihívást' }
+};
+/* photos the wearer chose to show (profiles.dare_photos) and their done-dare count, from shirt_intro */
+let intro = { n: 0, photos: [] };
+const okPic = u => typeof u === 'string' && (/^https:\/\/[a-z0-9.-]+\.supabase\.co\//.test(u) || /^\/img\/[\w.-]+$/.test(u));
+const COUNT_MIN = 10;
+function paintIntro(){
+  const x = INTRO[LANG] || INTRO.en, named = !!(owner && owner.name), nm = who();
+  const f = k => x[k].replace('{name}', nm);
+  $('hiH').textContent = named ? f('hiH') : x.hiHAnon;
+  const p = $('hiP'); p.textContent = '';
+  if (named){ const b = document.createElement('b'); b.textContent = f('hiP1') + ' '; p.appendChild(b); }
+  p.appendChild(document.createTextNode(x.hiP2));
+  $('hiBtn').textContent = x.hiBtn; $('hiSkip').textContent = x.skip;
+  $('whyH').textContent = named ? f('whyH') : x.whyHAnon; $('whyP').textContent = x.whyP; $('whyBtn').textContent = x.whyBtn;
+  $('whyNL').textContent = x.nL; $('whyN').textContent = intro.n; $('whyCount').hidden = !(intro.n > COUNT_MIN);
+  $('howH').textContent = x.howH;
+  [['hS1','s1'],['hS1p','s1p'],['hS2p','s2p'],['hS3','s3'],['hS3p','s3p'],['hAgain','ag'],['hAgainP','agp'],['howBtn','howBtn']].forEach(([id, k]) => { $(id).textContent = x[k]; });
+  $('hS2').textContent = named ? f('s2') : x.s2Anon;
+  /* the wearer's photo: big on screen 1, small next to their name on 2 and 3 */
+  const src = owner && owner.photo, ok = okPic(src), init = (named ? nm.trim()[0] : '?').toUpperCase();
+  const big = $('hiPic'); big.hidden = !ok; if (ok){ big.src = src; big.alt = nm; } $('hiInit').hidden = ok; $('hiInit').textContent = init;
+  document.querySelectorAll('.iwho').forEach(w => {
+    const i = w.querySelector('img'), b = w.querySelector('b');
+    i.hidden = !ok; if (ok) i.src = src; b.hidden = ok; b.textContent = init;
+    w.querySelector('.iname').textContent = named ? nm : '';
+  });
+  paintPics(x);
+}
+function paintPics(x){
+  const box = $('whyPics'), list = intro.photos.filter(okPic).slice(0, 3);
+  box.hidden = !list.length; box.className = 'istack n' + list.length;
+  const POS = [['0px','26px','-7deg','l'],['86px','6px','4deg','r'],['170px','34px','-2deg','r']];
+  if (box.dataset.k === list.join('|') + LANG) return;
+  box.dataset.k = list.join('|') + LANG; box.textContent = '';
+  list.forEach((u, i) => {
+    const d = document.createElement('div'), im = document.createElement('img'), c = document.createElement('small'), ps = POS[i];
+    d.className = 'ph ' + ps[3]; d.style.cssText = 'left:' + ps[0] + ';top:' + ps[1] + ';--r:' + ps[2];
+    im.src = u; im.alt = ''; im.loading = 'lazy'; c.textContent = x.done;
+    d.appendChild(im); d.appendChild(c); box.appendChild(d);
+  });
+}
+async function loadIntro(){
+  if (demo || !SHIRT) return;
+  try{ const r = await sbGet('rpc/shirt_intro?p_id=' + encodeURIComponent(SHIRT.toLowerCase()));
+    if (r && r[0]){ intro = { n: Number(r[0].dares_done) || 0, photos: Array.isArray(r[0].photos) ? r[0].photos : [] }; paintIntro(); } }catch(e){}
+}
+$('hiBtn').onclick = () => show('why');
+$('hiSkip').onclick = () => show('spin');
+$('whyBtn').onclick = () => show('how');
+$('howBtn').onclick = () => { show('spin'); if (!current) spin(); };
+document.querySelectorAll('[data-back]').forEach(b => { b.onclick = () => show(b.dataset.back); });
+document.addEventListener('langchange', paintIntro);
+
 /* ----- the owner's photo next to their name ----- */
 function paintPhoto(){
+  paintIntro();
   const img = $('ownerPic'), src = owner && owner.photo;
   if (!src || !/^https:\/\/[a-z0-9.-]+\.supabase\.co\//.test(src)){ img.hidden = true; return; }
   img.src = src; img.alt = who(); img.hidden = false;
@@ -477,9 +551,10 @@ async function farCheck(){
   }catch(e){}
 }
 
-if (!restoreCur()) show('spin');
+if (!restoreCur()) show('hi');
 try{ if (!demo && !sessionStorage.getItem('sd_scan')){ sessionStorage.setItem('sd_scan','1'); track('scan'); sbLog('scan'); } }catch(e){}
 loadLiveDecks();
+loadIntro();
 checkMine();
 loadRecent();
 consentInit();
