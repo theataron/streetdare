@@ -41,6 +41,10 @@ function ago(ts){
   const h = Math.floor(m/60); if (h < 24) return h + t('hr'); return Math.floor(h/24) + t('day');
 }
 let wallData = null;
+/* the messages this phone posted, with the secret key that lets it delete them */
+function myWall(){ try{ return JSON.parse(localStorage.getItem('sd_wall_mine') || '[]'); }catch(e){ return []; } }
+function rememberWall(x){ try{ localStorage.setItem('sd_wall_mine', JSON.stringify([x, ...myWall()].slice(0, 30))); }catch(e){} }
+function forgetWall(key){ try{ localStorage.setItem('sd_wall_mine', JSON.stringify(myWall().filter(x => x.key !== key))); }catch(e){} }
 function paintWall(){
   const box = $('msgs'); box.textContent = '';
   if (!wallData) return;
@@ -49,6 +53,15 @@ function paintWall(){
     const s = document.createElement('small');
     if (m.ig){ const a = document.createElement('a'); a.href = 'https://instagram.com/' + encodeURIComponent(m.ig); a.target = '_blank'; a.rel = 'noopener'; a.textContent = '@' + m.ig; s.appendChild(a); s.appendChild(document.createTextNode(' · ')); }
     s.appendChild(document.createTextNode(ago(m.created) + ' · '));
+    const mine = myWall().find(x => x.text === m.text && Math.abs(x.created - m.created) < 120000);
+    if (mine){
+      /* your own message: delete it instead of reporting it */
+      const x = document.createElement('button'); x.className = 'rep'; x.textContent = t('wallDelete');
+      x.onclick = async () => { if (!confirm(t('wallDeleteQ'))) return; x.disabled = true;
+        try{ await api('deleteMessage', { key: mine.key }); forgetWall(mine.key); wallData = wallData.filter(w => w !== m); paintWall(); }
+        catch(e){ x.disabled = false; wallNote(t('wallErr'), 4000); } };
+      s.appendChild(x); d.appendChild(s); box.appendChild(d); return;
+    }
     const r = document.createElement('button'); r.className = 'rep'; r.textContent = t('wallReport');
     r.onclick = async () => { r.disabled = true; try{ await api('reportMessage', { created: m.created, text: m.text }); }catch(e){}
       d.textContent = t('wallReported'); d.classList.add('gone'); };
@@ -68,7 +81,7 @@ $('wallForm').addEventListener('submit', async e => {
   b.disabled = true; b.textContent = t('wallSending');
   const ig = ($('wallIg').value.trim().replace(/^@/,'').match(/^[\w.]{1,30}$/) || [''])[0];
   $('wallIg').value = ig ? '@' + ig : '';
-  try{ await api('postMessage', { text: v, ig }); ta.value = ''; await loadWall(); }
+  try{ const r = await api('postMessage', { text: v, ig }); if (r && r.key) rememberWall({ key: r.key, created: r.created, text: v }); ta.value = ''; await loadWall(); }
   catch(x){ wallNote(t('wallErr'), 4000); }
   b.disabled = false; b.textContent = t('wallSend');
 });

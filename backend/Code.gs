@@ -150,7 +150,7 @@ function sendLaunchEmail() {
 
 const TABS = {
   Waitlist: ['created', 'email', 'lang', 'source', 'shirt', 'country', 'launch_sent'],
-  Wall:     ['created', 'text', 'ig', 'lang', 'shirt', 'hidden', 'reports'],
+  Wall:     ['created', 'text', 'ig', 'lang', 'shirt', 'hidden', 'reports', 'key'],
   Events:   ['created', 'type', 'shirt', 'quest', 'lang']
 };
 
@@ -195,8 +195,20 @@ function doPost(e) {
       if (!text) return out({ ok: false, error: 'empty' });
       const ig = (String(d.ig || '').replace(/^@/, '').match(/^[\w.]{1,30}$/) || [''])[0];
       if (sdHurtful(text) || sdHurtful(ig)) return out({ ok: false, error: 'hurtful' });
-      tab('Wall').appendRow([now, text, ig, lang, shirt, '']);
-      return out({ ok: true, data: true });
+      /* a secret key goes back only to the phone that posted, so that phone (and nobody else) can delete it */
+      const key = Utilities.getUuid();
+      const wsh = tab('Wall'); if (wsh.getRange(1, 8).getValue() !== 'key') wsh.getRange(1, 8).setValue('key');
+      wsh.appendRow([now, text, ig, lang, shirt, '', '', key]);
+      return out({ ok: true, data: { key: key, created: now.getTime() } });
+    }
+    if (d.fn === 'deleteMessage') {
+      const key = String(d.key || '');
+      if (key.length < 20) return out({ ok: false, error: 'bad key' });
+      const sh = tab('Wall'), rows = sh.getDataRange().getValues();
+      for (let i = rows.length - 1; i >= 1; i--) {
+        if (String(rows[i][7]) === key) { sh.getRange(i + 1, 6).setValue('deleted by author'); return out({ ok: true, data: true }); }
+      }
+      return out({ ok: false, error: 'not found' });
     }
     if (d.fn === 'reportMessage') {
       const sh = tab('Wall'), rows = sh.getDataRange().getValues();
@@ -205,6 +217,14 @@ function doPost(e) {
           const n = (Number(rows[i][6]) || 0) + 1;
           sh.getRange(i + 1, 7).setValue(n);
           if (n >= 3 && !rows[i][5]) sh.getRange(i + 1, 6).setValue('reported');
+          /* every report lands in the inbox straight away */
+          try {
+            MailApp.sendEmail(REPLY_TO, 'Wall report (' + n + (n === 1 ? ' report' : ' reports') + '): ' + String(rows[i][1]).slice(0, 60),
+              'Someone reported this message on The Wall:\n\n"' + rows[i][1] + '"' + (rows[i][2] ? '\nInstagram: @' + rows[i][2] : '') +
+              '\n\nPosted: ' + rows[i][0] + '\nReports so far: ' + n + (n >= 3 ? ' (hidden automatically)' : ' (still visible; it hides itself at 3)') +
+              '\n\nTo hide it now, type anything into its "hidden" column in the Wall tab of the Sheet (row ' + (i + 1) + ').',
+              { name: SENDER_NAME });
+          } catch (err) {}
           break;
         }
       }

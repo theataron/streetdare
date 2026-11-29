@@ -1091,3 +1091,12 @@ div.savedares{padding-left:0}
   .if1{animation:iFade .45s ease-out .1s both}.if2{animation:iFade .45s ease-out 1s both}.if3{animation:iFade .45s ease-out 1.75s both}
 }
 @keyframes iDL{from{transform:translate(-110vw,-40px) rotate(-35deg)}to{transform:rotate(var(--r))}}
+/* scan page: the Shirtless Pass pitch for people out with their friends (30 Nov) */
+.passpitch{background:var(--card);border:2.5px solid var(--ink);border-radius:22px;padding:18px 16px;margin:22px 0 0;box-shadow:var(--sh);text-align:left}
+.passpitch h2{font-size:1.6rem;line-height:1.1;margin:0 0 8px}
+.passpitch .btn{margin-top:12px;font-size:1.25rem}
+.passirl{margin-top:14px;font-size:1rem;line-height:1.4;background:var(--blush);border-radius:14px;padding:12px 14px}
+.passirl b{color:var(--redt)}
+.textaron{margin:6px 0 4px;font-size:1.2rem}
+.irlbig{font-size:.98rem!important;color:var(--ink)!important;line-height:1.4;background:var(--blush);border-radius:14px;padding:12px 14px;margin-top:14px}
+.irlbig b{color:var(--redt)}

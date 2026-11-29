@@ -77,6 +77,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .pdare.row-item:first-child{border-top:0}
 .pdare.inactive{opacity:.5}
 .pdare .acts{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:.9rem}
+.skiprate{font-weight:800;color:var(--ink);white-space:nowrap}.skiprate.hi{color:#c40000}.skiprate.none{color:var(--mute);font-weight:600}.skiprate small{font-weight:600;color:var(--mute)}
 .stars-avg{font-weight:800;color:#b07d00;white-space:nowrap}.stars-avg.none{color:var(--mute);font-weight:600}.stars-avg small{font-weight:600;color:var(--mute)}
 .seatpick{display:flex;gap:6px;flex-wrap:wrap}
 .seatpick button{border:2px solid var(--ink);background:#fff;border-radius:12px;min-width:44px;padding:8px 10px;font-weight:800;cursor:pointer}
@@ -580,9 +581,19 @@ async function loadDares(){
   });
 }
 async function loadPassDares(){
-  const { data, error } = await sb.from('pass_dares').select('*').order('sort').order('id');
+  const [{ data, error }, { data: mem }, { data: plays }] = await Promise.all([
+    sb.from('pass_dares').select('*').order('sort').order('id'),
+    sb.from('night_members').select('skipped'),
+    sb.from('night_plays').select('dare_id')]);
   if (error) return toast('Error: ' + error.message);
-  $('dareTitle').textContent = data.length + ' dares · ' + data.filter(x => x.active).length + ' live';
+  /* skip rate per dare: skipped ÷ (skipped + done), counted over every Shirtless night */
+  const sk = {}, dn = {};
+  (mem || []).forEach(m => (m.skipped || []).forEach(id => { sk[id] = (sk[id] || 0) + 1; }));
+  (plays || []).forEach(p => { dn[p.dare_id] = (dn[p.dare_id] || 0) + 1; });
+  const skTot = Object.values(sk).reduce((a, b) => a + b, 0), dnTot = Object.values(dn).reduce((a, b) => a + b, 0);
+  const skipTag = id => { const a = sk[id] || 0, b = dn[id] || 0; if (!a && !b) return '<span class="skiprate none" title="Nobody got this dare yet">skip –</span>';
+    const r = Math.round(100 * a / (a + b)); return '<span class="skiprate' + (r >= 60 ? ' hi' : '') + '" title="' + a + ' skipped · ' + b + ' done">skip ' + r + '% <small>(' + a + '/' + (a + b) + ')</small></span>'; };
+  $('dareTitle').textContent = data.length + ' dares · ' + data.filter(x => x.active).length + ' live' + (skTot + dnTot ? ' · skipped ' + Math.round(100 * skTot / (skTot + dnTot)) + '% overall' : '');
   const ta = (n, v, ph) => '<textarea name="' + n + '" rows="2" maxlength="300"' + (ph ? ' placeholder="' + ph + '"' : '') + '>' + esc(v || '') + '</textarea>';
   const inp = (n, v) => '<input type="text" name="' + n + '" maxlength="60" value="' + esc(v || '') + '">';
   $('dareList').innerHTML = data.length ? data.map(r =>
@@ -593,7 +604,7 @@ async function loadPassDares(){
         '<label><input type="checkbox" name="needs_photo"' + (r.needs_photo ? ' checked' : '') + '> Needs a photo</label></div>' +
       '<div class="tri asks"' + (r.needs_answer ? '' : ' hidden') + '><div><div class="lbl">Answer label (EN)</div>' + inp('ask_en', r.ask_en) + '</div><div><div class="lbl">Etiqueta (ES)</div>' + inp('ask_es', r.ask_es) + '</div><div><div class="lbl">Címke (HU)</div>' + inp('ask_hu', r.ask_hu) + '</div></div>' +
       '<div class="tri"><div><div class="lbl">Group Feed line (EN)</div>' + ta('feed_en', r.feed_en) + '</div><div><div class="lbl">Línea del feed (ES)</div>' + ta('feed_es', r.feed_es) + '</div><div><div class="lbl">Feed sor (HU)</div>' + ta('feed_hu', r.feed_hu) + '</div></div>' +
-      '<div class="acts"><label><input type="checkbox" name="active"' + (r.active ? ' checked' : '') + '> Live</label>' +
+      '<div class="acts">' + skipTag(r.id) + '<label><input type="checkbox" name="active"' + (r.active ? ' checked' : '') + '> Live</label>' +
         '<button class="btn sm red" name="save" disabled>Save</button><button class="btn ghost sm" name="del">Delete</button></div>' +
     '</div>').join('') : '<p class="empty">No dares here yet. Add the first one above.</p>';
   $('dareList').querySelectorAll('.pdare').forEach(row => {

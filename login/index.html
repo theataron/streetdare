@@ -36,6 +36,8 @@
 /* night mode */
 html.night .auth input,html.night .modes{background:#2a2422;color:var(--ink)}
 html.night .modes button.on{background:var(--ink);color:#121012}
+#s-other .bigcode{font-family:'Courier New',Courier,monospace;font-size:2.6rem;font-weight:700;letter-spacing:.3em;text-align:center;background:var(--blush);border:2px dashed var(--red);border-radius:14px;padding:16px 10px;margin:8px 0 14px;-webkit-user-select:all;user-select:all}
+#s-other button#oHere{background:none;border:0;text-decoration:underline;color:var(--mute);font:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -67,6 +69,15 @@ html.night .modes button.on{background:var(--ink);color:#121012}
       <p class="small" style="margin-top:14px" id="legal"></p>
     </div>
 
+    <!-- the email's button was opened in a different browser (Gmail's own browser, or Safari while they
+         were in the home-screen app): logging in here would leave them logged out where they play,
+         which is why people "had to log in every time". Send them back with the code instead. -->
+    <div id="s-other" hidden>
+      <div class="bigcode" id="oCode"></div>
+      <button class="btn red" type="button" id="oCopy"></button>
+      <p class="small" style="margin-top:16px"><button id="oHere" type="button"></button></p>
+    </div>
+
     <!-- step 2: code -->
     <div id="s-code" hidden>
       <p class="sent" id="sentTo"></p>
@@ -91,23 +102,28 @@ const T = {
   en:{ h1:'Log in', sub:'Your shirt, your dares, your stats. No password needed.', h1Up:'Create your account', subUp:'Got a STREETDARE shirt? Make an account and claim it. No password to remember: we email you a code.', mLogin:'Log in', mSignup:'Create account', namePh:'Your first name', sendUp:'Create my account', legal:'By continuing you accept our <a href="/terms/">terms</a> and <a href="/privacy/">privacy policy</a>.', google:'Continue with Google', or:'or with your email', ph:'Your email', send:'Send me a code', sending:'Sending…',
        sentTo:'We sent a code to <b>{e}</b>. It can take a minute, and check your spam folder too.', codePh:'000000', verify:'Log in', verifying:'Checking…', resend:'Send a new code', resendIn:'New code in {s}s', other:'Use another email',
        badEmail:'That email doesn’t look right.', badCode:'That code didn’t work. Check it or ask for a new one.', wait:'Too many tries. Wait a minute and try again.', err:'Something went wrong. Try again.',
-       finish:'Enter your email to finish logging in.', h1Finish:'Almost in' },
+       finish:'Enter your email to finish logging in.', h1Finish:'Almost in',
+       otherH:'Go back to the page you came from', otherP:'This opened in a different browser than the one where you asked for the code. Go back there and type this code, so you stay logged in where you play:', oCopy:'Copy the code', oCopied:'Copied ✓ Now go back and paste it', oHere:'No, log me in on this browser instead' },
   es:{ h1:'Entrar', sub:'Tu camiseta, tus retos, tus estadísticas. Sin contraseña.', h1Up:'Crea tu cuenta', subUp:'¿Tienes una camiseta STREETDARE? Crea tu cuenta y reclámala. Sin contraseña que recordar: te enviamos un código por email.', mLogin:'Entrar', mSignup:'Crear cuenta', namePh:'Tu nombre de pila', sendUp:'Crear mi cuenta', legal:'Al continuar aceptas nuestras <a href="/terms/">condiciones</a> y nuestra <a href="/privacy/">política de privacidad</a>.', google:'Continuar con Google', or:'o con tu email', ph:'Tu email', send:'Envíame un código', sending:'Enviando…',
        sentTo:'Te hemos enviado un código a <b>{e}</b>. Puede tardar un minuto; mira también en spam.', codePh:'000000', verify:'Entrar', verifying:'Comprobando…', resend:'Enviar otro código', resendIn:'Otro código en {s}s', other:'Usar otro email',
        badEmail:'Ese email no parece correcto.', badCode:'Ese código no ha funcionado. Revísalo o pide uno nuevo.', wait:'Demasiados intentos. Espera un minuto y vuelve a probar.', err:'Algo ha fallado. Inténtalo otra vez.',
-       finish:'Escribe tu email para terminar de entrar.', h1Finish:'Casi dentro' },
+       finish:'Escribe tu email para terminar de entrar.', h1Finish:'Casi dentro',
+       otherH:'Vuelve a la página de la que vienes', otherP:'Esto se ha abierto en otro navegador, no en el que pediste el código. Vuelve allí y escribe este código, así sigues con la sesión iniciada donde juegas:', oCopy:'Copiar el código', oCopied:'Copiado ✓ Ahora vuelve y pégalo', oHere:'No, quiero entrar en este navegador' },
   hu:{ h1:'Belépés', sub:'A pólód, a kihívásaid, a statisztikáid. Jelszó nélkül.', h1Up:'Fiók létrehozása', subUp:'Van STREETDARE pólód? Hozz létre egy fiókot, és igényeld. Jelszót sem kell megjegyezned: e-mailben küldünk egy kódot.', mLogin:'Belépés', mSignup:'Fiók létrehozása', namePh:'A keresztneved', sendUp:'Létrehozom a fiókom', legal:'A folytatással elfogadod a <a href="/terms/">felhasználási feltételeket</a> és az <a href="/privacy/">adatvédelmi tájékoztatót</a>.', google:'Folytatás Google-fiókkal', or:'vagy e-mail-címmel', ph:'Az e-mail-címed', send:'Kérem a kódot', sending:'Küldés…',
        sentTo:'Küldtünk egy kódot ide: <b>{e}</b>. Egy percig is eltarthat, és nézd meg a spam mappát is.', codePh:'000000', verify:'Belépés', verifying:'Ellenőrzés…', resend:'Új kódot kérek', resendIn:'Új kód {s} mp múlva', other:'Másik e-mail-cím',
        badEmail:'Ez az e-mail-cím nem tűnik jónak.', badCode:'Ez a kód nem működött. Ellenőrizd, vagy kérj újat.', wait:'Túl sok próbálkozás. Várj egy percet, és próbáld újra.', err:'Valami hiba történt. Próbáld újra.',
-       finish:'Add meg az e-mail-címed a belépés befejezéséhez.', h1Finish:'Mindjárt bent vagy' }
+       finish:'Add meg az e-mail-címed a belépés befejezéséhez.', h1Finish:'Mindjárt bent vagy',
+       otherH:'Menj vissza oda, ahonnan jöttél', otherP:'Ez egy másik böngészőben nyílt meg, nem abban, ahol a kódot kérted. Menj vissza oda, és írd be ezt a kódot, így ott maradsz belépve, ahol játszol:', oCopy:'Kód másolása', oCopied:'Kimásolva ✓ Menj vissza, és illeszd be', oHere:'Inkább ebben a böngészőben lépek be' }
 };
 let L = lang(), mode = params.get('mode') === 'signup' ? 'signup' : 'login', email = '', pendingCode = (params.get('code') || '').replace(/\D/g,'').slice(0,8), timer;
 const t = k => ((T[L] || {})[k] ?? T.en[k]);
+let draw = null;   /* set when the email link opened in another browser (showOther) */
 /* wording Aron has approved in /admin -> Copy wins over the text above */
 if (window.sdCopy) sdCopy(T, 'login', () => { try { paint(); } catch (e) {} });
 function paint(){
   document.documentElement.lang = L;
   if (window.paintLangPick) window.paintLangPick();
+  if (draw && !$('s-other').hidden){ draw(); return; }
   const up = mode === 'signup';
   $('h1').textContent = pendingCode && $('s-code').hidden ? t('h1Finish') : (up ? t('h1Up') : t('h1'));
   $('sub').textContent = pendingCode && $('s-code').hidden ? t('finish') : (up ? t('subUp') : t('sub'));
@@ -180,9 +196,17 @@ $('google').onclick = () => sb.auth.signInWithOAuth({ provider:'google', options
     try{ await verify(pendingCode); }catch(x){ showErr('codeErr', errKey(x) || 'badCode'); $('verifyBtn').disabled = false; $('verifyBtn').textContent = t('verify'); }
     return;
   }
+  if (pendingCode && !saved){ showOther(); return; }
   if (saved) $('email').value = saved;
   paint();
 })();
+function showOther(){
+  $('s-email').hidden = true; $('s-code').hidden = true; $('s-other').hidden = false;
+  draw = () => { $('h1').textContent = t('otherH'); $('sub').textContent = t('otherP'); $('oCode').textContent = pendingCode; $('oCopy').textContent = t('oCopy'); $('oHere').textContent = t('oHere'); };
+  draw();
+  $('oCopy').onclick = async () => { try{ await navigator.clipboard.writeText(pendingCode); $('oCopy').textContent = t('oCopied'); }catch(e){} };
+  $('oHere').onclick = () => { $('s-other').hidden = true; $('s-email').hidden = false; paint(); $('email').focus(); };
+}
 </script>
 <script src="/js/menu.js"></script>
 <script src="/js/passbar.js"></script>

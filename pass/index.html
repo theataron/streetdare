@@ -77,6 +77,7 @@
 .darecard .tags span{background:rgba(255,255,255,.18);border-radius:99px;padding:4px 10px;font-size:.8rem;font-weight:700}
 .darecard .btn{background:#fff;color:var(--ink)}
 .darecard .btn.plain{color:#fff;background:none}
+.darecard #dNext{border:2.5px solid #fff;text-decoration:none;font-weight:800;font-size:1.15rem;padding:15px 18px;box-shadow:none}
 .ptsbadge{background:#fff;color:var(--red);border-radius:99px;padding:3px 10px;font-weight:800;letter-spacing:0}
 /* finish sheet */
 .sheet{position:fixed;inset:0;background:rgba(27,20,18,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
@@ -157,7 +158,7 @@ html.night .qr{background:#fff}
 html.night .sheet .box{background:var(--bg)}
 html.night .toast{background:#f3ece3;color:#121012}
 html.night .darecard .btn{background:#fff;color:#1b1412}
-html.night .darecard .btn.plain{background:none;color:#fff}
+html.night .darecard .btn.plain{background:none;color:#fff;border-color:#fff}
 html.night .howto .btn{background:#fff;color:#1b1412}
 html.night .mini.wa,html.night .btn.wa{background:#1f8f4e!important;color:#fff!important}
 html.night .board li,html.night .nights li{border-color:#2f2826}
@@ -166,8 +167,10 @@ html.night .board li,html.night .nights li{border-color:#2f2826}
 .lobby[hidden]{display:none}
 .lbtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .lbtop .sdlogo{font-size:1.25rem;color:#fff}
+/* the logo star is red by default and vanished on the red screens */
+.lobby .sdstar,.darecard .sdstar,.cd .sdstar{background:#fff}
 .lbtop small{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.68rem;opacity:.8}
-.lbhi{font-family:"Caprasimo","Bookman Old Style",Georgia,serif;font-weight:400;font-size:clamp(3.4rem,20vw,6rem);line-height:.92;margin:22px 0 8px;color:#fff;word-break:break-word}
+.lbhi{font-family:"Caprasimo","Bookman Old Style",Georgia,serif;font-weight:400;font-size:clamp(2.1rem,10.5vw,3.8rem);line-height:1;margin:22px 0 10px;color:#fff;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 .lbgroup{font-weight:800;font-size:1.05rem;opacity:.92;margin-bottom:16px}
 /* The lobby text scrolls in its own box above the reader, so the reader can never sit on
    top of the rules or the oath however long they get. */
@@ -211,7 +214,7 @@ html.night .board li,html.night .nights li{border-color:#2f2826}
 .lbhint{font-weight:700;font-size:.92rem;text-align:center;min-height:1.3em}
 .lbinvite{background:none;border:2px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;padding:8px 16px;font:700 .82rem "DM Sans",sans-serif;cursor:pointer}
 .lbhost{background:none;border:0;color:#fff;opacity:.75;text-decoration:underline;font:600 .8rem "DM Sans",sans-serif;cursor:pointer;padding:4px}
-@media (max-height:700px){.lbhi{font-size:3.4rem;margin:12px 0 4px}.lbrules{font-size:.9rem;margin-bottom:10px}.lbthumb{width:108px;height:108px}.lbthumb svg{width:56px;height:56px}}
+@media (max-height:700px){.lbhi{font-size:clamp(1.9rem,9vw,2.8rem);margin:12px 0 6px}.lbrules{font-size:.9rem;margin-bottom:10px}.lbthumb{width:108px;height:108px}.lbthumb svg{width:56px;height:56px}}
 /* ===== the night as an app ===== */
 body.inapp{overflow:hidden}
 body.inapp .wrap{display:none}
@@ -345,6 +348,10 @@ html.night .msgs li.sd .bub{background:#1e1a19;border-color:#fff}
 .vbar p{color:#d9cdc6;font-size:.85rem;margin-top:10px}
 /* language choice on the start screen */
 .langs{display:flex;gap:8px;flex-wrap:wrap}
+.waitdots{display:flex;gap:8px;margin-top:22px}
+.waitdots i{width:12px;height:12px;border-radius:50%;background:var(--red);animation:wdot 1.2s ease-in-out infinite}
+.waitdots i:nth-child(2){animation-delay:.2s}.waitdots i:nth-child(3){animation-delay:.4s}
+@keyframes wdot{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
 .langs button{border:2.5px solid var(--ink);border-radius:14px;background:#fff;padding:10px 14px;font:700 1rem "DM Sans",sans-serif;cursor:pointer;color:var(--ink)}
 .langs button.on{background:var(--ink);color:var(--bg)}
 html.night .langs button{background:#2a2422;color:var(--ink)}
@@ -418,6 +425,13 @@ html.night .badge{border-color:#211b19}
         <button class="btn red big" type="submit" id="fBtn"></button>
       </form>
       <p class="small" id="fSmall"></p>
+    </section>
+
+    <!-- someone else is naming the group: everyone else waits here -->
+    <section id="v-wait" hidden>
+      <h1 class="display" id="wH"></h1>
+      <p class="lead" id="wP"></p>
+      <p class="waitdots" aria-hidden="true"><i></i><i></i><i></i></p>
     </section>
 
     <!-- joining a night that already started -->
@@ -584,6 +598,19 @@ html.night .badge{border-color:#211b19}
 
     <!-- GROUP -->
     <section class="pane" id="pane-group" hidden>
+      <section class="panel">
+        <h2 id="memH"></h2>
+        <ul class="board" id="members"></ul>
+        <p class="small" id="grpLang"></p>
+        <div class="langs" id="gLangs" hidden style="margin-top:10px"></div>
+        <small class="langnote" id="gLangNote" hidden>Hungarian and Spanish are auto-generated, so they might translate badly.</small>
+      </section>
+      <section class="panel">
+        <h2 id="phH"></h2>
+        <p class="sub" id="photoNoteTxt"></p>
+        <div class="grid" id="photoGrid"></div>
+        <p class="small" id="saveHintAll"></p>
+      </section>
       <section class="panel invite" id="inv">
         <h2 id="invH"></h2>
         <p class="sub" id="invP"></p>
@@ -600,19 +627,6 @@ html.night .badge{border-color:#211b19}
           </div>
           <p class="smallnote" id="invIrl"></p>
         </div>
-      </section>
-      <section class="panel">
-        <h2 id="phH"></h2>
-        <p class="sub" id="photoNoteTxt"></p>
-        <div class="grid" id="photoGrid"></div>
-        <p class="small" id="saveHintAll"></p>
-      </section>
-      <section class="panel">
-        <h2 id="memH"></h2>
-        <ul class="board" id="members"></ul>
-        <p class="small" id="grpLang"></p>
-        <div class="langs" id="gLangs" hidden style="margin-top:10px"></div>
-        <small class="langnote" id="gLangNote" hidden>Hungarian and Spanish are auto-generated, so they might translate badly.</small>
       </section>
       <section class="panel" id="endPanel" hidden>
         <h2 id="endNowH"></h2>
@@ -708,7 +722,7 @@ const T = {
     cbgroupH:'Your group 👥', cbgroupP:'Everyone who is playing, your invite code, and the photos from tonight.',
     endNowH:'End the night early', endNowP:'You started this group, so you can stop it before the 24 hours are up. Everyone’s dares stop and the winner is decided right there. The chat stays open.', endNowBtn:'End the night now',
     endNowConfirm:'End the night for everyone now?\n\nThis cannot be undone. Dares stop for the whole group and the winner is decided straight away.\n\nTo play again you have to get a new Shirtless Pass from Aron.', endNowConfirm2:'Last check: end the night for everyone?',
-    pushH:'Get a buzz when the group writes 🔔', pushP:'Turn on notifications and your phone tells you when someone writes in the group or finishes a dare. You can switch it off any time in your phone settings.', pushIos:'On iPhone this only works if STREETDARE is on your home screen.\n\n1. Tap the Share button at the bottom of Safari.\n2. Choose “Add to Home Screen”.\n3. Open STREETDARE from the home screen icon and log in there with the same email address. The app needs its own login, and your group will only turn up after that.\n4. Scroll to the top of the chat and you’ll find the button that turns notifications on.', pushIosOn:'Tap the button and say yes to notifications. Your phone will tell you when someone writes in the group.', pushBlocked:'Notifications are blocked for STREETDARE on this phone. Turn them back on in your phone settings, then come back here.', pushBtn:'Turn on notifications', pushLater:'Not now', pushOn:'Notifications are on 🔔',
+    pushH:'Get a buzz when the group writes 🔔', pushP:'Turn on notifications and your phone tells you when someone writes in the group or finishes a dare. You can switch it off any time in your phone settings.', pushIos:'On iPhone this only works if STREETDARE is on your home screen.\n\n1. Open this page in Safari (not Chrome, and not inside Instagram or WhatsApp).\n2. Tap the Share button at the bottom of Safari.\n3. Choose “Add to Home Screen”.\n4. Open STREETDARE from the home screen icon and log in there with the same email address. The app needs its own login, and your group will only turn up after that.\n5. Scroll to the top of the chat and you’ll find the button that turns notifications on.', pushIosOn:'Tap the button and say yes to notifications. Your phone will tell you when someone writes in the group.', pushBlocked:'Notifications are blocked for STREETDARE on this phone. Turn them back on in your phone settings, then come back here.', pushBtn:'Turn on notifications', pushLater:'Not now', pushOn:'Notifications are on 🔔',
     tDares:'Dares', tChat:'Chat', tResults:'Results', tGroup:'Group', appBackTxt:'Website', endedShort:'Ended', endChat:'No more dares, but the chat stays open 💬', myRank:'You’re #{r} of {n} with {p} points', grpLang:'Group language: {l}. {name} started the group and picks the language for everyone.', grpLangHost:'Group language: {l}. You started the group, so you can change it for everyone:', hostTag:'host', langSaved:'Everyone is now playing in {l} 🌐', phH:'Photos', memH:'Group members', nSite:'← Back to the website', nContact:'Contact ✉️', savePhoto:'Save to Photos 📲', saveHint:'Or press and hold the photo, then tap “Save to Photos” (iPhone) or “Download image” (Android).', chatEmpty:'Say hi to your group 👋', newMsgs:'New messages ↓', fLangL:'Language for the whole group', fLangS:'<b>Everyone in the group plays in this language</b> tonight: the dares, the chat and the leaderboard. Pick one everybody understands — you can change it later.',
     mnPass:'My nights', mnShop:'Shop 🛍️', mnShopS:'What you can get right now',  mnPassS:'All your Shirtless Pass nights', mnHome:'Home', mnHomeS:'What STREETDARE is', mnTry:'Try a dare 🎲', mnTryS:'See how scanning a shirt works', mnMe:'Profile', mnMeS:'Your name, photo and settings', mnLogin:'Log in', mnLoginS:'Your nights, shirts and stats', mnContact:'Contact ✉️', mnContactS:'Questions, collabs, press', sBrandS:'a game for meeting strangers',
     gH:'Shirtless Pass', gSeats:'{l} of {s} seats left', gSeatsStarted:'{name} has started · {l} of {s} seats left',
@@ -719,7 +733,7 @@ const T = {
     oaths:['I swear that tonight, as well as going for the win, I will try to make other people’s evening more enjoyable with what I do, and never less.'],
     ucFree:'@{u} is free ✓', ucTaken:'@{u} is taken. Try another one.', ucBlocked:'Pick a different username.', ucBad:'3 to 20 characters: letters, numbers, . and _',
     needName:'Write your name first.', needUser:'Pick a free username first.',
-    fH:'You’re the first one here', fP:'Give your night a name. Everyone in your group will see it.', fPh:'Chaos Night', fBtn:'Right, let’s build the group', fSmall:'The 24 hours don’t start now: they start when the group takes the oath together.',
+    waitNameH:'Hang on a sec ⏳', waitNameP:'{name} is naming the group right now. You’ll go straight in as soon as it’s done.', someone:'Someone from your group', fH:'You’re the first one here', fP:'Give your night a name. Everyone in your group will see it.', fPh:'Chaos Night', fBtn:'Right, let’s build the group', fSmall:'The 24 hours don’t start now: they start when the group takes the oath together.',
     jPLobby:'{names} {are} already in. The 24 hours start when everyone is ready.', lbHi:'Welcome to tonight’s competition!', lbGroup:'{g} · {n} in the group', lbR1:'Your 24 hours start when everyone holds the fingerprint reader at the same time and you swear to the rules together. (It isn’t a real fingerprint reader, it’s part of the game.)', lbR2:'During the Shirtless Pass, every dare is done with a stranger.', lbR3:'Look after each other, body and mind. Keep away from anything illegal, and from anything that could get someone hurt.',
     lbFree:'Free seat', lbHint0:'Everyone holds the thumb at the same time to start.', lbHintN:'{a} of {b} holding. Everyone together!', lbHintAll:'Don’t let go…', lbStarting:'Let the games begin!', lbInvite:'Invite: {code} · {l} free', lbShared:'Link copied', lbHostGo:'Host: start now without waiting', lbHostSure:'Tap again to start for everyone', lobbyTag:'Waiting to start',
     jH:'Welcome to {name}', jP:'{names} {are} already in. You all have {time} left.', jPEmpty:'You all have {time} left.', jBtn:'I’m in', isOne:'is', areMany:'are', and:'and',
@@ -744,7 +758,7 @@ const T = {
     dK:'Your dare', pts:'+{p}', tagAns:'✍️ The stranger types', tagPhoto:'📸 Photo', dDone:'Done', dNext:'Give me a new dare', allDone:'You did every dare tonight 🤯 Legend.',
     sH:'Nice!', sAnsH:'Hand your phone to the stranger 👋', sWithL:'Who from your group did it with you?', sPhotoL:'Photo',
     sPhotoNeed:'Add the photo', sPhotoNeedS:'This dare needs a photo for the group.', sPhotoOpt:'Selfie with them? +1 point', sPhotoOptS:'Ask them first. Your group sees it for 7 days.', sPhotoOk:'Photo ready ✓', sPhotoChange:'Tap to change it',
-    sGo:'Count it', sCancel:'Back', sNeedAns:'Let them type their answer first.', sNeedPhoto:'This one needs a photo.', sDoneBefore:'You already did this dare tonight.', sEnded:'The night is over.',
+    sGo:'Done ✓', sCancel:'Back', sNeedAns:'Let them type their answer first.', sNeedPhoto:'This one needs a photo.', sDoneBefore:'You already did this dare tonight.', sEnded:'The night is over.',
     gotPts:'+{p} points 🔥', uploading:'Uploading…', saving:'Saving…', err:'Something went wrong. Try again.',
     sdFrom:'STREETDARE', sdWelH:'Welcome to {g} 🔥',
     sdWel:['You have 24 hours. Go up to strangers, do the dares and collect points. Some dares need a text answer or a photo as proof before the points count.', 'You can do any dare together with people from your group, and everyone who joins gets the points. But in the end, you’re all competing against each other 👀', 'STREETDARE just gives you the first push. Tonight is about meeting people you would never have talked to otherwise.', 'The person who started the group can close the night early. If that happens, the dares stop for everyone and the winner is decided right there.', 'Some dares ask you to hand your phone to a stranger. Keep an eye on it while they type, and keep an eye on your things.', 'Stay safe: anyone can say no, look after each other, and skip any dare that doesn’t feel right.'],
@@ -768,7 +782,7 @@ const T = {
     cbgroupH:'Tu grupo 👥', cbgroupP:'Quién está jugando, tu código de invitación y las fotos de esta noche.',
     endNowH:'Terminar la noche antes', endNowP:'Tú creaste este grupo, así que puedes pararlo antes de que pasen las 24 horas. Los retos se acaban para todos y el ganador se decide en ese momento. El chat sigue abierto.', endNowBtn:'Terminar la noche ya',
     endNowConfirm:'¿Terminar la noche para todos ahora?\n\nEsto no se puede deshacer. Los retos se acaban para todo el grupo y el ganador se decide al instante.\n\nPara volver a jugar tenéis que pedirle otro Shirtless Pass a Aron.', endNowConfirm2:'Última comprobación: ¿terminamos la noche para todos?',
-    pushH:'Que te avise cuando escriba el grupo 🔔', pushP:'Activa las notificaciones y tu móvil te avisa cuando alguien escribe en el grupo o termina un reto. Puedes quitarlas cuando quieras en los ajustes del móvil.', pushIos:'En iPhone esto solo funciona si STREETDARE está en tu pantalla de inicio.\n\n1. Toca el botón Compartir abajo en Safari.\n2. Elige «Añadir a pantalla de inicio».\n3. Abre STREETDARE desde el icono de la pantalla de inicio e inicia sesión ahí con el mismo correo. La app necesita su propio inicio de sesión, y tu grupo solo aparecerá después.\n4. Sube hasta arriba del chat y ahí encontrarás el botón para activar las notificaciones.', pushIosOn:'Toca el botón y acepta las notificaciones. Tu móvil te avisará cuando alguien escriba en el grupo.', pushBlocked:'Las notificaciones de STREETDARE están bloqueadas en este móvil. Vuelve a activarlas en los ajustes y pasa otra vez por aquí.', pushBtn:'Activar las notificaciones', pushLater:'Ahora no', pushOn:'Notificaciones activadas 🔔',
+    pushH:'Que te avise cuando escriba el grupo 🔔', pushP:'Activa las notificaciones y tu móvil te avisa cuando alguien escribe en el grupo o termina un reto. Puedes quitarlas cuando quieras en los ajustes del móvil.', pushIos:'En iPhone esto solo funciona si STREETDARE está en tu pantalla de inicio.\n\n1. Abre esta página en Safari (no en Chrome, ni dentro de Instagram o WhatsApp).\n2. Toca el botón Compartir abajo en Safari.\n3. Elige «Añadir a pantalla de inicio».\n4. Abre STREETDARE desde el icono de la pantalla de inicio e inicia sesión ahí con el mismo correo. La app necesita su propio inicio de sesión, y tu grupo solo aparecerá después.\n5. Sube hasta arriba del chat y ahí encontrarás el botón para activar las notificaciones.', pushIosOn:'Toca el botón y acepta las notificaciones. Tu móvil te avisará cuando alguien escriba en el grupo.', pushBlocked:'Las notificaciones de STREETDARE están bloqueadas en este móvil. Vuelve a activarlas en los ajustes y pasa otra vez por aquí.', pushBtn:'Activar las notificaciones', pushLater:'Ahora no', pushOn:'Notificaciones activadas 🔔',
     tDares:'Retos', tChat:'Chat', tResults:'Resultados', tGroup:'Grupo', appBackTxt:'Web', endedShort:'Terminada', endChat:'Se acabaron los retos, pero el chat sigue abierto 💬', myRank:'Vas #{r} de {n} con {p} puntos', grpLang:'Idioma del grupo: {l}. {name} creó el grupo y elige el idioma para todos.', grpLangHost:'Idioma del grupo: {l}. Creaste el grupo, así que puedes cambiarlo para todos:', hostTag:'anfitrión', langSaved:'Ahora todos juegan en {l} 🌐', phH:'Fotos', memH:'Miembros del grupo', nSite:'← Volver a la web', nContact:'Contacto ✉️', savePhoto:'Guardar en Fotos 📲', saveHint:'O mantén pulsada la foto y toca «Guardar en Fotos» (iPhone) o «Descargar imagen» (Android).', chatEmpty:'Saluda a tu grupo 👋', newMsgs:'Mensajes nuevos ↓', fLangL:'Idioma para todo el grupo', fLangS:'<b>Todo el grupo juega en este idioma</b> esta noche: los retos, el chat y la clasificación. Elige uno que entienda todo el mundo; puedes cambiarlo más tarde.',
     mnPass:'Mis noches', mnShop:'Tienda 🛍️', mnShopS:'Lo que ya puedes conseguir',  mnPassS:'Todas tus noches de Shirtless Pass', mnHome:'Inicio', mnHomeS:'Qué es STREETDARE', mnTry:'Prueba un reto 🎲', mnTryS:'Mira cómo funciona escanear una camiseta', mnMe:'Perfil', mnMeS:'Tu nombre, tu foto y tus ajustes', mnLogin:'Entrar', mnLoginS:'Tus noches, camisetas y estadísticas', mnContact:'Contacto ✉️', mnContactS:'Preguntas, colaboraciones, prensa', sBrandS:'un juego para conocer gente',
     gH:'Shirtless Pass', gSeats:'Quedan {l} de {s} plazas', gSeatsStarted:'{name} ya ha empezado · quedan {l} de {s} plazas',
@@ -779,8 +793,8 @@ const T = {
     oaths:['Juro que esta noche, además de ir a por la victoria, intentaré que lo que yo haga haga la noche de los demás más divertida, y nunca más incómoda.'],
     ucFree:'@{u} está libre ✓', ucTaken:'@{u} ya está cogido. Prueba otro.', ucBlocked:'Elige otro usuario.', ucBad:'De 3 a 20 caracteres: letras, números, . y _',
     needName:'Escribe primero tu nombre.', needUser:'Elige primero un usuario libre.',
-    fH:'Eres el primero', fP:'Ponle nombre a vuestra noche. Todo tu grupo lo verá.', fPh:'Noche Caos', fBtn:'Venga, montemos el grupo', fSmall:'Las 24 horas no empiezan ahora: empiezan cuando el grupo hace el juramento junto.',
-    jPLobby:'{names} ya {are} dentro. Las 24 horas empiezan cuando todos estéis listos.', lbHi:'¡Bienvenidos a la competición de esta noche!', lbGroup:'{g} · {n} en el grupo', lbR1:'Vuestras 24 horas empiezan cuando todos mantenéis el dedo en el lector de huellas a la vez y juráis juntos las reglas del juego. (No es un lector de huellas de verdad, es parte del juego.)', lbR2:'Durante el Shirtless Pass, cada reto se hace con un desconocido.', lbR3:'Cuidaos los unos a los otros, por dentro y por fuera. Nada ilegal, y nada que pueda acabar con alguien herido.',
+    waitNameH:'Un segundo ⏳', waitNameP:'{name} está poniéndole nombre al grupo ahora mismo. Entrarás en cuanto termine.', someone:'Alguien de tu grupo', fH:'Eres el primero', fP:'Ponle nombre a vuestra noche. Todo tu grupo lo verá.', fPh:'Noche Caos', fBtn:'Venga, montemos el grupo', fSmall:'Las 24 horas no empiezan ahora: empiezan cuando el grupo hace el juramento junto.',
+    jPLobby:'{names} ya {are} dentro. Las 24 horas empiezan cuando todos estéis listos.', lbHi:'¡Bienvenidos a la partida de esta noche!', lbGroup:'{g} · {n} en el grupo', lbR1:'Vuestras 24 horas empiezan cuando todos mantenéis el dedo en el lector de huellas a la vez y juráis juntos las reglas del juego. (No es un lector de huellas de verdad, es parte del juego.)', lbR2:'Durante el Shirtless Pass, cada reto se hace con un desconocido.', lbR3:'Cuidaos los unos a los otros, por dentro y por fuera. Nada ilegal, y nada que pueda acabar con alguien herido.',
     lbFree:'Plaza libre', lbHint0:'Todos mantenéis el pulgar a la vez para empezar.', lbHintN:'{a} de {b} mantienen. ¡Todos juntos!', lbHintAll:'No sueltes…', lbStarting:'¡Que empiece la competición!', lbInvite:'Invita: {code} · {l} libres', lbShared:'Enlace copiado', lbHostGo:'Anfitrión: empezar ya sin esperar', lbHostSure:'Toca otra vez para empezar para todos', lobbyTag:'Esperando para empezar',
     jH:'Bienvenido a {name}', jP:'{names} ya {are} dentro. Os quedan {time}.', jPEmpty:'Os quedan {time}.', jBtn:'Me apunto', isOne:'está', areMany:'están', and:'y',
     badH:'Ese código no funciona 🤔', badP:'Revisa el código o escríbele a Aron y lo arregla.',
@@ -804,7 +818,7 @@ const T = {
     dK:'Tu reto', pts:'+{p}', tagAns:'✍️ El desconocido escribe', tagPhoto:'📸 Foto', dDone:'Hecho', dNext:'Dame otro reto', allDone:'Has hecho todos los retos de esta noche 🤯 Leyenda.',
     sH:'¡Bien!', sAnsH:'Pásale el móvil al desconocido 👋', sWithL:'¿Quién de tu grupo lo ha hecho contigo?', sPhotoL:'Foto',
     sPhotoNeed:'Añade la foto', sPhotoNeedS:'Este reto necesita una foto para el grupo.', sPhotoOpt:'¿Selfie con esa persona? +1 punto', sPhotoOptS:'Pregúntale antes. Tu grupo la ve durante 7 días.', sPhotoOk:'Foto lista ✓', sPhotoChange:'Toca para cambiarla',
-    sGo:'Que cuente', sCancel:'Volver', sNeedAns:'Deja primero que escriba su respuesta.', sNeedPhoto:'Este reto necesita una foto.', sDoneBefore:'Ya has hecho este reto esta noche.', sEnded:'La noche se ha acabado.',
+    sGo:'Hecho ✓', sCancel:'Volver', sNeedAns:'Deja primero que escriba su respuesta.', sNeedPhoto:'Este reto necesita una foto.', sDoneBefore:'Ya has hecho este reto esta noche.', sEnded:'La noche se ha acabado.',
     gotPts:'+{p} puntos 🔥', uploading:'Subiendo…', saving:'Guardando…', err:'Algo ha fallado. Inténtalo otra vez.',
     sdFrom:'STREETDARE', sdWelH:'Bienvenidos a {g} 🔥',
     sdWel:['Tenéis 24 horas. Acercaos a desconocidos, haced los retos y sumad puntos. Algunos retos piden una respuesta escrita o una foto como prueba para que los puntos cuenten.', 'Podéis hacer cualquier reto junto a gente de vuestro grupo, y todos los que participan se llevan los puntos. Pero al final, competís entre vosotros 👀', 'STREETDARE solo os da el primer empujón. Esta noche va de conocer a gente con la que nunca habríais hablado.', 'Quien creó el grupo puede cerrar la noche antes de tiempo. Si pasa eso, los retos se acaban para todos y el ganador se decide en ese momento.', 'Algunos retos os piden darle el móvil a un desconocido. No lo perdáis de vista mientras escribe, ni tampoco vuestras cosas.', 'Con cabeza: cualquiera puede decir que no, cuidaos entre vosotros y saltaos cualquier reto que no os cuadre.'],
@@ -828,7 +842,7 @@ const T = {
     cbgroupH:'A csapatod 👥', cbgroupP:'Itt látod a csapattagokat, a meghívókódot és a ma esti fotókat, valamint a csapat létrehozója itt tudja megváltoztatni a nyelvet.',
     endNowH:'Az este korábbi lezárása', endNowP:'Te hoztad létre a csapatot, így le is zárhatod, mielőtt letelne a 24 óra. A kihívások mindenkinek véget érnek, és ott helyben eldől a győztes. A chat nyitva marad.', endNowBtn:'Az este lezárása most',
     endNowConfirm:'Lezárod az estét mindenkinek?\n\nEzt nem lehet visszavonni. A kihívások az egész csapatnak véget érnek, és azonnal eldől a győztes.\n\nHa újra játszanátok, kérnetek kell egy új Shirtless Passt Arontól.', endNowConfirm2:'Utolsó kérdés: lezárjuk az estét mindenkinek?',
-    pushH:'Kapcsold be a csoport értesítéseit! 🔔', pushP:'Kapcsold be az értesítéseket, és a telefonod jelezni fog, ha valaki ír a csapatban vagy teljesít egy kihívást. Bármikor kikapcsolhatod a telefon beállításaiban.', pushIos:'iPhone-on ez csak akkor működik, ha a STREETDARE fent van a kezdőképernyődön.\n\n1. Koppints a Megosztás gombra a Safari alján.\n2. Válaszd a „Hozzáadás a kezdőképernyőhöz” lehetőséget.\n3. Nyisd meg a STREETDARE-t a kezdőképernyős ikonról, és jelentkezz be ott is ugyanazzal az e-mail-címmel. Az appnak külön bejelentkezésre van szüksége, a csapat csak ezután fog megjelenni.\n4. A chat tetejére feltekerve találod a gombot, amivel bekapcsolhatod az értesítéseket.', pushIosOn:'Koppints a gombra, és engedélyezd az értesítéseket. A telefonod jelezni fog, ha valaki ír a csapatban.', pushBlocked:'A STREETDARE értesítései le vannak tiltva ezen a telefonon. Kapcsold vissza őket a telefon beállításaiban, aztán gyere vissza ide.', pushBtn:'Értesítések bekapcsolása', pushLater:'Most nem', pushOn:'Értesítések bekapcsolva 🔔',
+    pushH:'Kapcsold be a csoport értesítéseit! 🔔', pushP:'Kapcsold be az értesítéseket, és a telefonod jelezni fog, ha valaki ír a csapatban vagy teljesít egy kihívást. Bármikor kikapcsolhatod a telefon beállításaiban.', pushIos:'iPhone-on ez csak akkor működik, ha a STREETDARE fent van a kezdőképernyődön.\n\n1. Nyisd meg ezt az oldalt a Safariban (ne Chrome-ban, és ne az Instagramon vagy a WhatsAppon belül).\n2. Koppints a Megosztás gombra a Safari alján.\n3. Válaszd a „Hozzáadás a kezdőképernyőhöz” lehetőséget.\n4. Nyisd meg a STREETDARE-t a kezdőképernyős ikonról, és jelentkezz be ott is ugyanazzal az e-mail-címmel. Az appnak külön bejelentkezésre van szüksége, a csapat csak ezután fog megjelenni.\n5. A chat tetejére feltekerve találod a gombot, amivel bekapcsolhatod az értesítéseket.', pushIosOn:'Koppints a gombra, és engedélyezd az értesítéseket. A telefonod jelezni fog, ha valaki ír a csapatban.', pushBlocked:'A STREETDARE értesítései le vannak tiltva ezen a telefonon. Kapcsold vissza őket a telefon beállításaiban, aztán gyere vissza ide.', pushBtn:'Értesítések bekapcsolása', pushLater:'Most nem', pushOn:'Értesítések bekapcsolva 🔔',
     tDares:'Kihívások', tChat:'Chat', tResults:'Eredmények', tGroup:'Csapat', appBackTxt:'Weboldal', endedShort:'Vége', endChat:'Több kihívás nincs, de a chat nyitva marad 💬', myRank:'{n} főből #{r}. vagy, {p} ponttal', grpLang:'A csapat nyelve: {l}. A csapatot {name} hozta létre, és ő választja a nyelvet mindenkinek.', grpLangHost:'A csapat nyelve: {l}. Te hoztad létre a csapatot, szóval mindenkinek átállíthatod:', hostTag:'szervező', langSaved:'Innentől mindenki {l} nyelven játszik 🌐', phH:'Fotók', memH:'Csapattagok', nSite:'← Vissza a weboldalra', nContact:'Kapcsolat ✉️', savePhoto:'Mentés a Fotókba 📲', saveHint:'Vagy tartsd lenyomva a fotót, és koppints a „Mentés a Fotókba” (iPhone) vagy a „Kép letöltése” (Android) lehetőségre.', chatEmpty:'Köszönj a csapatodnak 👋', newMsgs:'Új üzenetek ↓', fLangL:'Nyelv az egész csapatnak', fLangS:'<b>Az egész csapat ezen a nyelven játszik</b> ma este: a kihívások, a chat és a ranglista is. Olyat válassz, amit mindenki ért – később te tudod átállítani.',
     mnPass:'Az estéim', mnShop:'Bolt 🛍️', mnShopS:'Amit már most megszerezhetsz',  mnPassS:'Az összes Shirtless Pass estéd', mnHome:'Főoldal', mnHomeS:'Mi az a STREETDARE', mnTry:'Próbálj ki egy kihívást 🎲', mnTryS:'Nézd meg, hogyan működik a póló szkennelése', mnMe:'Profil', mnMeS:'A neved, a fotód és a beállításaid', mnLogin:'Belépés', mnLoginS:'Az estéid, pólóid és statisztikáid', mnContact:'Kapcsolat ✉️', mnContactS:'Kérdések, együttműködés, sajtó', sBrandS:'játék, amivel idegenekkel ismerkedhetsz',
     gH:'Shirtless Pass', gSeats:'{s} helyből {l} szabad', gSeatsStarted:'{name} már elkezdődött · {s} helyből {l} szabad',
@@ -839,8 +853,8 @@ const T = {
     oaths:['Esküszöm, hogy a ma este folyamán arra fogok törekedni – a győzelem mellett –, hogy a tetteimmel mások estéjét élvezetesebbé, és ne kellemetlenebbé varázsoljam.'],
     ucFree:'@{u} szabad ✓', ucTaken:'@{u} már foglalt. Próbálj másikat.', ucBlocked:'Válassz másik felhasználónevet.', ucBad:'3–20 karakter: betűk, számok, . és _',
     needName:'Előbb írd be a neved.', needUser:'Előbb válassz egy szabad felhasználónevet.',
-    fH:'Te vagy itt az első', fP:'Adj nevet az estének. Az egész csapatod látni fogja.', fPh:'Káosz Este', fBtn:'Mehet, csináljuk meg a csapatot', fSmall:'A 24 óra nem most indul: akkor kezdődik, amikor a csapat együtt leteszi az esküt.',
-    jPLobby:'{names} már bent {are}. A 24 óra akkor indul, amikor mindenki kész.', lbHi:'Üdvözöllek benneteket a ma esti versenyben!', lbGroup:'{g} · {n} fő a csapatban', lbR1:'A 24 órátok akkor indul, amikor mindenki egyszerre nyomva tartja az ujjlenyomat-olvasót, és együtt esküsztök a játék szabályaira. (Nem igazi ujjlenyomat-olvasó, csak a játék része.)', lbR2:'A Shirtless Pass során minden kihívást egy idegennel csináltok meg.', lbR3:'Figyeljetek egymás testi és lelki épségére, kerüljétek az illegális tevékenységeket, valamint mindenfajta sérülést.',
+    waitNameH:'Egy pillanat ⏳', waitNameP:'{name} épp elnevezi a csapatot. Amint kész, automatikusan bejutsz.', someone:'Valaki a csapatodból', fH:'Te vagy itt az első', fP:'Adj nevet az estének. Az egész csapatod látni fogja.', fPh:'Káosz Este', fBtn:'Mehet, csináljuk meg a csapatot', fSmall:'A 24 óra nem most indul: akkor kezdődik, amikor a csapat együtt leteszi az esküt.',
+    jPLobby:'{names} már bent {are}. A 24 óra akkor indul, amikor mindenki kész.', lbHi:'Üdv a ma esti versenyen!', lbGroup:'{g} · {n} fő a csapatban', lbR1:'A 24 órátok akkor indul, amikor mindenki egyszerre nyomva tartja az ujjlenyomat-olvasót, és együtt esküsztök a játék szabályaira. (Nem igazi ujjlenyomat-olvasó, csak a játék része.)', lbR2:'A Shirtless Pass során minden kihívást egy idegennel csináltok meg.', lbR3:'Figyeljetek egymás testi és lelki épségére, kerüljétek az illegális tevékenységeket, valamint mindenfajta sérülést.',
     lbFree:'Szabad hely', lbHint0:'Mindenki egyszerre nyomja az ujját, és indul.', lbHintN:'{a} / {b} nyomja. Mindenki együtt!', lbHintAll:'Ne engedd el…', lbStarting:'Kezdődjék hát a verseny!', lbInvite:'Meghívó: {code} · {l} szabad', lbShared:'Link kimásolva', lbHostGo:'Házigazda: indítás várakozás nélkül', lbHostSure:'Koppints még egyszer, és indul mindenkinek', lobbyTag:'Várunk az indulásra',
     jH:'Üdv itt: {name}', jP:'{names} már bent {are}. Még {time} van hátra.', jPEmpty:'Még {time} van hátra.', jBtn:'Benne vagyok', isOne:'van', areMany:'vannak', and:'és',
     badH:'Ez a kód nem működik 🤔', badP:'Nézd meg a kódot, vagy írj Áronnak, és elintézi.',
@@ -864,7 +878,7 @@ const T = {
     dK:'A kihívásod', pts:'+{p}', tagAns:'✍️ Az idegen írja be', tagPhoto:'📸 Fotó', dDone:'Kész', dNext:'Új kihívást kérek', allDone:'Ma este minden kihívást megcsináltál 🤯 Legenda.',
     sH:'Szép!', sAnsH:'Add oda a telefonod az idegennek 👋', sWithL:'Ki csinálta veled a csapatodból?', sPhotoL:'Fotó',
     sPhotoNeed:'Add hozzá a fotót', sPhotoNeedS:'Ehhez a kihíváshoz fotó kell a csapatnak.', sPhotoOpt:'Egy szelfi vele? +1 pont', sPhotoOptS:'Előbb kérdezd meg. A csapatod 7 napig látja.', sPhotoOk:'A fotó kész ✓', sPhotoChange:'Koppints a cseréhez',
-    sGo:'Számoljuk', sCancel:'Vissza', sNeedAns:'Előbb hadd írja be a válaszát.', sNeedPhoto:'Ehhez fotó kell.', sDoneBefore:'Ezt a kihívást ma már megcsináltad.', sEnded:'Vége az estének.',
+    sGo:'Kész ✓', sCancel:'Vissza', sNeedAns:'Előbb hadd írja be a válaszát.', sNeedPhoto:'Ehhez fotó kell.', sDoneBefore:'Ezt a kihívást ma már megcsináltad.', sEnded:'Vége az estének.',
     gotPts:'+{p} pont 🔥', uploading:'Feltöltés…', saving:'Mentés…', err:'Valami hiba történt. Próbáld újra.',
     sdFrom:'STREETDARE', sdWelH:'Üdv itt: {g} 🔥',
     sdWel:['24 órátok van. Menjetek oda idegenekhez, teljesítsétek a kihívásokat, és gyűjtsetek pontokat. Néhány kihíváshoz szöveges válasz vagy fotó kell bizonyítéknak, hogy a pont számítson.', 'Bármelyik kihívást megcsinálhatjátok együtt a csapat többi tagjával, és mindenki megkapja a pontokat, aki benne volt. De a végén egymás ellen versenyeztek 👀', 'A STREETDARE csak az első lökést adja meg. Ma este arról szól, hogy olyanokkal ismerkedjetek meg, akikkel amúgy sosem beszéltetek volna.', 'Aki létrehozta a csapatot, korábban is lezárhatja az estét. Ha ez történik, a kihívások mindenkinek véget érnek, és ott helyben eldől a győztes.', 'Néhány kihívásnál oda kell adnotok a telefonotokat egy idegennek. Tartsátok szemmel, amíg beírja a választ, és a cuccaitokra is figyeljetek.', 'Vigyázzatok magatokra: bárki mondhat nemet, vigyázzatok egymásra, és hagyjátok ki azt a kihívást, ami nem tűnik jónak.'],
@@ -892,7 +906,7 @@ let session = null, user = null, profile = null, night = null, info = null, dare
 /* ms is optional: a long message needs longer than 2.6s to be read in a dark club. */
 let toastT; function toast(m, ms){ $('toast').textContent = m; $('toast').hidden = false; clearTimeout(toastT);
   toastT = setTimeout(() => $('toast').hidden = true, ms || Math.min(9000, Math.max(2600, String(m).length * 75))); }
-const VIEWS = ['loading','gate','profile','first','join','msg','hub','night'];
+const VIEWS = ['loading','gate','profile','first','wait','join','msg','hub','night'];
 function view(v){ VIEWS.forEach(n => $('v-' + n).hidden = n !== v); window.scrollTo(0, 0); current = v; paint(); }
 const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }, del(k){ try{ localStorage.removeItem(k); }catch(e){} } };
 
@@ -962,7 +976,7 @@ async function withCode(){
     return view('gate');
   }
   if (!profileReady()) return askProfile(() => withCode());
-  if (!p.started){ view('first'); paintLangs(); setTimeout(() => $('fName').focus(), 50); return; }
+  if (!p.started) return namingRoom();
   if (p.lang && T[p.lang]) L = p.lang;
   const names = (p.members || []).filter(Boolean);
   renderHook = () => {
@@ -973,6 +987,44 @@ async function withCode(){
     $('jP').textContent = names.length ? t('jP', { names: joinNames(names), are: names.length === 1 ? t('isOne') : t('areMany'), time }) : t('jPEmpty', { time });
   };
   view('join');
+}
+/* Only one person names the group (Aron, 30 Nov). Everyone who opens the code before it has a
+   name meets in a Realtime presence room; whoever got there first gets the form, everyone else
+   gets a waiting screen and goes straight into the waiting room once the name is in. If the
+   first person leaves, the next one in line gets the form. No database change needed. */
+let nameChan = null, namePoll = null;
+function namingRoom(){
+  stopNaming();
+  const myAt = Date.now();
+  let decided = false;
+  const asFirst = () => { if (current === 'first') return; view('first'); paintLangs(); setTimeout(() => $('fName').focus(), 50); };
+  const asWait = who => {
+    if (current === 'first') return;            /* never pull the form away from someone typing */
+    renderHook = () => { if (current === 'wait'){ $('wH').textContent = t('waitNameH'); $('wP').textContent = t('waitNameP', { name: who || t('someone') }); } };
+    current === 'wait' ? paint() : view('wait');
+  };
+  nameChan = sb.channel('naming-' + code, { config: { presence: { key: user.id } } })
+    .on('presence', { event: 'sync' }, () => {
+      const st = nameChan.presenceState(); let best = null;
+      Object.keys(st).forEach(k => (st[k] || []).forEach(x => { if (!best || x.at < best.at || (x.at === best.at && k < best.k)) best = { k, at: x.at, name: x.name }; }));
+      decided = true;
+      if (!best || best.k === user.id) asFirst(); else asWait(best.name);
+    })
+    .subscribe(st => { if (st === 'SUBSCRIBED') nameChan.track({ at: myAt, name: ((profile && profile.name) || '').trim().split(/\s+/)[0] }); });
+  setTimeout(() => { if (!decided) asFirst(); }, 3000);   /* Realtime down: behave as before */
+  namePoll = setInterval(async () => {
+    if (current === 'first' && $('fBtn').disabled) return;  /* my own name is on its way */
+    const { data: p2 } = await sb.rpc('pass_preview', { p_code: code });
+    if (!p2 || !p2.started) return;
+    const wasWaiting = current === 'wait';
+    stopNaming();
+    if (wasWaiting){ const r = await activate(); if (r.status === 'ok' || r.status === 'member') return openNight(r.night, true); }
+    withCode();
+  }, 2500);
+}
+function stopNaming(){
+  clearInterval(namePoll); namePoll = null;
+  if (nameChan){ try{ sb.removeChannel(nameChan); }catch(e){} nameChan = null; }
 }
 function joinNames(a){ return a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' ' + t('and') + ' ' + a[a.length - 1]; }
 function msg(kind){
@@ -1025,7 +1077,7 @@ function askProfile(then){
     const base = ($('pfName').value || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9._]/g, '').slice(0, 20);
     if (base.length >= 3) $('pfUser').value = base;
   }
-  if (profile.instagram) $('pfIgPub').checked = !!profile.instagram_public;
+  $('pfIgPub').checked = true;   /* on by default (Aron, 30 Nov); they can untick it */
   paintPfPhoto(); paintPfIgPub();
   view('profile'); ucCheck();
 }
@@ -1288,8 +1340,16 @@ async function goGame(){
 }
 (() => {
   const b = $('lbThumb');
-  b.addEventListener('pointerdown', e => { e.preventDefault(); try{ b.setPointerCapture(e.pointerId); }catch(x){} setHold(true); });
-  ['pointerup','pointercancel','lostpointercapture'].forEach(ev => b.addEventListener(ev, () => setHold(false)));
+  /* Phones: touch events, with preventDefault so iOS doesn't turn a long press into a text
+     selection / callout and cancel the hold half a second in (that was why it "didn't work").
+     Mouse and pen keep the pointer events. Lifting a finger only lets go once no finger is left. */
+  b.addEventListener('touchstart', e => { e.preventDefault(); setHold(true); }, { passive: false });
+  b.addEventListener('touchmove', e => { e.preventDefault(); }, { passive: false });
+  ['touchend','touchcancel'].forEach(ev => b.addEventListener(ev, e => { e.preventDefault(); if (!e.touches || !e.touches.length) setHold(false); }, { passive: false }));
+  b.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; e.preventDefault(); try{ b.setPointerCapture(e.pointerId); }catch(x){} setHold(true); });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev => b.addEventListener(ev, e => { if (e.pointerType === 'touch') return; setHold(false); }));
+  /* the page going to the background (call, notification, app switch) lets go too */
+  document.addEventListener('visibilitychange', () => { if (document.hidden) setHold(false); });
   b.addEventListener('contextmenu', e => e.preventDefault());
   b.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); setHold(true); } });
   b.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') setHold(false); });
@@ -1304,6 +1364,7 @@ async function goGame(){
 /* ---------- the night: full-screen app with tabs ---------- */
 let personalL = null, tab = null;
 async function openNight(id, fresh){
+  stopNaming();
   night = id;
   if (params.get('n') !== id || params.get('c')) history.replaceState(null, '', '/pass/?n=' + id);
   const [{ data: d }, { data: ds }] = await Promise.all([sb.rpc('night_info', { p_night: id }), sb.from('pass_dares').select('*').eq('active', true).order('sort')]);
@@ -1911,8 +1972,7 @@ function renderMsgs(){
       const involved = p.profile_id === user.id || (p.with_ids || []).includes(user.id);
       const n = (p.challenged_by || []).length;
       let acts = '';
-      if (live && !involved) acts += '<button type="button" data-ch="' + esc(p.id) + '" class="' + ((p.challenged_by || []).includes(user.id) ? 'on' : '') + '">' + esc(n ? t('challenged', { n }) : t('challenge')) + '</button>';
-      else if (n) acts += '<button type="button" disabled>' + esc(t('challenged', { n })) + '</button>';
+      /* "Didn't happen" is gone from the chat (Aron, 30 Nov); old taps still void a dare */
       if (m.profile_id === user.id && m.photo_path && !m.deleted) acts += '<button type="button" data-del="' + esc(m.id) + '">' + esc(t('del')) + '</button>';
       let pic = '';
       if (m.photo_path && !m.deleted) pic = photoExpired(m) ? '<div class="meta">' + esc(t('photoGone')) + '</div>' : (signed.get(m.photo_path) ? '<img class="pic" data-path="' + esc(m.photo_path) + '" src="' + esc(signed.get(m.photo_path)) + '" alt="">' : '');

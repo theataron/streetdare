@@ -108,7 +108,8 @@ function initLang(dict){
 const Demo = {
   _wall(){ try{ return JSON.parse(store.get('sd_demo_wall')||'[]'); }catch(e){ return []; } },
   getWall(){ return this._wall(); },
-  postMessage(d){ const w = this._wall(); w.unshift({ text:d.text, ig:d.ig||'', created:Date.now() }); store.set('sd_demo_wall', JSON.stringify(w.slice(0,50))); return true; },
+  postMessage(d){ const w = this._wall(), c = Date.now(), key = 'demo-' + c + '-' + Math.random().toString(36).slice(2); w.unshift({ text:d.text, ig:d.ig||'', created:c, key }); store.set('sd_demo_wall', JSON.stringify(w.slice(0,50))); return { key, created:c }; },
+  deleteMessage(d){ store.set('sd_demo_wall', JSON.stringify(this._wall().filter(m => m.key !== d.key))); return true; },
   reportMessage(d){ store.set('sd_demo_wall', JSON.stringify(this._wall().filter(m => m.created !== d.created))); return true; },
   joinWaitlist(){ return true; },
   logEvent(){ return true; }

@@ -27,6 +27,31 @@
     bar.innerHTML = '<span class="lbdot"></span><span class="lbtxt"><b></b><small>' + w[0] + '</small></span><span class="lbclock">' + pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60) + '</span><span class="lbgo">' + w[1] + ' →</span>';
     bar.querySelector('b').textContent = p.name;
   }
-  function init(){ tick(); if (live()) t = setInterval(tick, 1000); }
+  /* Logged in on a phone that never opened the night (new browser, the home-screen app, logged in
+     from another page): ask the database once every few minutes whether a live group exists, so
+     the bar shows on every page right after logging in. */
+  var SB = 'https://jlnsqerwiwmbqpzzcskf.supabase.co', KEY = 'sb_publishable_zWPRZvdU4QyCI5hlmAvCWA_Mz7_koXT';
+  function token(){
+    try{
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (/^sb-.*-auth-token$/.test(k)){ var j = JSON.parse(localStorage.getItem(k) || 'null'); if (j && j.access_token && (!j.expires_at || j.expires_at * 1000 > Date.now())) return j.access_token; }
+      }
+    }catch(e){}
+    return null;
+  }
+  function lookup(){
+    var tk = token(); if (!tk || live()) return;
+    try{ var last = Number(sessionStorage.getItem('sd_pass_chk') || 0); if (Date.now() - last < 3 * 60000) return; sessionStorage.setItem('sd_pass_chk', String(Date.now())); }catch(e){}
+    fetch(SB + '/rest/v1/rpc/my_nights', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json' }, body: '{}' })
+      .then(function(r){ return r.ok ? r.json() : []; })
+      .then(function(list){
+        var n = (list || []).filter(function(x){ return x.active && !x.lobby && x.ends_at; })[0];
+        if (!n) return;
+        localStorage.setItem('sd_pass', JSON.stringify({ id: n.id, name: n.name, ends: new Date(n.ends_at).getTime() }));
+        clearInterval(t); init();
+      }).catch(function(){});
+  }
+  function init(){ tick(); if (live()) t = setInterval(tick, 1000); else lookup(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

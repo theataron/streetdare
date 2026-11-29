@@ -710,7 +710,7 @@ function paintProfile(){
   $('avatar').hidden = !u; $('avatarEmpty').hidden = !!u; if (u) $('avatar').src = u;
   $('photoBtn').textContent = u ? t('photoChange') : t('photoAdd');
   $('photoDel').textContent = t('photoDel'); $('photoDel').hidden = !u;
-  if (!profFilled && profile){ profFilled = true; $('pName').value = profile.name || ''; $('pIg').value = profile.instagram ? '@' + profile.instagram : ''; $('pIgPub').checked = !!profile.instagram_public; $('pMkt').checked = !!profile.marketing_opt_in; $('pRecap').checked = profile.recap_opt_in !== false; $('pCtry').value = profile.country || ''; $('pUser').value = profile.username || ''; }
+  if (!profFilled && profile){ profFilled = true; $('pName').value = profile.name || ''; $('pIg').value = profile.instagram ? '@' + profile.instagram : ''; $('pIgPub').checked = profile.instagram ? !!profile.instagram_public : true;  /* ticked by default until they set an Instagram */ $('pMkt').checked = !!profile.marketing_opt_in; $('pRecap').checked = profile.recap_opt_in !== false; $('pCtry').value = profile.country || ''; $('pUser').value = profile.username || ''; }
   try{ if (u) localStorage.setItem('sd_avatar', u); else localStorage.removeItem('sd_avatar'); }catch(e){}
 }
 $('photoBtn').onclick = () => $('photoFile').click();
