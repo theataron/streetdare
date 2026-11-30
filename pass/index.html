@@ -607,7 +607,6 @@ html.night .badge{border-color:#211b19}
       <section class="panel gnamebox">
         <div class="gnrow"><h2 id="gName"></h2><button type="button" class="gnedit" id="gRename" hidden></button></div>
         <form class="gnform" id="gNameForm" hidden><input id="gNameIn" maxlength="40" autocomplete="off"><button class="btn red sm" type="submit" id="gNameSave"></button><button class="btn plain sm" type="button" id="gNameX"></button></form>
-        <small class="gid" id="gId"></small>
       </section>
       <section class="panel">
         <h2 id="memH"></h2>
@@ -1541,7 +1540,7 @@ const imHost = () => !!(info && user && info.host === user.id);
 const shortId = id => String(id || '').replace(/-/g, '').slice(0, 8).toUpperCase();
 function paintGroupName(){
   if (!info) return;
-  $('gName').textContent = info.name; $('gId').textContent = t('gIdL', { id: shortId(info.id || night) });
+  $('gName').textContent = info.name;   /* the group ID is only shown in admin (Aron, 30 Nov) */
   $('gRename').hidden = !imHost() || !$('gNameForm').hidden; $('gRename').textContent = t('gRename');
   $('gNameSave').textContent = t('gSave'); $('gNameX').textContent = t('gCancel');
 }

@@ -201,9 +201,11 @@ function deviceId(){
 }
 /* the phone's timezone (e.g. Europe/Madrid): tells us roughly where a scan happened, without IP or GPS */
 function phoneTz(){ try{ return (Intl.DateTimeFormat().resolvedOptions().timeZone || '').slice(0, 40) || null; }catch(e){ return null; } }
+/* an owner looking at their own scan page (?mine=1, from "Try a dare"): nothing is counted */
+const MINE_PREVIEW = new URLSearchParams(location.search).get('mine') === '1';
 function sbLog(event, extra){
   const s = SHIRT.toLowerCase();
-  if (window.STAGE || !s || s === 'demo') return;
+  if (window.STAGE || MINE_PREVIEW || !s || s === 'demo') return;
   /* someone who said they're not with the wearer: only their 'remote' answer is logged, so the wearer's stats stay real */
   if (window.SD_REMOTE && event !== 'remote') return;
   fetch(SB.url + '/rest/v1/play_events', {
@@ -471,7 +473,8 @@ document.addEventListener('click', e => { const z = e.target.closest('img.zoomab
     const day = n => { const d = new Date(n.start - 6 * 3600e3).toLocaleDateString(loc(), { weekday:'long', day:'numeric', month:'short' }); return d.charAt(0).toUpperCase() + d.slice(1); };
     const hm = ms => new Date(ms).toLocaleTimeString(loc(), { hour:'2-digit', minute:'2-digit' });
     if (owner && live) html += '<div class="nc-row live"><small><i class="nc-dot"></i>' + c.live + '</small><b>' + c.tonight + ' · ' + c.since.replace('{t}', hm(live.start)) + '</b>' + nums(live) + '</div>';
-    if (owner && last) html += '<div class="nc-row"><small>' + c.last + '</small><b>' + day(last) + '</b>' + nums(last) + '</div>';
+    /* nothing happened that night (no dares, nobody met): don't show it (Aron, 30 Nov) */
+    if (owner && last && (last.dares || last.people)) html += '<div class="nc-row"><small>' + c.last + '</small><b>' + day(last) + '</b>' + nums(last) + '</div>';
     const mem = (data.mine || []).length;
     if (!owner && mem) html += '<div class="nc-row"><small>' + c.mem + '</small><b>' + mem + ' ' + c.enc + '</b></div>';
     if (!html){ if (el) el.remove(); return; }
@@ -485,4 +488,23 @@ document.addEventListener('click', e => { const z = e.target.closest('img.zoomab
     return Promise.all([rpc('owner_home'), rpc('my_encounters')]).then(([home, mine]) => { data = { home, mine }; paint(); });
   }).catch(() => {}), 0);
   document.addEventListener('langchange', paint);
+})();
+
+/* "Try a dare" for someone logged in with a shirt opens THEIR scan page, so they see what people
+   see when they scan them (Aron, 30 Nov). Nothing is counted there (?mine=1). Everyone else
+   keeps the demo. */
+(function myScanPage(){
+  const KEY = 'sd_myshirt';
+  const mine = () => { try{ return sessionStorage.getItem(KEY) || ''; }catch(e){ return ''; } };
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href*="p/?s=demo"]'); const id = mine();
+    if (!a || !id || id === '-') return;
+    e.preventDefault(); location.href = '/p/?s=' + encodeURIComponent(id) + '&mine=1';
+  }, true);
+  if (mine() || typeof loggedIn !== 'function' || !loggedIn()) return;
+  setTimeout(() => sbSession().then(s => {
+    if (!s) return;
+    return fetch(SB.url + '/rest/v1/rpc/owner_home', { method:'POST', headers:{ apikey: SB.key, Authorization:'Bearer ' + s.access_token, 'Content-Type':'application/json' }, body:'{}' })
+      .then(r => r.ok ? r.json() : null).then(h => { const id = h && h.shirts && h.shirts[0]; try{ sessionStorage.setItem(KEY, id || '-'); }catch(e){} });
+  }).catch(() => {}), 300);
 })();

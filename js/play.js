@@ -6,7 +6,7 @@ let current = null, spinning = false, seen = [];
 
 const who = () => (owner && owner.name) ? owner.name : t('thePerson');
 const fill = k => t(k).replace('{name}', who());
-if (!demo) refSave(SHIRT.toLowerCase());
+if (!demo && !MINE_PREVIEW) refSave(SHIRT.toLowerCase());
 
 function show(v){
   VIEWS.forEach(n => $('v-'+n).hidden = n !== v);
@@ -15,7 +15,22 @@ function show(v){
   document.body.style.overflow = v === 'show' ? 'hidden' : '';
   document.body.classList.toggle('showing', v === 'show');
   window.scrollTo(0,0);
+  if (['hi','why','how'].includes(v)) fitIntro($('v-' + v));
 }
+/* The intro screens must fit on one phone screen without scrolling (Aron, 30 Nov). The big
+   picture of each screen (photo, photo stack, the drawn path) shrinks until the page fits. */
+function fitIntro(sec){
+  if (!sec || sec.hidden) return;
+  const vis = sec.querySelector('.ipic, .istack, .ipath'); if (!vis) return;
+  vis.style.zoom = '';
+  requestAnimationFrame(() => {
+    const over = document.documentElement.scrollHeight - window.innerHeight;
+    if (over <= 0) return;
+    const h = vis.offsetHeight; if (!h) return;
+    vis.style.zoom = String(Math.max(.5, (h - over - 4) / h));
+  });
+}
+let fitT; window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => ['hi','why','how'].forEach(v => fitIntro($('v-' + v))), 150); });
 
 /* ----- menu ----- */
 $('mSpinLink').onclick = e => { e.preventDefault(); if (window.sdMenu) window.sdMenu.close(); };
@@ -400,6 +415,12 @@ function byeBye(){ $('leaveBtn').hidden = true; $('igLocked').hidden = true; $('
 $('leaveBtn').onclick = () => (window.sdMem && sdMem.canSayBye()) ? sdMem.toGoodbye() : byeBye();
 $('igReveal').addEventListener('click', () => sbLog('ig_click'));
 
+/* the owner's own preview: a small note on top */
+if (MINE_PREVIEW){
+  const MN = { en:'👀 This is what people see when they scan your shirt. Nothing here is counted.', es:'👀 Esto es lo que ve la gente cuando escanea tu camiseta. Aquí no se cuenta nada.', hu:'👀 Ezt látják, amikor valaki beszkenneli a pólódat. Itt semmi sem számít bele a statisztikádba.' };
+  const n = document.createElement('p'); n.className = 'minenote'; document.querySelector('main').prepend(n);
+  const pn = () => { n.textContent = MN[LANG] || MN.en; }; pn(); document.addEventListener('langchange', pn);
+}
 /* ----- the three intro screens before the spin (29 Nov 2026): who this is, why the shirt, how it works ----- */
 const INTRO = {
   en:{ hiH:'You just scanned {name}’s shirt', hiHAnon:'You just scanned a STREETDARE shirt', hiP1:'This is {name}.', hiP2:'Open-minded and really down to meet new people, so feel free to go up and say hi.',
@@ -447,6 +468,7 @@ function paintIntro(){
     w.querySelector('.iname').textContent = named ? nm : '';
   });
   paintPics(x);
+  ['hi','why','how'].forEach(v => fitIntro($('v-' + v)));
 }
 function paintPics(x){
   const box = $('whyPics'), list = intro.photos.filter(okPic).slice(0, 3);
@@ -540,7 +562,7 @@ function farAsk(){
   };
 }
 async function farCheck(){
-  if (demo || window.STAGE) return;
+  if (demo || window.STAGE || MINE_PREVIEW) return;
   let ans = null; try{ ans = sessionStorage.getItem(farKey()); }catch(e){}
   if (ans === 'no'){ window.SD_REMOTE = true; return; }
   if (ans === 'yes') return;

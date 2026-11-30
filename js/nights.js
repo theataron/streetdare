@@ -252,7 +252,8 @@ function renderOwner(app){
   /* the last-night block only if that night was last night (or earlier tonight); nothing for older nights (Aron, 28 Nov) */
   const nday = ms => new Date(ms - 6 * 3600e3).toLocaleDateString('en-CA', { timeZone: TZ });
   const cand = live ? NIGHTS[1] : NIGHTS[0];
-  const last = cand && [nday(Date.now()), nday(Date.now() - 24 * 3600e3)].includes(nday(cand.start)) ? cand : null;
+  /* ...and only if something happened: a night with 0 people met and 0 dares isn't shown (Aron, 30 Nov) */
+  const last = cand && (cand.people || cand.dares) && [nday(Date.now()), nday(Date.now() - 24 * 3600e3)].includes(nday(cand.start)) ? cand : null;
   if (last) html += lastNightCard(last);
   else if (!live) html += '<div class="kicker">' + esc(t('hey', { n: name })) + '</div>';
   /* stats */
