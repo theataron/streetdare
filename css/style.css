@@ -1100,3 +1100,11 @@ div.savedares{padding-left:0}
 .textaron{margin:6px 0 4px;font-size:1.2rem}
 .irlbig{font-size:.98rem!important;color:var(--ink)!important;line-height:1.4;background:var(--blush);border-radius:14px;padding:12px 14px;margin-top:14px}
 .irlbig b{color:var(--redt)}
+/* 30 Nov (2): the Shirtless Pass upsell texts Aron directly, so it's a red WhatsApp button */
+.upsell .btn.red.wa,html.night .upsell .btn.red.wa{background:var(--red);color:#fff;border-color:#1b1412;font-size:1.2rem}
+/* after a dare: both ways out are the biggest things on the screen */
+#v-done .exits{display:flex!important;flex-direction:column;gap:12px;grid-template-columns:none}
+#v-done .exits .btn.big{width:100%;font-size:1.55rem;line-height:1.1;padding:18px 20px}
+#v-done .exits #leaveBtn{border-width:3px}
+/* the faint background stars are gone (Aron, 30 Nov); the QR pixel clusters stay */
+.bgmap .st{display:none}

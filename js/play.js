@@ -197,8 +197,6 @@ function paintExtras(){
   }
   $('igLockP').textContent = x.lock.replace('{name}', who()); $('igLockBtn').textContent = x.lockBtn;
   $('leaveBtn').textContent = x.leave; $('leaveBtn').hidden = false; $('byeMsg').textContent = x.bye;
-  /* the "come over to me in person" line only makes sense on Aron's own shirt: he sells the pass */
-  if ($('passIrl')) $('passIrl').hidden = SHIRT.toLowerCase() !== 'aron';
   paintStars();
   const m = $('mineLink'); if (m){ m.textContent = x.mine; m.hidden = !isMine; }
 }

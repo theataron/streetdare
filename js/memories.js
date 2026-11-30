@@ -20,7 +20,7 @@ const MEM = {
        saveBtn:'Save it', saveNote:'With Google or your email. Takes 20 seconds, no password.', notNow:'Not now, back to my friends',
        youAnd:'You and {name}', dares:'{n} dares together',
        thxH:'Thank you for making the first step', thxP:'Have an amazing night. Scan a STREETDARE shirt again whenever you want another dare.',
-       passK:'Still out tonight?', passH:'Play with your friends', passP:'With a Shirtless Pass your group gets its own dares for 24 hours: you go up to strangers, collect points and see who wins the night.', passBtn:'Get a Shirtless Pass',
+       passK:'Shirtless Pass 🎟️', passH:'Wanna keep playing with your friends tonight?', passP:'With a Shirtless Pass your group gets its own dares for 24 hours: you go up to strangers, collect points and see who wins the night. Text Aron on WhatsApp and he sends your group the code.', passBtn:'Text Aron! 💬',
        shirtH:'Want your own shirt?', shirtP:'Then strangers come to you, like you just did with {name}.', shirtBtn:'Tell me more', thxSave:'Changed your mind? Save this encounter' },
   es:{ photoL:'Haz la foto de este reto', photoBtn:'Abrir la cámara', retake:'Hacer otra', winL:'¿Quién ha ganado?', you:'Tú',
        hintPhoto:'Haz la foto para terminar.', hintWin:'Toca quién ha ganado para terminar.', hintAns:'Rellena esto para terminar.',
@@ -37,7 +37,7 @@ const MEM = {
        saveBtn:'Guardarlo', saveNote:'Con Google o tu email. 20 segundos, sin contraseña.', notNow:'Ahora no, vuelvo con mis amigos',
        youAnd:'Tú y {name}', dares:'{n} retos juntos',
        thxH:'Gracias por dar el primer paso', thxP:'Que pases una noche increíble. Escanea otra camiseta STREETDARE cuando quieras otro reto.',
-       passK:'¿Sigues de fiesta?', passH:'Juega con tus amigos', passP:'Con un Shirtless Pass tu grupo tiene sus propios retos durante 24 horas: os acercáis a desconocidos, sumáis puntos y veis quién gana la noche.', passBtn:'Quiero un Shirtless Pass',
+       passK:'Shirtless Pass 🎟️', passH:'¿Quieres seguir jugando esta noche con tus amigos?', passP:'Con un Shirtless Pass tu grupo tiene sus propios retos durante 24 horas: os acercáis a desconocidos, sumáis puntos y veis quién gana la noche. Escríbele a Aron por WhatsApp y te manda el código para tu grupo.', passBtn:'¡Escríbele a Aron! 💬',
        shirtH:'¿Quieres tu propia camiseta?', shirtP:'Así es la gente quien viene a ti, como acabas de hacer tú con {name}.', shirtBtn:'Cuéntame más', thxSave:'¿Has cambiado de idea? Guarda este encuentro' },
   hu:{ photoL:'Készítsd el a kihíváshoz a fotót', photoBtn:'Kamera megnyitása', retake:'Új fotó', winL:'Ki nyert?', you:'Te',
        hintPhoto:'A befejezéshez készítsd el a fotót.', hintWin:'A befejezéshez koppints arra, aki nyert.', hintAns:'A befejezéshez töltsd ki.',
@@ -54,7 +54,7 @@ const MEM = {
        saveBtn:'Elmentem', saveNote:'Google-lel vagy e-maillel. 20 másodperc, jelszó nélkül.', notNow:'Most nem, vissza a barátaimhoz',
        youAnd:'Te és {name}', dares:'{n} közös kihívás',
        thxH:'Köszönjük, hogy megtetted az első lépést', thxP:'Érezd jól magad ma este. Szkennelj be újra egy STREETDARE pólót, ha jöhet a következő kihívás.',
-       passK:'Még bulizol?', passH:'Játssz a barátaiddal', passP:'Egy Shirtless Passszal a csapatod 24 órára saját kihívásokat kap: odamentek idegenekhez, pontokat gyűjtötök, és kiderül, ki nyeri az estét.', passBtn:'Kérek egy Shirtless Passt',
+       passK:'Shirtless Pass 🎟️', passH:'Játszanál tovább ma este a barátaiddal?', passP:'Egy Shirtless Passszal a csapatod 24 órára saját kihívásokat kap: odamentek idegenekhez, pontokat gyűjtötök, és kiderül, ki nyeri az estét. Írj Áronnak WhatsAppon, és elküldi a csapatodnak a kódot.', passBtn:'Írj Áronnak! 💬',
        shirtH:'Kéne saját póló?', shirtP:'Akkor hozzád jönnek oda az emberek, ahogy most te mentél oda hozzá: {name}.', shirtBtn:'Mesélj többet', thxSave:'Meggondoltad magad? Mentsd el ezt a találkozást' }
 };
 const m = k => ((MEM[LANG] || MEM.en)[k] || MEM.en[k] || '').replace(/\{name\}/g, who());

@@ -13,7 +13,7 @@ const T = {
        justNow:'Just now · {t}', sealed:'{n} messages waiting for you', sealed1:'1 message waiting for you', sealedP:'They open tomorrow morning. No peeking.',
        soFar:'Tonight so far', started:'{t} · Your night started with the first scan', openTonight:'Open tonight’s timeline →', fullTomorrow:'Your full night lands here tomorrow',
        fullTomorrowP:'With every photo, answer and message, ready to share.',
-       lastNight:'Your last night', openNight:'Open the night →', share:'Share this night', igClicks:'clicks on your Instagram', messages:'messages', msgFor:'{n} messages for you',
+       lastNight:'Your last night', openNight:'Open the night →', share:'Share this night', pickH:'Pick your photos', pickP:'Choose up to 4 for the picture. Tap a photo to add or remove it.', pickGo:'Make the picture', pickN:'{n} of 4 chosen', pickNone:'No photos, just the night', igClicks:'clicks on your Instagram', messages:'messages', msgFor:'{n} messages for you',
        statsH:'Your STREETDARE so far', statsP:'Since your first scan', peopleMet:'people met', peopleMetP:'who did a dare with you and typed your code',
        daresShirt:'dares done with your shirt', scansAll:'scans', msgsAll:'messages received', bestNight:'Best night', bestP:'{d} · {n} dares, your most so far',
        shirtless:'Shirtless dares, counted apart',
@@ -30,7 +30,7 @@ const T = {
        tagTip:'Tag @street.dare so we can repost you.', shTitle:'Your picture is ready', shS1:'Press and hold the picture, then tap “Save image”.', shS2:'Open Instagram (or any app you like) and post it from your photos.', shS3:'Tag @street.dare so we can repost you.', shShow:'Show my picture', shClose:'Close', shHint:'Press and hold the picture, then tap “Save image”.', shareFail:'Saved the image. Post it as a Story from your photos.',
        welcome:'Welcome, {n}', firstMem:'Your first STREETDARE memory', youAnd:'You and {n}', youTold:'You told {n}: “{m}”', seeNights:'See it in your nights ↓',
        theDare:'The dare you did together', follow:'Follow @{ig}',
-       passK:'Still out tonight?', passH:'Play with your friends', passP:'With a Shirtless Pass your group gets its own dares for 24 hours: you go up to strangers, collect points and see who wins the night. Everything lands in your nights, like this one.', passBtn:'Get a Shirtless Pass',
+       passK:'Shirtless Pass 🎟️', passH:'Wanna keep playing with your friends tonight?', passP:'With a Shirtless Pass your group gets its own dares for 24 hours: you go up to strangers, collect points and see who wins the night. Everything lands in your nights, like this one. Text Aron on WhatsApp and he sends your group the code.', passBtn:'Text Aron! 💬',
        shirtH:'Want your own shirt?', shirtP:'Then strangers come to you, and every night leaves you memories like this one.', shirtBtn:'Tell me more', backFriends:'Back to my friends',
        memH:'Your memories', memEmpty:'Nothing here yet. Scan a STREETDARE shirt, do a dare and save the encounter.', peopleThrough:'people met through STREETDARE',
        nightOut:'{w} night out', afternoon:'{w} afternoon', day:'{w}', err:'Something went wrong. Try again.', adminH:'Timelines (admin)', adminP:'Every encounter on every shirt, newest first. Only visible to admins.' },
@@ -40,7 +40,7 @@ const T = {
        justNow:'Ahora mismo · {t}', sealed:'{n} mensajes te esperan', sealed1:'1 mensaje te espera', sealedP:'Se abren mañana por la mañana. Nada de espiar.',
        soFar:'Esta noche hasta ahora', started:'{t} · Tu noche empezó con el primer escaneo', openTonight:'Abrir la línea de esta noche →', fullTomorrow:'Mañana tendrás aquí tu noche entera',
        fullTomorrowP:'Con cada foto, respuesta y mensaje, lista para compartir.',
-       lastNight:'Tu última noche', openNight:'Abrir la noche →', share:'Compartir esta noche', igClicks:'clics en tu Instagram', messages:'mensajes', msgFor:'{n} mensajes para ti',
+       lastNight:'Tu última noche', openNight:'Abrir la noche →', share:'Compartir esta noche', pickH:'Elige tus fotos', pickP:'Elige hasta 4 para la imagen. Toca una foto para añadirla o quitarla.', pickGo:'Crear la imagen', pickN:'{n} de 4 elegidas', pickNone:'Sin fotos, solo la noche', igClicks:'clics en tu Instagram', messages:'mensajes', msgFor:'{n} mensajes para ti',
        statsH:'Tu STREETDARE hasta ahora', statsP:'Desde tu primer escaneo', peopleMet:'personas conocidas', peopleMetP:'que hicieron un reto contigo y escribieron tu código',
        daresShirt:'retos hechos con tu camiseta', scansAll:'escaneos', msgsAll:'mensajes recibidos', bestNight:'Mejor noche', bestP:'{d} · {n} retos, tu récord',
        shirtless:'Retos Shirtless, contados aparte',
@@ -57,7 +57,7 @@ const T = {
        tagTip:'Etiqueta a @street.dare para que te compartamos.', shTitle:'Tu imagen está lista', shS1:'Mantén pulsada la imagen y toca “Guardar imagen”.', shS2:'Abre Instagram (o la app que quieras) y súbela desde tus fotos.', shS3:'Etiqueta a @street.dare para que te compartamos.', shShow:'Ver mi imagen', shClose:'Cerrar', shHint:'Mantén pulsada la imagen y toca “Guardar imagen”.', shareFail:'Imagen guardada. Súbela como historia desde tus fotos.',
        welcome:'Hola, {n}', firstMem:'Tu primer recuerdo STREETDARE', youAnd:'Tú y {n}', youTold:'Le dijiste a {n}: “{m}”', seeNights:'Míralo en tus noches ↓',
        theDare:'El reto que hicisteis juntos', follow:'Sigue a @{ig}',
-       passK:'¿Sigues de fiesta?', passH:'Juega con tus amigos', passP:'Con un Shirtless Pass tu grupo tiene sus propios retos durante 24 horas: os acercáis a desconocidos, sumáis puntos y veis quién gana la noche. Todo acaba en tus noches, como esta.', passBtn:'Quiero un Shirtless Pass',
+       passK:'Shirtless Pass 🎟️', passH:'¿Quieres seguir jugando esta noche con tus amigos?', passP:'Con un Shirtless Pass tu grupo tiene sus propios retos durante 24 horas: os acercáis a desconocidos, sumáis puntos y veis quién gana la noche. Todo acaba en tus noches, como esta. Escríbele a Aron por WhatsApp y te manda el código para tu grupo.', passBtn:'¡Escríbele a Aron! 💬',
        shirtH:'¿Quieres tu propia camiseta?', shirtP:'Así es la gente quien viene a ti, y cada noche te deja recuerdos como este.', shirtBtn:'Cuéntame más', backFriends:'Volver con mis amigos',
        memH:'Tus recuerdos', memEmpty:'Aquí aún no hay nada. Escanea una camiseta STREETDARE, haz un reto y guarda el encuentro.', peopleThrough:'personas conocidas con STREETDARE',
        nightOut:'{w} de fiesta', afternoon:'{w} por la tarde', day:'{w}', err:'Algo ha fallado. Inténtalo otra vez.', adminH:'Líneas de tiempo (admin)', adminP:'Todos los encuentros de todas las camisetas, los más nuevos primero. Solo lo ven los admins.' },
@@ -67,7 +67,7 @@ const T = {
        justNow:'Épp most · {t}', sealed:'{n} üzenet vár rád', sealed1:'1 üzenet vár rád', sealedP:'Holnap reggel nyílnak meg. Nincs leskelődés.',
        soFar:'A mai este eddig', started:'{t} · Az estéd az első szkenneléssel kezdődött', openTonight:'A mai este idővonala →', fullTomorrow:'Holnap itt lesz az egész estéd',
        fullTomorrowP:'Minden fotóval, válasszal és üzenettel, megosztásra készen.',
-       lastNight:'Az utolsó estéd', openNight:'Az este megnyitása →', share:'Este megosztása', igClicks:'kattintás az Instagramodra', messages:'üzenet', msgFor:'{n} üzenet neked',
+       lastNight:'Az utolsó estéd', openNight:'Az este megnyitása →', share:'Este megosztása', pickH:'Válaszd ki a fotóidat', pickP:'Legfeljebb 4-et választhatsz a képhez. Koppints egy fotóra, hogy hozzáadd vagy kivedd.', pickGo:'Kérem a képet', pickN:'{n} / 4 kiválasztva', pickNone:'Fotók nélkül, csak az este', igClicks:'kattintás az Instagramodra', messages:'üzenet', msgFor:'{n} üzenet neked',
        statsH:'A STREETDARE-ed eddig', statsP:'Az első szkenneléstől', peopleMet:'megismert ember', peopleMetP:'aki kihívást csinált veled és beírta a kódodat',
        daresShirt:'kihívás a pólóddal', scansAll:'szkennelés', msgsAll:'kapott üzenet', bestNight:'A legjobb estéd', bestP:'{d} · {n} kihívás, az eddigi csúcs',
        shirtless:'Shirtless kihívások, külön számolva',
@@ -84,7 +84,7 @@ const T = {
        tagTip:'Jelöld meg a @street.dare-t, hogy megoszthassunk.', shTitle:'Kész a képed', shS1:'Nyomd hosszan a képet, aztán koppints a „Kép mentése” gombra.', shS2:'Nyisd meg az Instagramot (vagy bármelyik appot), és töltsd fel a fotóid közül.', shS3:'Jelöld meg a @street.dare-t, hogy megoszthassunk.', shShow:'Mutasd a képem', shClose:'Bezárás', shHint:'Nyomd hosszan a képet, aztán koppints a „Kép mentése” gombra.', shareFail:'Elmentettük a képet. Tedd ki sztoriba a fotóid közül.',
        welcome:'Szia, {n}', firstMem:'Az első STREETDARE emléked', youAnd:'Te és {n}', youTold:'Ezt írtad neki ({n}): „{m}”', seeNights:'Nézd meg az estéid között ↓',
        theDare:'A közös kihívásotok', follow:'Kövesd: @{ig}',
-       passK:'Még bulizol?', passH:'Játssz a barátaiddal', passP:'Egy Shirtless Passszal a csapatod 24 órára saját kihívásokat kap: odamentek idegenekhez, pontokat gyűjtötök, és kiderül, ki nyeri az estét. Minden az estéid közé kerül, mint ez is.', passBtn:'Kérek egy Shirtless Passt',
+       passK:'Shirtless Pass 🎟️', passH:'Játszanál tovább ma este a barátaiddal?', passP:'Egy Shirtless Passszal a csapatod 24 órára saját kihívásokat kap: odamentek idegenekhez, pontokat gyűjtötök, és kiderül, ki nyeri az estét. Minden az estéid közé kerül, mint ez is. Írj Áronnak WhatsAppon, és elküldi a csapatodnak a kódot.', passBtn:'Írj Áronnak! 💬',
        shirtH:'Kéne saját póló?', shirtP:'Akkor hozzád jönnek oda az emberek, és minden este ilyen emlékeket hagy.', shirtBtn:'Mesélj többet', backFriends:'Vissza a barátaimhoz',
        memH:'Az emlékeid', memEmpty:'Itt még nincs semmi. Szkennelj be egy STREETDARE pólót, csináljatok meg egy kihívást, és mentsd el a találkozást.', peopleThrough:'ember, akit a STREETDARE-rel ismertél meg',
        nightOut:'{w} esti buli', afternoon:'{w} délután', day:'{w}', err:'Valami hiba történt. Próbáld újra.', adminH:'Idővonalak (admin)', adminP:'Minden találkozás minden pólón, a legújabb elöl. Csak adminok látják.' }
@@ -214,7 +214,7 @@ function answerHtml(d, who, perspective){
   return h;
 }
 function upsells(){
-  return '<div class="upsell yellow"><small>' + esc(t('passK')) + '</small><h2 class="display">' + esc(t('passH')) + '</h2><p>' + esc(t('passP')) + '</p><a class="btn" href="/?home=1#shop">' + esc(t('passBtn')) + '</a></div>' +
+  return '<div class="upsell yellow"><small>' + esc(t('passK')) + '</small><h2 class="display">' + esc(t('passH')) + '</h2><p>' + esc(t('passP')) + '</p><a class="btn red wa" href="https://wa.me/36308904103" target="_blank" rel="noopener">' + esc(t('passBtn')) + '</a></div>' +
          '<div class="upsell blue"><h2 class="display">' + esc(t('shirtH')) + '</h2><p>' + esc(t('shirtP')) + '</p><a class="btn" href="/?home=1#join">' + esc(t('shirtBtn')) + '</a></div>';
 }
 /* night thumbnails without a photo: a shirt for shirt nights, a ticket for Shirtless Pass nights */
@@ -463,8 +463,37 @@ function cover(ctx, im, x, y, w, h, r){
   const k = Math.max(w / im.width, h / im.height), iw = im.width * k, ih = im.height * k;
   ctx.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); ctx.restore();
 }
+/* Before the picture is drawn, the player picks which photos go on it (Aron, 30 Nov). */
+function pickPhotos(n){
+  const all = (n.photos || []).filter(p => urls[p]);
+  if (all.length <= 1) return Promise.resolve(all);
+  shareCss();
+  return new Promise(resolve => {
+    const chosen = all.slice(0, 4);
+    const ov = document.createElement('div'); ov.className = 'snm'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML = '<div class="box pick"><h2></h2><p class="pp"></p><div class="pgrid"></div><p class="pn"></p><div class="row"><button type="button" class="go"></button><button type="button" class="stay"></button></div></div>';
+    document.body.appendChild(ov);
+    const done = v => { ov.remove(); resolve(v); };
+    ov.onclick = e => { if (e.target === ov) done(null); };
+    ov.querySelector('h2').textContent = t('pickH'); ov.querySelector('.pp').textContent = t('pickP');
+    ov.querySelector('.stay').textContent = t('shClose'); ov.querySelector('.stay').onclick = () => done(null);
+    const grid = ov.querySelector('.pgrid');
+    all.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pph'; b.innerHTML = '<img alt=""><i></i>'; b.querySelector('img').src = urls[p]; b.dataset.p = p; grid.appendChild(b); });
+    const paint = () => {
+      grid.querySelectorAll('.pph').forEach(b => { const i = chosen.indexOf(b.dataset.p); b.classList.toggle('on', i >= 0); b.querySelector('i').textContent = i >= 0 ? String(i + 1) : ''; b.classList.toggle('dim', i < 0 && chosen.length >= 4); });
+      ov.querySelector('.pn').textContent = t('pickN', { n: chosen.length });
+      ov.querySelector('.go').textContent = chosen.length ? t('pickGo') : t('pickNone');
+    };
+    grid.onclick = e => { const b = e.target.closest('.pph'); if (!b) return; const i = chosen.indexOf(b.dataset.p);
+      if (i >= 0) chosen.splice(i, 1); else if (chosen.length < 4) chosen.push(b.dataset.p); paint(); };
+    ov.querySelector('.go').onclick = () => done(chosen.slice());
+    paint();
+  });
+}
 async function shareNight(n, btn){
   if (!n) return;
+  const picked = await pickPhotos(n);
+  if (picked === null) return;
   if (btn) btn.disabled = true;
   try{
     await Promise.all([document.fonts.load('120px Caprasimo'), document.fonts.load('700 40px "DM Sans"')]).catch(() => {});
@@ -481,8 +510,8 @@ async function shareNight(n, btn){
     words.forEach(w => { const tl = line ? line + ' ' + w : w; if (x.measureText(tl).width > 900 && line){ x.fillText(line, 72, y); y += 130; line = w; } else line = tl; });
     x.fillText(line, 72, y);
     /* the photos decide the layout: none, 1, 2, 3, or 4+ (four shown, "+N" on the last). Never an empty placeholder. */
-    const pics = (await Promise.all(n.photos.slice(0, 4).map(p => urls[p] ? loadImg(urls[p]) : null))).filter(Boolean);
-    const more = Math.max(0, n.photos.length - 4);
+    const pics = (await Promise.all(picked.slice(0, 4).map(p => urls[p] ? loadImg(urls[p]) : null))).filter(Boolean);
+    const more = 0;   /* they chose exactly what goes on the picture, so no "+N" */
     const top = y + 70, L0 = 72, FW = W - 144, G = 18;
     const R = pics.length ? Math.min(640, H - 720 - top) : 0;
     const tile = (im, bx, by, bw, bh, deg) => { x.save(); x.translate(bx + bw / 2, by + bh / 2); x.rotate((deg || 0) * Math.PI / 180); x.translate(-(bx + bw / 2), -(by + bh / 2));
@@ -511,19 +540,27 @@ async function shareNight(n, btn){
   if (btn) btn.disabled = false;
 }
 /* Step 1: a pop-up with what to do next. Step 2: the picture itself, as a plain image, so a long press offers "Save image". */
+function shareCss(){
+  if (document.getElementById('shareCss')) return;
+  const st = document.createElement('style'); st.id = 'shareCss';
+  st.textContent = '.snm{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}'
+    + '.snm .box{background:var(--card,#fffdf7);color:var(--ink,#1b1412);border:2px solid var(--ink,#1b1412);border-radius:18px;box-shadow:4px 4px 0 var(--ink,#1b1412);max-width:380px;width:100%;padding:22px 20px;text-align:left}'
+    + '.snm h2{margin:0 0 12px;font-size:1.35rem}.snm ol{margin:0 0 6px;padding-left:22px;line-height:1.45}.snm li{margin:0 0 8px}'
+    + '.snm .row{display:flex;flex-direction:column;gap:10px;margin-top:16px}'
+    + '.snm button{font:inherit;font-weight:700;border-radius:99px;padding:12px 18px;cursor:pointer;border:2px solid var(--ink,#1b1412)}'
+    + '.snm .go{background:var(--red,#e20000);color:#fff}.snm .stay{background:transparent;color:var(--ink,#1b1412)}'
+    + '.snm.pic .box{max-width:340px;text-align:center;padding:14px}.snm img{display:block;width:100%;height:auto;border-radius:12px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}'
+    + '.snm .hint{margin:10px 0 0;font-size:.92rem;font-weight:700}'
+    + '.snm .pick{max-width:420px}.snm .pp{margin:0 0 12px}.snm .pn{margin:10px 0 0;font-weight:700;font-size:.92rem}'
+    + '.snm .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:52vh;overflow:auto}'
+    + '.snm .pph{position:relative;padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;aspect-ratio:1;background:#eee}'
+    + '.snm .pph img{width:100%;height:100%;object-fit:cover;display:block}.snm .pph.on{border-color:var(--red,#e20000)}.snm .pph.dim{opacity:.45}'
+    + '.snm .pph i{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.85);border:2px solid #1b1412;font:700 .85rem/22px "DM Sans",sans-serif;font-style:normal;color:#1b1412;text-align:center}'
+    + '.snm .pph.on i{background:var(--red,#e20000);color:#fff;border-color:#fff}';
+  document.head.appendChild(st);
+}
 function showSharePicture(blob){
-  if (!document.getElementById('shareCss')){
-    const st = document.createElement('style'); st.id = 'shareCss';
-    st.textContent = '.snm{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}'
-      + '.snm .box{background:var(--card,#fffdf7);color:var(--ink,#1b1412);border:2px solid var(--ink,#1b1412);border-radius:18px;box-shadow:4px 4px 0 var(--ink,#1b1412);max-width:380px;width:100%;padding:22px 20px;text-align:left}'
-      + '.snm h2{margin:0 0 12px;font-size:1.35rem}.snm ol{margin:0 0 6px;padding-left:22px;line-height:1.45}.snm li{margin:0 0 8px}'
-      + '.snm .row{display:flex;flex-direction:column;gap:10px;margin-top:16px}'
-      + '.snm button{font:inherit;font-weight:700;border-radius:99px;padding:12px 18px;cursor:pointer;border:2px solid var(--ink,#1b1412)}'
-      + '.snm .go{background:var(--red,#e20000);color:#fff}.snm .stay{background:transparent;color:var(--ink,#1b1412)}'
-      + '.snm.pic .box{max-width:340px;text-align:center;padding:14px}.snm img{display:block;width:100%;height:auto;border-radius:12px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}'
-      + '.snm .hint{margin:10px 0 0;font-size:.92rem;font-weight:700}';
-    document.head.appendChild(st);
-  }
+  shareCss();
   const url = URL.createObjectURL(blob);
   const ov = document.createElement('div'); ov.className = 'snm'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
   document.body.appendChild(ov);
