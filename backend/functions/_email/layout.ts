@@ -4,6 +4,8 @@
 // Email-safe: tables + inline styles. English only (Aron, 30 Nov).
 // This file is copied next to each function's index.ts as ./layout.ts when deploying.
 export const IMG = "https://streetdare.com/img/";
+// Aron's profile photo (his /me avatar), shown next to the sign-off (30 Nov)
+export const ARON_PIC = "https://jlnsqerwiwmbqpzzcskf.supabase.co/storage/v1/object/public/avatars/aron/1794953116528.jpg";
 export const INK = "#1b1412", RED = "#e20000", CREAM = "#fbf8ef", CARD = "#fffdf7", BLUSH = "#f6ddd3", YEL = "#ffc531", MUTE = "#6f625c";
 const HEAD = "'Caprasimo','Arial Black',Arial,sans-serif";
 const BODY = "Arial,Helvetica,sans-serif";
@@ -39,7 +41,7 @@ export const codeBox = (label: string, code: string, notes: string[], size = 34)
 
 export const sign = (name = "Aron", role = "Founder, STREETDARE") =>
   `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0 0"><tr>` +
-  `<td style="width:44px"><div style="width:38px;height:38px;border-radius:50%;background:${RED};border:2px solid ${INK};color:#fff;font:400 18px/38px ${HEAD};text-align:center">${name[0]}</div></td>` +
+  `<td style="width:52px"><img src="${ARON_PIC}" width="44" height="44" alt="${name}" style="display:block;width:44px;height:44px;border-radius:50%;border:2px solid ${INK};object-fit:cover"></td>` +
   `<td style="padding-left:10px;font:15px/1.35 ${BODY};color:${INK}"><b>${name}</b><br><span style="color:${MUTE};font-size:13px">${role}</span></td></tr></table>`;
 
 export const tile = (n: number, label: string, bg: string) =>
