@@ -214,7 +214,7 @@ html.night .board li,html.night .nights li{border-color:#2f2826}
 @media (prefers-reduced-motion:reduce){.lboath::after{animation:none}}
 .lbhint{font-weight:700;font-size:.92rem;text-align:center;min-height:1.3em}
 .lbinvite{background:none;border:2px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;padding:8px 16px;font:700 .82rem "DM Sans",sans-serif;cursor:pointer}
-.lbstart{width:100%;max-width:360px;background:#fff;color:#1b1412;border:3px solid #1b1412;border-radius:99px;padding:18px 20px;font:400 1.6rem "Caprasimo","Bookman Old Style",Georgia,serif;cursor:pointer;box-shadow:4px 4px 0 #1b1412}
+.lbstart{width:100%;max-width:360px;background:#fff;color:#1b1412;border:3px solid #1b1412;border-radius:99px;padding:18px 20px;font:800 1.3rem "DM Sans",system-ui,sans-serif;letter-spacing:0;cursor:pointer;box-shadow:4px 4px 0 #1b1412}
 .lbstart:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #1b1412}
 .lbstart.sure{background:#1b1412;color:#fff;border-color:#fff}
 .lbstart:disabled{opacity:.6}
@@ -352,6 +352,12 @@ html.night .msgs li.sd .bub{background:#1e1a19;border-color:#fff}
 .vbar p{color:#d9cdc6;font-size:.85rem;margin-top:10px}
 /* language choice on the start screen */
 .langs{display:flex;gap:8px;flex-wrap:wrap}
+.gnrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gnrow h2{margin:0;overflow-wrap:anywhere}
+.gnedit{flex:none;background:none;border:2px solid currentColor;border-radius:99px;padding:6px 12px;font:700 .85rem "DM Sans",sans-serif;color:inherit;cursor:pointer}
+.gnform{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gnform input{flex:1 1 180px;min-width:0}
+.gid{display:block;margin-top:8px;opacity:.65;font-weight:700;letter-spacing:.04em}
 .waitdots{display:flex;gap:8px;margin-top:22px}
 .waitdots i{width:12px;height:12px;border-radius:50%;background:var(--red);animation:wdot 1.2s ease-in-out infinite}
 .waitdots i:nth-child(2){animation-delay:.2s}.waitdots i:nth-child(3){animation-delay:.4s}
@@ -598,6 +604,11 @@ html.night .badge{border-color:#211b19}
 
     <!-- GROUP -->
     <section class="pane" id="pane-group" hidden>
+      <section class="panel gnamebox">
+        <div class="gnrow"><h2 id="gName"></h2><button type="button" class="gnedit" id="gRename" hidden></button></div>
+        <form class="gnform" id="gNameForm" hidden><input id="gNameIn" maxlength="40" autocomplete="off"><button class="btn red sm" type="submit" id="gNameSave"></button><button class="btn plain sm" type="button" id="gNameX"></button></form>
+        <small class="gid" id="gId"></small>
+      </section>
       <section class="panel">
         <h2 id="memH"></h2>
         <ul class="board" id="members"></ul>
@@ -723,7 +734,7 @@ const T = {
     endNowH:'End the night early', endNowP:'You started this group, so you can stop it before the 24 hours are up. Everyone’s dares stop and the winner is decided right there. The chat stays open.', endNowBtn:'End the night now',
     endNowConfirm:'End the night for everyone now?\n\nThis cannot be undone. Dares stop for the whole group and the winner is decided straight away.\n\nTo play again you have to get a new Shirtless Pass from Aron.', endNowConfirm2:'Last check: end the night for everyone?',
     pushH:'Get a buzz when the group writes 🔔', pushP:'Turn on notifications and your phone tells you when someone writes in the group or finishes a dare. You can switch it off any time in your phone settings.', pushIos:'⚠️ On iPhone this only works in Safari, from your home screen.\n\n1. Open Safari (not Chrome, not Instagram or WhatsApp).\n2. Go to streetdare.com and log in.\n3. Tap the Share button at the bottom of Safari.\n4. Choose “Add to Home Screen”.\n5. Open STREETDARE from the new icon and log in there again with the same email. The app has its own login.\n6. Open your group, go to Chat and tap the button at the top to turn notifications on.', pushIosOn:'Tap the button and say yes to notifications. Your phone will tell you when someone writes in the group.', pushBlocked:'Notifications are blocked for STREETDARE on this phone. Turn them back on in your phone settings, then come back here.', pushBtn:'Turn on notifications', pushLater:'Not now', pushOn:'Notifications are on 🔔',
-    tDares:'Dares', tChat:'Chat', tResults:'Results', tGroup:'Group', appBackTxt:'Website', endedShort:'Ended', endChat:'No more dares, but the chat stays open 💬', myRank:'You’re #{r} of {n} with {p} points', grpLang:'Group language: {l}. {name} started the group and picks the language for everyone.', grpLangHost:'Group language: {l}. You started the group, so you can change it for everyone:', hostTag:'host', langSaved:'Everyone is now playing in {l} 🌐', phH:'Photos', memH:'Group members', nSite:'← Back to the website', nContact:'Contact ✉️', savePhoto:'Save to Photos 📲', saveHint:'Or press and hold the photo, then tap “Save to Photos” (iPhone) or “Download image” (Android).', chatEmpty:'Say hi to your group 👋', newMsgs:'New messages ↓', fLangL:'Language for the whole group', fLangS:'<b>Everyone in the group plays in this language</b> tonight: the dares, the chat and the leaderboard. Pick one everybody understands — you can change it later.',
+    tDares:'Dares', tChat:'Chat', tResults:'Results', tGroup:'Group', appBackTxt:'Website', endedShort:'Ended', endChat:'No more dares, but the chat stays open 💬', myRank:'You’re #{r} of {n} with {p} points', grpLang:'Group language: {l}. {name} started the group and picks the language for everyone.', grpLangHost:'Group language: {l}. You started the group, so you can change it for everyone:', hostTag:'host', langSaved:'Everyone is now playing in {l} 🌐', phH:'Photos', memH:'Group members', gRename:'✏️ Rename', gSave:'Save', gCancel:'Cancel', gIdL:'Group ID: {id}', gRenamed:'Name changed ✓', gRenameErr:'Couldn’t change the name. Try again.', nSite:'← Back to the website', nContact:'Contact ✉️', savePhoto:'Save to Photos 📲', saveHint:'Or press and hold the photo, then tap “Save to Photos” (iPhone) or “Download image” (Android).', chatEmpty:'Say hi to your group 👋', newMsgs:'New messages ↓', fLangL:'Language for the whole group', fLangS:'<b>Everyone in the group plays in this language</b> tonight: the dares, the chat and the leaderboard. Pick one everybody understands — you can change it later.',
     mnPass:'My nights', mnShop:'Shop 🛍️', mnShopS:'What you can get right now',  mnPassS:'All your Shirtless Pass nights', mnHome:'Home', mnHomeS:'What STREETDARE is', mnTry:'Try a dare 🎲', mnTryS:'See how scanning a shirt works', mnMe:'Profile', mnMeS:'Your name, photo and settings', mnLogin:'Log in', mnLoginS:'Your nights, shirts and stats', mnContact:'Contact ✉️', mnContactS:'Questions, collabs, press', sBrandS:'a game for meeting strangers',
     gH:'Shirtless Pass', gSeats:'{l} of {s} seats left', gSeatsStarted:'{name} has started · {l} of {s} seats left',
     gP:'Play STREETDARE tonight without a shirt. You and your friends go up to strangers, do dares and collect points. Log in to take your seat.',
@@ -783,7 +794,7 @@ const T = {
     endNowH:'Terminar la noche antes', endNowP:'Tú creaste este grupo, así que puedes pararlo antes de que pasen las 24 horas. Los retos se acaban para todos y el ganador se decide en ese momento. El chat sigue abierto.', endNowBtn:'Terminar la noche ya',
     endNowConfirm:'¿Terminar la noche para todos ahora?\n\nEsto no se puede deshacer. Los retos se acaban para todo el grupo y el ganador se decide al instante.\n\nPara volver a jugar tenéis que pedirle otro Shirtless Pass a Aron.', endNowConfirm2:'Última comprobación: ¿terminamos la noche para todos?',
     pushH:'Que te avise cuando escriba el grupo 🔔', pushP:'Activa las notificaciones y tu móvil te avisa cuando alguien escribe en el grupo o termina un reto. Puedes quitarlas cuando quieras en los ajustes del móvil.', pushIos:'⚠️ En iPhone esto solo funciona en Safari, desde tu pantalla de inicio.\n\n1. Abre Safari (no Chrome, ni Instagram ni WhatsApp).\n2. Entra en streetdare.com e inicia sesión.\n3. Toca el botón Compartir abajo en Safari.\n4. Elige «Añadir a pantalla de inicio».\n5. Abre STREETDARE desde el icono nuevo e inicia sesión otra vez con el mismo correo. La app tiene su propia sesión.\n6. Abre tu grupo, ve al Chat y toca el botón de arriba para activar las notificaciones.', pushIosOn:'Toca el botón y acepta las notificaciones. Tu móvil te avisará cuando alguien escriba en el grupo.', pushBlocked:'Las notificaciones de STREETDARE están bloqueadas en este móvil. Vuelve a activarlas en los ajustes y pasa otra vez por aquí.', pushBtn:'Activar las notificaciones', pushLater:'Ahora no', pushOn:'Notificaciones activadas 🔔',
-    tDares:'Retos', tChat:'Chat', tResults:'Resultados', tGroup:'Grupo', appBackTxt:'Web', endedShort:'Terminada', endChat:'Se acabaron los retos, pero el chat sigue abierto 💬', myRank:'Vas #{r} de {n} con {p} puntos', grpLang:'Idioma del grupo: {l}. {name} creó el grupo y elige el idioma para todos.', grpLangHost:'Idioma del grupo: {l}. Creaste el grupo, así que puedes cambiarlo para todos:', hostTag:'anfitrión', langSaved:'Ahora todos juegan en {l} 🌐', phH:'Fotos', memH:'Miembros del grupo', nSite:'← Volver a la web', nContact:'Contacto ✉️', savePhoto:'Guardar en Fotos 📲', saveHint:'O mantén pulsada la foto y toca «Guardar en Fotos» (iPhone) o «Descargar imagen» (Android).', chatEmpty:'Saluda a tu grupo 👋', newMsgs:'Mensajes nuevos ↓', fLangL:'Idioma para todo el grupo', fLangS:'<b>Todo el grupo juega en este idioma</b> esta noche: los retos, el chat y la clasificación. Elige uno que entienda todo el mundo; puedes cambiarlo más tarde.',
+    tDares:'Retos', tChat:'Chat', tResults:'Resultados', tGroup:'Grupo', appBackTxt:'Web', endedShort:'Terminada', endChat:'Se acabaron los retos, pero el chat sigue abierto 💬', myRank:'Vas #{r} de {n} con {p} puntos', grpLang:'Idioma del grupo: {l}. {name} creó el grupo y elige el idioma para todos.', grpLangHost:'Idioma del grupo: {l}. Creaste el grupo, así que puedes cambiarlo para todos:', hostTag:'anfitrión', langSaved:'Ahora todos juegan en {l} 🌐', phH:'Fotos', memH:'Miembros del grupo', gRename:'✏️ Cambiar nombre', gSave:'Guardar', gCancel:'Cancelar', gIdL:'ID del grupo: {id}', gRenamed:'Nombre cambiado ✓', gRenameErr:'No se ha podido cambiar el nombre. Inténtalo otra vez.', nSite:'← Volver a la web', nContact:'Contacto ✉️', savePhoto:'Guardar en Fotos 📲', saveHint:'O mantén pulsada la foto y toca «Guardar en Fotos» (iPhone) o «Descargar imagen» (Android).', chatEmpty:'Saluda a tu grupo 👋', newMsgs:'Mensajes nuevos ↓', fLangL:'Idioma para todo el grupo', fLangS:'<b>Todo el grupo juega en este idioma</b> esta noche: los retos, el chat y la clasificación. Elige uno que entienda todo el mundo; puedes cambiarlo más tarde.',
     mnPass:'Mis noches', mnShop:'Tienda 🛍️', mnShopS:'Lo que ya puedes conseguir',  mnPassS:'Todas tus noches de Shirtless Pass', mnHome:'Inicio', mnHomeS:'Qué es STREETDARE', mnTry:'Prueba un reto 🎲', mnTryS:'Mira cómo funciona escanear una camiseta', mnMe:'Perfil', mnMeS:'Tu nombre, tu foto y tus ajustes', mnLogin:'Entrar', mnLoginS:'Tus noches, camisetas y estadísticas', mnContact:'Contacto ✉️', mnContactS:'Preguntas, colaboraciones, prensa', sBrandS:'un juego para conocer gente',
     gH:'Shirtless Pass', gSeats:'Quedan {l} de {s} plazas', gSeatsStarted:'{name} ya ha empezado · quedan {l} de {s} plazas',
     gP:'Juega a STREETDARE esta noche sin camiseta. Tú y tus amigos os acercáis a desconocidos, hacéis retos y sumáis puntos. Entra para coger tu plaza.',
@@ -843,7 +854,7 @@ const T = {
     endNowH:'Az este korábbi lezárása', endNowP:'Te hoztad létre a csapatot, így le is zárhatod, mielőtt letelne a 24 óra. A kihívások mindenkinek véget érnek, és ott helyben eldől a győztes. A chat nyitva marad.', endNowBtn:'Az este lezárása most',
     endNowConfirm:'Lezárod az estét mindenkinek?\n\nEzt nem lehet visszavonni. A kihívások az egész csapatnak véget érnek, és azonnal eldől a győztes.\n\nHa újra játszanátok, kérnetek kell egy új Shirtless Passt Arontól.', endNowConfirm2:'Utolsó kérdés: lezárjuk az estét mindenkinek?',
     pushH:'Kapcsold be a csoport értesítéseit! 🔔', pushP:'Kapcsold be az értesítéseket, és a telefonod jelezni fog, ha valaki ír a csapatban vagy teljesít egy kihívást. Bármikor kikapcsolhatod a telefon beállításaiban.', pushIos:'⚠️ iPhone-on ez csak Safariban működik, a kezdőképernyőről.\n\n1. Nyisd meg a Safarit (ne a Chrome-ot, ne az Instagramot vagy a WhatsAppot).\n2. Menj a streetdare.com oldalra, és lépj be.\n3. Koppints a Megosztás gombra a Safari alján.\n4. Válaszd a „Hozzáadás a kezdőképernyőhöz” lehetőséget.\n5. Nyisd meg a STREETDARE-t az új ikonról, és lépj be ott is ugyanazzal az e-mail-címmel. Az appnak saját bejelentkezése van.\n6. Nyisd meg a csapatodat, menj a Chatre, és a tetején lévő gombbal kapcsold be az értesítéseket.', pushIosOn:'Koppints a gombra, és engedélyezd az értesítéseket. A telefonod jelezni fog, ha valaki ír a csapatban.', pushBlocked:'A STREETDARE értesítései le vannak tiltva ezen a telefonon. Kapcsold vissza őket a telefon beállításaiban, aztán gyere vissza ide.', pushBtn:'Értesítések bekapcsolása', pushLater:'Most nem', pushOn:'Értesítések bekapcsolva 🔔',
-    tDares:'Kihívások', tChat:'Chat', tResults:'Eredmények', tGroup:'Csapat', appBackTxt:'Weboldal', endedShort:'Vége', endChat:'Több kihívás nincs, de a chat nyitva marad 💬', myRank:'{n} főből #{r}. vagy, {p} ponttal', grpLang:'A csapat nyelve: {l}. A csapatot {name} hozta létre, és ő választja a nyelvet mindenkinek.', grpLangHost:'A csapat nyelve: {l}. Te hoztad létre a csapatot, szóval mindenkinek átállíthatod:', hostTag:'szervező', langSaved:'Innentől mindenki {l} nyelven játszik 🌐', phH:'Fotók', memH:'Csapattagok', nSite:'← Vissza a weboldalra', nContact:'Kapcsolat ✉️', savePhoto:'Mentés a Fotókba 📲', saveHint:'Vagy tartsd lenyomva a fotót, és koppints a „Mentés a Fotókba” (iPhone) vagy a „Kép letöltése” (Android) lehetőségre.', chatEmpty:'Köszönj a csapatodnak 👋', newMsgs:'Új üzenetek ↓', fLangL:'Nyelv az egész csapatnak', fLangS:'<b>Az egész csapat ezen a nyelven játszik</b> ma este: a kihívások, a chat és a ranglista is. Olyat válassz, amit mindenki ért – később te tudod átállítani.',
+    tDares:'Kihívások', tChat:'Chat', tResults:'Eredmények', tGroup:'Csapat', appBackTxt:'Weboldal', endedShort:'Vége', endChat:'Több kihívás nincs, de a chat nyitva marad 💬', myRank:'{n} főből #{r}. vagy, {p} ponttal', grpLang:'A csapat nyelve: {l}. A csapatot {name} hozta létre, és ő választja a nyelvet mindenkinek.', grpLangHost:'A csapat nyelve: {l}. Te hoztad létre a csapatot, szóval mindenkinek átállíthatod:', hostTag:'szervező', langSaved:'Innentől mindenki {l} nyelven játszik 🌐', phH:'Fotók', memH:'Csapattagok', gRename:'✏️ Átnevezés', gSave:'Mentés', gCancel:'Mégse', gIdL:'Csapatazonosító: {id}', gRenamed:'Név módosítva ✓', gRenameErr:'Nem sikerült módosítani a nevet. Próbáld újra.', nSite:'← Vissza a weboldalra', nContact:'Kapcsolat ✉️', savePhoto:'Mentés a Fotókba 📲', saveHint:'Vagy tartsd lenyomva a fotót, és koppints a „Mentés a Fotókba” (iPhone) vagy a „Kép letöltése” (Android) lehetőségre.', chatEmpty:'Köszönj a csapatodnak 👋', newMsgs:'Új üzenetek ↓', fLangL:'Nyelv az egész csapatnak', fLangS:'<b>Az egész csapat ezen a nyelven játszik</b> ma este: a kihívások, a chat és a ranglista is. Olyat válassz, amit mindenki ért – később te tudod átállítani.',
     mnPass:'Az estéim', mnShop:'Bolt 🛍️', mnShopS:'Amit már most megszerezhetsz',  mnPassS:'Az összes Shirtless Pass estéd', mnHome:'Főoldal', mnHomeS:'Mi az a STREETDARE', mnTry:'Próbálj ki egy kihívást 🎲', mnTryS:'Nézd meg, hogyan működik a póló szkennelése', mnMe:'Profil', mnMeS:'A neved, a fotód és a beállításaid', mnLogin:'Belépés', mnLoginS:'Az estéid, pólóid és statisztikáid', mnContact:'Kapcsolat ✉️', mnContactS:'Kérdések, együttműködés, sajtó', sBrandS:'játék, amivel idegenekkel ismerkedhetsz',
     gH:'Shirtless Pass', gSeats:'{s} helyből {l} szabad', gSeatsStarted:'{name} már elkezdődött · {s} helyből {l} szabad',
     gP:'Játssz ma este STREETDARE-t póló nélkül. A barátaiddal idegenekhez mentek oda, kihívásokat csináltok és pontokat gyűjtötök. Lépj be, és foglald el a helyed.',
@@ -1525,7 +1536,30 @@ function renderNight(){
 }
 const LANG_NAMES = { en: 'English', es: 'Español', hu: 'Magyar' };
 const imHost = () => !!(info && user && info.host === user.id);
+/* Group names don't have to be unique: every group is identified by its id (nights.id, a uuid).
+   The short form shown to people is the first 8 characters. The leader can rename the group. */
+const shortId = id => String(id || '').replace(/-/g, '').slice(0, 8).toUpperCase();
+function paintGroupName(){
+  if (!info) return;
+  $('gName').textContent = info.name; $('gId').textContent = t('gIdL', { id: shortId(info.id || night) });
+  $('gRename').hidden = !imHost() || !$('gNameForm').hidden; $('gRename').textContent = t('gRename');
+  $('gNameSave').textContent = t('gSave'); $('gNameX').textContent = t('gCancel');
+}
+$('gRename').onclick = () => { $('gNameIn').value = info.name; $('gNameForm').hidden = false; $('gName').hidden = true; paintGroupName(); $('gNameIn').focus(); };
+$('gNameX').onclick = () => { $('gNameForm').hidden = true; $('gName').hidden = false; paintGroupName(); };
+$('gNameForm').onsubmit = async e => {
+  e.preventDefault();
+  const v = $('gNameIn').value.trim().slice(0, 40); if (!v) return;
+  $('gNameSave').disabled = true;
+  const { data, error } = await sb.rpc('rename_night', { p_night: night, p_name: v });
+  $('gNameSave').disabled = false;
+  if (error || !data || data.status !== 'ok') return toast(t('gRenameErr'));
+  info.name = data.name; $('gNameForm').hidden = true; $('gName').hidden = false;
+  $('nName').textContent = info.name; paintGroupName(); toast(t('gRenamed'));
+  if (isLive()) store.set('sd_pass', JSON.stringify({ id: night, name: info.name, ends: new Date(info.ends_at).getTime() - skew }));
+};
 function paintGroupLang(){
+  paintGroupName();
   const now = LANG_NAMES[info.lang] || info.lang, host = memberById(info.host);
   $('grpLang').textContent = imHost() ? t('grpLangHost', { l: now }) : t('grpLang', { l: now, name: (host && host.name) || '' });
   $('gLangs').hidden = !imHost(); $('gLangNote').hidden = !imHost();
