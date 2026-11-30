@@ -73,22 +73,16 @@ function encSave(e){ try{ store.set(encKey(), JSON.stringify(e)); }catch(x){ try
 /* all the photos of this encounter: one per photo dare, then the goodbye photo */
 const shots = e => (e.dares || []).filter(d => d.thumb || d.photo).map(d => d.thumb).filter(Boolean);
 
-/* ----- photos: shrunk on the phone before upload (low resolution is all we keep) ----- */
-function shrink(file, max, q){
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file), img = new Image();
-    img.onload = () => {
-      const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
-      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url);
-      c.toBlob(b => b ? resolve({ blob: b, thumb: (() => { const t = document.createElement('canvas'), k = Math.min(1, 320 / Math.max(c.width, c.height));
-        t.width = Math.round(c.width * k); t.height = Math.round(c.height * k); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height); return t.toDataURL('image/jpeg', .7); })() })
-        : reject(new Error('blob')), 'image/jpeg', q);
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('img')); };
-    img.src = url;
-  });
+/* ----- photos: shrunk on the phone before upload (low resolution is all we keep) -----
+   sdPhoto (js/photo.js) hands back a canvas that is already upright, whatever way the phone
+   was held, and already shrunk. We only make the blob and the little preview thumbnail. */
+async function shrink(file, max, q){
+  const c = await sdPhoto.canvas(file, max);
+  const blob = await sdPhoto.blob(c, q);
+  const t = document.createElement('canvas'), k = Math.min(1, 320 / Math.max(c.width, c.height));
+  t.width = Math.round(c.width * k); t.height = Math.round(c.height * k);
+  t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
+  return { blob, thumb: t.toDataURL('image/jpeg', .7) };
 }
 const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
 async function upload(blob){

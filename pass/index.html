@@ -17,6 +17,8 @@
 <link rel="preload" href="../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
 <script src="../js/night.js"></script>
+<script src="/js/zoom.js?v=20261201"></script>
+<script src="/js/photo.js?v=20261201"></script>
 <style>
 .pp{padding:4px 0 90px}
 .pp h1{font-size:clamp(2.2rem,10vw,3rem);color:var(--red);transform:rotate(-2deg);margin:12px 0 10px}
@@ -1112,19 +1114,8 @@ function paintPfIgPub(){
   if (has && !pfIgHad) $('pfIgPub').checked = true;   /* typing an Instagram ticks it automatically; they can untick it */
   pfIgHad = has; $('pfIgPubWrap').hidden = !has; $('pfIgPubN').hidden = !has;
 }
-function squareJpeg(file){
-  return new Promise((resolve, reject) => {
-    const img = new Image(), url = URL.createObjectURL(file);
-    img.onload = () => {
-      const side = Math.min(img.naturalWidth, img.naturalHeight), out = 640, c = document.createElement('canvas');
-      c.width = c.height = out;
-      c.getContext('2d').drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, out, out);
-      URL.revokeObjectURL(url); c.toBlob(b => b ? resolve(b) : reject(new Error('blob')), 'image/jpeg', 0.86);
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('img')); };
-    img.src = url;
-  });
-}
+/* a profile picture: upright whichever way the phone was held, then cropped square (js/photo.js) */
+async function squareJpeg(file){ return sdPhoto.blob(await sdPhoto.square(file, 640), 0.86); }
 $('pfPhotoBtn').onclick = () => $('pfPhotoFile').click();
 $('pfPhotoFile').onchange = async () => {
   const f = $('pfPhotoFile').files[0]; $('pfPhotoFile').value = ''; if (!f) return;
@@ -1721,20 +1712,8 @@ $('sGo').onclick = async () => {
   finally{ b.disabled = false; b.textContent = t('sGo') + ' · ' + t('pts', { p: dare.points }); }
 };
 
-/* ---------- photos: shrink on the phone before upload ---------- */
-function shrink(file, max = 1200, q = 0.72){
-  return new Promise((resolve, reject) => {
-    const img = new Image(), url = URL.createObjectURL(file);
-    img.onload = () => {
-      const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
-      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url); c.toBlob(b => b ? resolve(b) : reject(new Error('blob')), 'image/jpeg', q);
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('img')); };
-    img.src = url;
-  });
-}
+/* ---------- photos: upright whichever way the phone was held, then shrunk (js/photo.js) ---------- */
+async function shrink(file, max = 1200, q = 0.72){ return sdPhoto.blob(await sdPhoto.canvas(file, max), q); }
 async function upload(blob){
   const path = night + '/' + user.id + '/' + crypto.randomUUID() + '.jpg';
   const { error } = await sb.storage.from('night-photos').upload(path, blob, { contentType: 'image/jpeg', cacheControl: '3600' });

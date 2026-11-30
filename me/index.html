@@ -13,6 +13,8 @@
 <link rel="preload" href="../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
 <script src="/js/night.js"></script>
+<script src="/js/zoom.js?v=20261201"></script>
+<script src="/js/photo.js?v=20261201"></script>
 <style>
 .me{padding:6px 0 70px}
 .me h1{font-size:clamp(2.2rem,10vw,3rem);color:var(--red);transform:rotate(-2deg);margin:10px 0 6px}
@@ -765,19 +767,8 @@ function paintSetup(){
     setTimeout(paintSetup, 400);
   });
 }
-function squareJpeg(file){
-  return new Promise((resolve, reject) => {
-    const img = new Image(), url = URL.createObjectURL(file);
-    img.onload = () => {
-      const side = Math.min(img.naturalWidth, img.naturalHeight), out = 640, c = document.createElement('canvas');
-      c.width = c.height = out;
-      c.getContext('2d').drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, out, out);
-      URL.revokeObjectURL(url); c.toBlob(b => b ? resolve(b) : reject(new Error('blob')), 'image/jpeg', 0.86);
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('img')); };
-    img.src = url;
-  });
-}
+/* a profile picture: upright whichever way the phone was held, then cropped square (js/photo.js) */
+async function squareJpeg(file){ return sdPhoto.blob(await sdPhoto.square(file, 640), 0.86); }
 $('photoFile').onchange = async () => {
   const f = $('photoFile').files[0]; $('photoFile').value = ''; if (!f) return;
   const b = $('photoBtn'); b.disabled = true; b.textContent = t('photoUp');

@@ -330,7 +330,7 @@ $('spinBtn').onclick = spin;
 $('againBtn').onclick = spin;
 /* the wearer's code is typed the moment you both say yes: it seals the dare, and from then on it counts */
 let codeStage = 'accept';
-function askCode(stage){ codeStage = stage; $('codeIn').value = ''; $('codeErr').hidden = true; show('confirm'); saveCur('confirm'); setTimeout(() => $('codeIn').focus(), 150); }
+function askCode(stage){ codeStage = stage; $('codeIn').value = ''; $('codeErr').hidden = true; show('confirm'); saveCur('confirm'); }
 function toAccept(){ $('accText').textContent = txtIn(current, shLang); paintDare(); show('accept'); saveCur('accept'); if (window.sdMem) sdMem.paintExtras(); }
 $('acceptBtn').onclick = () => { track('accept', { quest: (current || [])[0] }); askCode('accept'); };
 $('changeBtn').onclick = () => { clearCur(); verified = false; resetSpin(); show('spin'); };
@@ -352,8 +352,12 @@ async function finishVerified(){
   finishDare(false);
 }
 
-/* ----- a dare only counts on the owner's profile when the scanner types the owner's 4-digit code ----- */
-const practice = () => demo || !!window.STAGE;
+/* ----- a dare only counts on the owner's profile when the scanner types the owner's 4-digit code -----
+   "Practice" is every way of playing that writes nothing: the demo shirt, and an owner looking at
+   their own scan page from "Try a dare" (?mine=1). Aron, 30 Nov: a dare he tries on his own page
+   was landing in his statistics and his nights, which it must not. Nothing below is sent for it:
+   no confirmed dare, no finished dare, no rating, no photo, no saved encounter. */
+const practice = () => demo || !!window.STAGE || MINE_PREVIEW;
 /* ----- rate the dare: 1–5 empty stars, tap one; tapping another star changes it ----- */
 let rated = 0, ratedDare = null;
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';
@@ -372,15 +376,36 @@ $('stars').onclick = e => {
     body: JSON.stringify({ p_shirt: SHIRT.toLowerCase(), p_device: deviceId(), p_dare_id: q.id || null, p_dare_text: q[0] || null, p_rating: rated, p_verified: verified, p_lang: LANG }) }).catch(() => {});
 };
 function finishDare(counted, igHandle){ rated = 0; ratedDare = current; verified = !!counted; $('byeMsg').hidden = true; if (owner && counted) owner.ig = igHandle || ''; paintExtras(); if (window.sdMem) sdMem.afterDone(counted); clearCur(); track('done', { quest: (current || [])[0], verified: counted }); show('done'); }
-$('codeIn').oninput = () => {
-  $('codeIn').value = $('codeIn').value.replace(/\D/g, '').slice(0, 4); $('codeErr').hidden = true;
-  if ($('codeIn').value.length === 4 && !$('codeBtn').disabled) $('codeForm').requestSubmit();
+/* ----- the keypad -----
+   The code used to be typed on the phone's own keyboard, which meant waiting for it to slide up
+   first. In a dark club that is one step too many, so the digits are on the screen (Aron,
+   30 Nov). The fourth digit sends the code by itself: nothing else to press. */
+function setCode(v){
+  const el = $('codeIn');
+  el.value = String(v).replace(/\D/g, '').slice(0, 4);
+  $('codeErr').hidden = true;
+  if (el.value.length === 4 && !$('codeBtn').disabled) $('codeForm').requestSubmit();
+}
+/* a tap after a full code starts a new one, so a wrong code doesn't need clearing first */
+const codeDigit = d => setCode($('codeIn').value.length >= 4 ? d : $('codeIn').value + d);
+const codeBack = () => setCode($('codeIn').value.slice(0, -1));
+$('dialPad').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  b.dataset.d ? codeDigit(b.dataset.d) : codeBack();
 };
+/* and a real keyboard still works, for anyone on a laptop */
+document.addEventListener('keydown', e => {
+  if ($('v-confirm').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (/^[0-9]$/.test(e.key)){ e.preventDefault(); codeDigit(e.key); }
+  else if (e.key === 'Backspace'){ e.preventDefault(); codeBack(); }
+});
 $('codeForm').onsubmit = async e => {
   e.preventDefault();
   const code = $('codeIn').value, err = $('codeErr'), btn = $('codeBtn');
   if (code.length !== 4){ err.textContent = t('cfShort'); err.hidden = false; return; }
-  if (practice()){ if (code === '1234') return codeStage === 'late' ? finishDare(false) : toAccept(); err.textContent = fill('cfWrong'); err.hidden = false; return; }
+  /* nothing is written, so the code only has to look right: 1234 on the demo shirt, and on your
+     own shirt any four digits, because you already know your real one */
+  if (practice()){ if (MINE_PREVIEW || code === '1234') return codeStage === 'late' ? finishDare(false) : toAccept(); err.textContent = fill('cfWrong'); err.hidden = false; return; }
   btn.disabled = true;
   let res = 'error';
   try{
@@ -393,7 +418,6 @@ $('codeForm').onsubmit = async e => {
   if (res === 'ok'){ verified = true; return codeStage === 'late' ? finishVerified() : toAccept(); }
   if (res === 'error') return codeStage === 'late' ? finishDare(false) : toAccept();
   err.textContent = res === 'locked' ? t('cfLocked') : fill('cfWrong'); err.hidden = false;
-  $('codeIn').select();
 };
 $('codeSkip').onclick = () => { verified = false; codeStage === 'late' ? show('done') : toAccept(); };
 
@@ -521,7 +545,7 @@ document.addEventListener('langchange', () => {
   $('showBtn').textContent = (owner && owner.name) ? fill('showBtn') : t('showBtnAnon');
   $('shNote').textContent = (owner && owner.name) ? fill('shNote') : t('shNoteAnon');
   if (current && !$('v-show').hidden) paintShow();
-  $('cfSub').textContent = fill('cfSub'); $('codeDemo').hidden = !practice();
+  $('cfSub').textContent = fill('cfSub'); $('codeDemo').hidden = !(demo || window.STAGE);
   if (current && !spinning){ $('reel').textContent = txt(current); $('accText').textContent = txtIn(current, shLang); }
   paintDare();
 });

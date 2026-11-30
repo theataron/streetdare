@@ -399,16 +399,8 @@ $('ownerPhotoIn').onchange = async e => {
   }catch(x){ toast(t('err')); }
 };
 function findDare(id){ for (const en of (D.home.encounters || [])) for (const d of (en.dares || [])) if (d.id === id) return d; return null; }
-function shrink(file, max, q){
-  return new Promise((resolve, reject) => {
-    const u = URL.createObjectURL(file), im = new Image();
-    im.onload = () => { const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
-      c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(u); c.toBlob(b => b ? resolve(b) : reject(new Error('blob')), 'image/jpeg', q); };
-    im.onerror = () => { URL.revokeObjectURL(u); reject(new Error('img')); };
-    im.src = u;
-  });
-}
+/* upright whichever way the phone was held, then shrunk (js/photo.js) */
+async function shrink(file, max, q){ return sdPhoto.blob(await sdPhoto.canvas(file, max), q); }
 
 /* ===== the scanner's own memories ===== */
 function renderScanner(app){

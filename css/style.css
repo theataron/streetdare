@@ -632,6 +632,17 @@ body.hot .card.b2{background-color:#2a1d1a}
 .codeform input{width:100%;font:400 2.4rem "Caprasimo","Bookman Old Style",Georgia,serif;letter-spacing:.35em;text-align:center;padding:14px 10px 10px;border:3px solid var(--ink);border-radius:18px;background:var(--card);color:var(--ink)}
 .codeform .wlerr{color:var(--red);font-weight:600}
 body.hot .codeform .wlerr{color:#ffb4a8}
+/* the dare code is typed on its own keypad: in a dark club, waiting for the phone keyboard to
+   slide up was a step too many (Aron, 30 Nov). The keys use --ink / --card, so they follow the
+   light, dark and hot themes on their own. */
+.dialpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:2px 0 4px}
+.dialpad button{font:400 1.9rem/1 "Caprasimo","Bookman Old Style",Georgia,serif;color:var(--ink);
+  background:var(--card);border:2.5px solid var(--ink);border-radius:16px;padding:14px 0 11px;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:3px 3px 0 var(--ink);
+  transition:transform .06s ease,box-shadow .06s ease}
+.dialpad button:active{transform:translate(3px,3px);box-shadow:none}
+.dialpad button.del{font-family:"DM Sans",system-ui,sans-serif;font-size:1.4rem}
+@media (max-width:360px){.dialpad{gap:8px}.dialpad button{font-size:1.6rem;padding:11px 0 9px}}
 
 /* header profile button with the owner's photo */
 .acct.withpic{display:inline-flex;align-items:center;gap:6px;padding-left:4px}

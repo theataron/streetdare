@@ -427,16 +427,12 @@ function sdModal(inner, cls){
   const f = m.querySelector('button'); if (f) f.focus();
   return m;
 }
-function openPhoto(src, alt){
-  if (!src) return;
-  const m = sdModal('<img alt=""><button class="sdclose" type="button" data-close aria-label="Close">✕</button>', 'photo');
-  const i = m.querySelector('img'); i.src = src; i.alt = alt || '';
-}
+/* every picture on the site opens full screen: js/zoom.js, on every page */
+function openPhoto(src, alt){ if (window.sdZoom) sdZoom.show(src, alt); }
 function openInfo(text){
   const m = sdModal('<p></p><button class="btn red" type="button" data-close></button>', 'info');
   m.querySelector('p').textContent = text; m.querySelector('button').textContent = t('gotIt') || 'OK';
 }
-document.addEventListener('click', e => { const z = e.target.closest('img.zoomable'); if (z && !z.hidden) openPhoto(z.src, z.alt); });
 
 /* ===== Logged-in homepage: a summary of your nights on top, the normal homepage below =====
    Shirt owners see tonight (if a night is running) or their last night; people who saved an
