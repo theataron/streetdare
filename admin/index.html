@@ -823,7 +823,7 @@ async function paintTpl(){
   $('tplChips').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === tpl));
   $('tplLang').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.l === tplLang));
   $('tplLang').hidden = true;   /* every email is English only (Aron, 30 Nov) */
-  $('tplTest').hidden = tpl === 'login' || tpl === 'pass_summary';
+  $('tplTest').hidden = tpl === 'login';
   $('tplNote').textContent = TPL_NOTE[tpl]; $('tplTestMsg').textContent = '';
   $('tplSubj').textContent = 'Loading…'; $('tplFrame').srcdoc = '';
   if (tpl === 'login'){
