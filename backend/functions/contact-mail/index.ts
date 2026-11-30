@@ -2,18 +2,20 @@
 // Woken by public.send_contact() (and a 10-minute cron retry). Needs the secret RESEND_API_KEY.
 // The recipient is private.app_secrets 'contact_to'. Reply-To is the visitor, so "Reply" answers them.
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { INK, MUTE, h1, kicker, p, page, pre } from "./layout.ts";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const RESEND = Deno.env.get("RESEND_API_KEY") ?? "";
 const TOPIC: Record<string, string> = { player: "Player / shirt question", collab: "Collaboration", press: "Press", other: "Other", safety: "Safety", report: "🚩 SAFETY REPORT" };
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
 
+// 30 Nov 2026 redesign: internal email in the shared layout (./layout.ts)
 function mailHtml(m: { name: string; email: string; message: string; lang?: string | null }, topic: string) {
-  return `<div style="font:15px/1.5 Arial,sans-serif;color:#1B1412;max-width:560px">
-      <p style="margin:0 0 4px;font:700 12px Arial,sans-serif;letter-spacing:1px;color:#E3141B">STREETDARE · CONTACT FORM</p>
-      <p style="margin:0 0 16px;font:700 18px Arial,sans-serif">${esc(topic)} · ${esc(m.name)}</p>
-      <div style="white-space:pre-wrap;background:#fbf8ef;border-radius:12px;padding:14px 16px">${esc(m.message)}</div>
-      <p style="color:#6b5f58;font-size:13px;margin-top:16px">From ${esc(m.name)} &lt;${esc(m.email)}&gt; · language ${esc(m.lang ?? "-")}<br>Just hit Reply to answer them.</p></div>`;
+  const when = new Date().toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
+  const card = kicker("Contact form · " + esc(topic)) + h1("Message from " + esc(m.name), INK, 24) +
+    p(esc(m.email) + " · language " + esc(m.lang ?? "-") + " · " + when, MUTE, 13) + pre(esc(m.message)) +
+    p("Hit Reply to answer " + esc(m.name) + " directly.", MUTE, 13, 14, 0);
+  return page(card, "Internal email, only sent to you.", esc(topic) + ": message from " + esc(m.name));
 }
 
 Deno.serve(async (req) => {

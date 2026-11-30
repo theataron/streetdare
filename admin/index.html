@@ -806,12 +806,13 @@ $('mMissRows').onclick = async e => {
 };
 
 /* templates */
-const TPL = [['welcome','Welcome (not on the list yet)'],['welcome_listed','Welcome (already on the list)'],['shirt_claimed','Shirt claimed'],['morning_recap','Morning recap'],['contact','Contact form → you'],['login','Login code']];
+const TPL = [['welcome','Welcome (not on the list yet)'],['welcome_listed','Welcome (already on the list)'],['shirt_claimed','Shirt claimed'],['morning_recap','Morning recap'],['pass_summary','Shirtless Pass summary'],['contact','Contact form → you'],['login','Login code']];
 const TPL_NOTE = {
   welcome:'Sent once, about 3 minutes after someone creates an account (email or Google), in the language their profile uses. Text lives in backend/functions/mailer/templates.ts.',
   welcome_listed:'Same email, for people who already switched on STREETDARE emails: the yellow sign-up box becomes a short “you’re on the list” line.',
   shirt_claimed:'Sent right after someone claims a shirt with its DARE- code. Includes their own 4-digit dare code. Text in backend/functions/mailer/templates.ts.',
   morning_recap:'Sent at 12:00 Madrid time to owners whose shirt was scanned in the last 24 h (if recaps are on). Sample numbers here. Text in backend/functions/morning-recap.',
+  pass_summary:'Sent with the 12:00 daily run to everyone in a Shirtless Pass group whose 24 hours ended since the day before: winner, final scores, their points and dares, what the group did, a link to the night and the shirt waitlist. Once per person per night (logged as Morning recap). Sample numbers here.',
   contact:'Every message from streetdare.com/contact/ comes to your inbox like this; Reply answers the visitor.',
   login:'Sent by Supabase (Auth → Email templates: “Magic link” and “Confirm sign up”) through Resend. This preview is the repo copy, backend/emails/login-code.html; {{ .Token }} becomes the 6-digit code. Changing it means pasting the file into Supabase.'
 };
@@ -821,13 +822,13 @@ $('tplLang').innerHTML = [['en','EN'],['es','ES'],['hu','HU']].map(l => '<button
 async function paintTpl(){
   $('tplChips').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === tpl));
   $('tplLang').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.l === tplLang));
-  $('tplLang').hidden = tpl === 'login' || tpl === 'contact';
-  $('tplTest').hidden = tpl === 'login';
+  $('tplLang').hidden = true;   /* every email is English only (Aron, 30 Nov) */
+  $('tplTest').hidden = tpl === 'login' || tpl === 'pass_summary';
   $('tplNote').textContent = TPL_NOTE[tpl]; $('tplTestMsg').textContent = '';
   $('tplSubj').textContent = 'Loading…'; $('tplFrame').srcdoc = '';
   if (tpl === 'login'){
     const r = await fetch('/backend/emails/login-code.html', { cache:'no-store' });
-    $('tplSubj').textContent = 'Subject: {{ .Token }} · your STREETDARE code / tu código';
+    $('tplSubj').textContent = 'Subject: {{ .Token }} is your STREETDARE code';
     $('tplFrame').srcdoc = r.ok ? (await r.text()).replace(/\{\{\s*\.Token\s*\}\}/g, '482913').replace(/\{\{\s*\.SiteURL\s*\}\}/g, 'https://streetdare.com') : '<p style="font:14px sans-serif;padding:12px">Couldn’t load the repo copy.</p>';
     return;
   }

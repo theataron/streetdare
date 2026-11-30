@@ -75,12 +75,12 @@ async function preview(kind: string, lang: L): Promise<Mail | { error: string }>
   if (kind === "welcome") return welcome(lang, { name: "Luca", optedIn: false });
   if (kind === "welcome_listed") return welcome(lang, { name: "Luca", optedIn: true });
   if (kind === "shirt_claimed") return claimed(lang, { name: "Luca", shirt: "luca", code: "1234" });
-  if (kind === "morning_recap" || kind === "contact") {
-    const fn = kind === "morning_recap" ? "morning-recap" : "contact-mail";
+  if (kind === "morning_recap" || kind === "pass_summary" || kind === "contact") {
+    const fn = kind === "contact" ? "contact-mail" : "morning-recap";
     const r = await fetch(`${URL_}/functions/v1/${fn}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-cron-secret": await cronSecret() },
-      body: JSON.stringify({ preview: true, lang }),
+      body: JSON.stringify({ preview: true, lang, kind }),
     });
     if (!r.ok) return { error: `${fn} preview failed (${r.status})` };
     return await r.json();

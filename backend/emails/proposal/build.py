@@ -65,18 +65,16 @@ E = {}
 
 # 1. login code — code only (no "Log me in" link: it opened in other browsers and logged people in the wrong place)
 E["login"] = page(
-    sticker("login") + h1("Here’s your code") +
+    kicker("Your login code") + h1("Here’s your code") +
     p("Type it on the page where you asked for it. It works once and expires in an hour.", MUTE, 15) +
     f'<div style="text-align:center;margin:18px 0 8px"><div style="display:inline-block;background:{BLUSH};border:2px dashed {RED};border-radius:16px;padding:16px 26px;font:700 40px/1 \'Courier New\',Courier,monospace;letter-spacing:9px;color:{INK}">482913</div></div>' +
     p("Tap and hold the code to copy it.", MUTE, 13, 8, 0, align="center") +
-    f'<div style="border-top:2px dashed #e6ddd3;margin:22px 0 14px"></div>' +
-    p("<b>ES</b> Tu código para entrar. Escríbelo en la página donde lo pediste.", MUTE, 13, 0, 4) +
-    p("<b>HU</b> A belépőkódod. Írd be azon az oldalon, ahol kérted.", MUTE, 13, 0, 0),
+    "",
     "Didn’t ask for a code? Just ignore this email, nothing happens.", "Your STREETDARE code: 482913")
 
 # 2. welcome (account created)
 E["welcome"] = page(
-    sticker("welcome") + h1("You just made the first step, Luca") +
+    kicker("Welcome 👋") + h1("You just made the first step, Luca") +
     p("Creating an account is small, but it’s exactly what STREETDARE is about: saying yes before you overthink it.") +
     p("<b>STREETDARE is a shirt with your own QR code on the back.</b> Whoever scans it gets a dare to do with you, so talking to a stranger stops being awkward and starts being fun.") +
     p("Where we are right now:", INK, 15, 6, 8, 700) +
@@ -85,26 +83,24 @@ E["welcome"] = page(
            "More decks are on the way: Street for the daytime, plus Erasmus and Festival."]) +
     box(f'<p style="margin:0 0 4px;font:400 19px/1.2 {HEAD};color:{INK}">Get the Founders’ price</p>' +
         p("It goes to people on our list. We’ll only write about the launch, new decks and events.", INK, 14, 4, 0) +
-        button("https://streetdare.com/me/#emails", "Put me on the list"), YEL) +
-    ticket("Compliment a stranger’s outfit today and ask where it’s from.", "Small step, same muscle. That’s the whole STREETDARE idea.") + sign(),
+        button("https://streetdare.com/me/#emails", "Put me on the list"), YEL) + sign(),
     "You’re getting this one-time email because you just created a STREETDARE account. Questions? Just reply.",
     "Saying yes before you overthink it.")
 
 # 3. shirt claimed
 E["claimed"] = page(
-    sticker("claimed") + h1("Your shirt is yours, Luca") +
+    kicker("It’s official 🎉") + h1("Your shirt is yours, Luca") +
     p("Your shirt is linked to your account. Whoever scans the QR on your back now sees your name and gets a dare to do with you.") +
     box(f'<p style="margin:0 0 6px;font:700 12px/1 {BODY};letter-spacing:1.5px;text-transform:uppercase;color:{RED}">Your dare code</p>'
         f'<p style="margin:0;font:700 34px/1 \'Courier New\',Courier,monospace;letter-spacing:8px;color:{INK}">4821</p>' +
         p("When you both say yes to a dare, tell it to the person who scanned you. That makes the dare count.", INK, 14, 10, 6) +
-        p("<b>You can change it any time</b> in your profile, for example if too many people know it.", INK, 14, 0, 0), BLUSH, True) +
+        p("<b>You can change it any time in your profile.</b>", INK, 14, 0, 0), BLUSH, True) +
     p("Get it ready for its first night:", INK, 15, 18, 8, 700) +
     stars(["<b>Add a photo</b> so people know they found the right person.",
            "<b>Add dares of your own.</b> They’re mixed into your deck when someone scans you.",
            "<b>Add your Instagram</b>, shown only after a dare you did together."]) +
     button("https://streetdare.com/me/", "Set up your shirt") +
-    p("You can always say no to a dare, no explanation needed. Have an amazing first night 🙌", MUTE, 14, 14, 0, align="center") +
-    ticket("Swap an item of clothing with someone and take a pic.", "Your first dare for the first night out. Reply with the photo, we’d love to see it.") + sign(),
+    p("You can always say no to a dare, no explanation needed. Have an amazing first night 🙌", MUTE, 14, 14, 0, align="center") + sign(),
     "You’re getting this because a STREETDARE shirt was linked to your account. Not you? Reply to this email.",
     "Your dare code is inside.")
 
@@ -113,35 +109,33 @@ def tile(n, label, bg):
     return (f'<td width="33%" style="padding:4px"><div style="background:{bg};border:2px solid {INK};border-radius:16px;padding:14px 4px;text-align:center">'
             f'<div style="font:400 38px/1 {HEAD};color:{INK}">{n}</div><div style="font:700 12px/1.3 {BODY};color:{INK};margin-top:6px">{label}</div></div></td>')
 E["recap"] = page(
-    sticker("recap") + kicker("Saturday 29 Nov") + h1("Morning, Luca ☀️") +
+    kicker("Last night · Saturday 29 Nov") + h1("Morning, Luca ☀️") +
     p("Here’s what your shirt did last night.", MUTE, 15) +
     f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 10px"><tr>{tile(9,"scans","#ffffff")}{tile(4,"dares done",YEL)}{tile(4,"new people",BLUSH)}</tr></table>' +
     box(f'<p style="margin:0 0 6px;font:700 12px/1 {BODY};letter-spacing:1.5px;text-transform:uppercase;color:{RED}">Your last dare</p>'
         f'<p style="margin:0;font:400 20px/1.25 {HEAD};color:{INK}">“Swap one item of clothing for the rest of the song.”</p>', "#ffffff") +
     p("📍 Scanned in Budapest", MUTE, 14, 12, 0) +
     button("https://streetdare.com/nights/", "See your night") +
-    p("Wear it again this weekend and let the next stranger make the first step.", MUTE, 14, 14, 0, align="center") +
-    ticket("Find someone from a country neither of you has been to and take a pic with them.", "One to try next time you’re out."),
+    p("Wear it again this weekend and let the next stranger make the first step.", MUTE, 14, 14, 0, align="center"),
     "You get this because you own a STREETDARE shirt. <a href='https://streetdare.com/me/#recap' style='color:#6f625c'>Turn off recaps</a>",
     "9 scans, 4 dares, 4 new people.")
 
 # 5. waitlist welcome (Apps Script, now plain text)
 E["waitlist"] = page(
-    sticker("waitlist") + h1("Welcome to STREETDARE") +
+    kicker("You’re on the list 🎟️") + h1("Welcome to STREETDARE") +
     p("Most people at bars and clubs actually want to meet someone new. They just don’t know how to take the first step.") +
     p("So we made a shirt with a live QR code on the back: a stranger scans it, gets a dare, and does it with you. Easy excuse, real conversations. Starting in Madrid and Budapest.") +
     p("What happens now:", INK, 15, 6, 8, 700) +
     stars(["We write as soon as the shirts are ready to order.",
            "You get the <b>Founders’ price</b>, because you joined before launch.",
            "Now and then: new decks, features and STREETDARE nights. No daily spam."]) +
-    button("https://streetdare.com/?home=1", "See what STREETDARE is") +
-    ticket("Be someone’s wingman tonight: introduce a friend to someone new within 5 minutes.", "No shirt needed for this one.") + sign(),
+    button("https://streetdare.com/?home=1", "See what STREETDARE is") + sign(),
     "Don’t want these emails? Reply “unsubscribe” and we’ll take you off the list.",
     "We’ll write once, when the shirts are ready.")
 
 # 6. launch
 E["launch"] = page(
-    sticker("launch") + h1("STREETDARE is live") +
+    kicker("It’s launch day 🚀") + h1("STREETDARE is live") +
     p("Thanks for being here from the very beginning. Our made-to-order shirts are officially out: your own QR code, your own dares, and stats from your nights.") +
     box(f'<p style="margin:0 0 6px;font:700 12px/1 {BODY};letter-spacing:1.5px;text-transform:uppercase;color:{RED}">Your Founders’ price code</p>'
         f'<p style="margin:0;font:700 30px/1 \'Courier New\',Courier,monospace;letter-spacing:5px;color:{INK}">FOUNDER-7Q2K</p>' +
@@ -153,11 +147,10 @@ E["launch"] = page(
 
 # 7. not in your country yet
 E["notyet"] = page(
-    sticker("notyet") + h1("We haven’t forgotten Germany") +
+    kicker("Launch day 🌍") + h1("We haven’t forgotten Germany") +
     p("Today our first shirts go live in Spain and Hungary. We can’t ship to Germany yet, and I didn’t want you to find that out at checkout.") +
     box(p("<b>You stay on the list.</b> You’ll be among the first to know when we ship to Germany, and your Founders’ price will wait for you.", INK, 15, 0, 0), YEL) +
-    p("Questions? Just reply. I read every email.", MUTE, 15, 16, 0) +
-    ticket("Be someone’s wingman this weekend: introduce a friend to someone new.", "Practice for when the shirts reach you.") + sign(),
+    p("Questions? Just reply. I read every email.", MUTE, 15, 16, 0) + sign(),
     "You’re getting this because you joined the STREETDARE list. Reply “unsubscribe” to leave it.",
     "Your Founders’ price will wait for you.")
 
