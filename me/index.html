@@ -562,8 +562,8 @@ function paintDares(){
       '<div class="acts"><label class="tog"><input type="checkbox" name="active"' + (r.active ? ' checked' : '') + '>' + t('liveL') + '</label>' +
       '<button class="mini plain" name="edit">' + t('edit') + '</button><button class="mini plain" name="del">' + t('del') + '</button></div>') +
     '</div>').join('') : '<p class="sub" style="margin:0">' + t('daresEmpty') + '</p>';
-  $('dareForm').hidden = myDares.length >= 10;
-  if (myDares.length >= 10){ $('myDares').insertAdjacentHTML('beforeend', '<p class="sub" style="margin:10px 0 0">' + t('limit') + '</p>'); }
+  $('dareForm').hidden = myDares.length >= 200;   /* "as many as you like": the database stops at 200 */
+  if (myDares.length >= 200){ $('myDares').insertAdjacentHTML('beforeend', '<p class="sub" style="margin:10px 0 0">' + t('limit') + '</p>'); }
   $('myDares').querySelectorAll('.dare').forEach(row => {
     const id = Number(row.dataset.id), r = myDares.find(x => x.id === id);
     const act = row.querySelector('[name=active]'); if (!act) return;
