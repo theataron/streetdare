@@ -42,7 +42,7 @@ function html(t: Record<string, string>, name: string, s: { scans: number; dares
   const card = kicker("Last night · " + esc(day)) + h1(esc(t.hi.replace("{name}", name))) +
     p(esc(t.intro), MUTE, 15) +
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 10px"><tr>` +
-    tile(s.scans, s.scans === 1 ? t.scan1 : t.scans, "#ffffff") + tile(s.dares, s.dares === 1 ? t.dare1 : t.dares, YEL) + tile(s.people, s.people === 1 ? t.person1 : t.people, BLUSH) +
+    tile(s.scans, s.scans === 1 ? t.scan1 : t.scans, "red") + tile(s.dares, s.dares === 1 ? t.dare1 : t.dares, "yellow") + tile(s.people, s.people === 1 ? t.person1 : t.people, "blue") +
     `</tr></table>` +
     (s.top ? quote(esc(t.top), esc(s.top)) : "") +
     (s.places.length ? p("📍 " + esc(t.where) + " " + esc(s.places.join(", ")), MUTE, 14, 12, 0) : "") +
@@ -72,7 +72,7 @@ function passHtml(night: { id: string; name: string }, me: Row, board: Row[], da
   const card = kicker("Shirtless Pass · " + esc(night.name)) + h1(title) +
     p("Your group’s 24 hours of dares are over. Here’s how it went.", MUTE, 15) +
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 10px"><tr>` +
-    tile(me.points, "your points", "#ffffff") + tile(me.dares, me.dares === 1 ? "dare you did" : "dares you did", YEL) + tile(groupDares, groupDares === 1 ? "dare by the whole group" : "dares by the whole group", BLUSH) + `</tr></table>` +
+    tile(me.points, "your points", "red") + tile(me.dares, me.dares === 1 ? "dare you did" : "dares you did", "yellow") + tile(groupDares, groupDares === 1 ? "dare by the whole group" : "dares by the whole group", "blue") + `</tr></table>` +
     (rows ? box(`<p style="margin:0 0 4px;font:700 12px/1 Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#e20000">Final scores</p>` +
       `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>`, "#ffffff") : "") +
     (done ? p("What your group did:", INK, 15, 18, 8, 700) + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${done}</table>` : "") +

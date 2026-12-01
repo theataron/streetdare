@@ -46,12 +46,12 @@ export const sign = (name = "Aron", role = "Founder, STREETDARE") =>
 
 // Stat in a big fat star (1 Dec, Aron: the boxes looked cheap). The star is a background image so the
 // number sits on it; clients without background images (Outlook desktop) just show the number.
-const STAR_OF: Record<string, string> = { "#ffffff": "white", [YEL]: "yellow", [BLUSH]: "blush" };
-export const tile = (n: number, label: string, bg: string) => {
-  const src = `${IMG}email-statstar-${STAR_OF[bg] ?? "yellow"}.png`;
+// star: "red" | "yellow" | "blue" (1 Dec: red, yellow, blue). Numbers are white on red and blue.
+export const tile = (n: number, label: string, star = "yellow") => {
+  const src = `${IMG}email-statstar-${star}.png`, fg = star === "yellow" ? INK : "#ffffff";
   return `<td width="33%" align="center" valign="top" style="padding:4px 2px">` +
     `<table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr>` +
-    `<td width="112" height="102" align="center" valign="middle" background="${src}" style="width:112px;height:102px;background-image:url(${src});background-size:112px 112px;background-repeat:no-repeat;background-position:center;padding-top:10px;font:400 34px/1 ${HEAD};color:${INK}">${n}</td>` +
+    `<td width="112" height="102" align="center" valign="middle" background="${src}" style="width:112px;height:102px;background-image:url(${src});background-size:112px 112px;background-repeat:no-repeat;background-position:center;padding-top:10px;font:400 34px/1 ${HEAD};color:${fg}">${n}</td>` +
     `</tr></table><div style="font:700 13px/1.3 ${BODY};color:${INK};margin-top:4px">${esc(label)}</div></td>`;
 };
 
