@@ -44,9 +44,16 @@ export const sign = (name = "Aron", role = "Founder, STREETDARE") =>
   `<td style="width:52px"><img src="${ARON_PIC}" width="44" height="44" alt="${name}" style="display:block;width:44px;height:44px;border-radius:50%;border:2px solid ${INK};object-fit:cover"></td>` +
   `<td style="padding-left:10px;font:15px/1.35 ${BODY};color:${INK}"><b>${name}</b><br><span style="color:${MUTE};font-size:13px">${role}</span></td></tr></table>`;
 
-export const tile = (n: number, label: string, bg: string) =>
-  `<td width="33%" style="padding:4px"><div style="background:${bg};border:2px solid ${INK};border-radius:16px;padding:14px 4px;text-align:center">` +
-  `<div style="font:400 38px/1 ${HEAD};color:${INK}">${n}</div><div style="font:700 12px/1.3 ${BODY};color:${INK};margin-top:6px">${esc(label)}</div></div></td>`;
+// Stat in a big fat star (1 Dec, Aron: the boxes looked cheap). The star is a background image so the
+// number sits on it; clients without background images (Outlook desktop) just show the number.
+const STAR_OF: Record<string, string> = { "#ffffff": "white", [YEL]: "yellow", [BLUSH]: "blush" };
+export const tile = (n: number, label: string, bg: string) => {
+  const src = `${IMG}email-statstar-${STAR_OF[bg] ?? "yellow"}.png`;
+  return `<td width="33%" align="center" valign="top" style="padding:4px 2px">` +
+    `<table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr>` +
+    `<td width="112" height="102" align="center" valign="middle" background="${src}" style="width:112px;height:102px;background-image:url(${src});background-size:112px 112px;background-repeat:no-repeat;background-position:center;padding-top:10px;font:400 34px/1 ${HEAD};color:${INK}">${n}</td>` +
+    `</tr></table><div style="font:700 13px/1.3 ${BODY};color:${INK};margin-top:4px">${esc(label)}</div></td>`;
+};
 
 export const quote = (label: string, text: string) =>
   box(`<p style="margin:0 0 6px;font:700 12px/1 ${BODY};letter-spacing:1.5px;text-transform:uppercase;color:${RED}">${label}</p>` +

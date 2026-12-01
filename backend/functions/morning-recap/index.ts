@@ -72,7 +72,7 @@ function passHtml(night: { id: string; name: string }, me: Row, board: Row[], da
   const card = kicker("Shirtless Pass · " + esc(night.name)) + h1(title) +
     p("Your group’s 24 hours of dares are over. Here’s how it went.", MUTE, 15) +
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 10px"><tr>` +
-    tile(me.points, "your points", "#ffffff") + tile(me.dares, me.dares === 1 ? "dare you did" : "dares you did", YEL) + tile(groupDares, "group dares", BLUSH) + `</tr></table>` +
+    tile(me.points, "your points", "#ffffff") + tile(me.dares, me.dares === 1 ? "dare you did" : "dares you did", YEL) + tile(groupDares, groupDares === 1 ? "dare by the whole group" : "dares by the whole group", BLUSH) + `</tr></table>` +
     (rows ? box(`<p style="margin:0 0 4px;font:700 12px/1 Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#e20000">Final scores</p>` +
       `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>`, "#ffffff") : "") +
     (done ? p("What your group did:", INK, 15, 18, 8, 700) + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${done}</table>` : "") +
