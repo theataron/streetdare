@@ -115,6 +115,19 @@ html.night .shirtpick button.on{background:var(--ink);color:#121012}
 html.night .steps li.done .ck{background:#1d7a43;color:#fff}
 html.night .pill{background:#173826;color:#8fe0ad}
 html.night .nudge .btn{background:#fff;color:#1b1412}
+.shownslots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 8px}
+.shownslot{position:relative;aspect-ratio:3/4;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--bg)}
+.shownslot.empty{border-style:dashed;display:flex;align-items:center;justify-content:center;color:var(--mute);font-weight:700}
+.shownslot img{width:100%;height:100%;object-fit:cover;display:block}
+.shownx{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:.78rem;line-height:1;cursor:pointer;padding:0}
+.showncount{font-size:.85rem;color:var(--mute);margin:0 0 10px}
+.panel .shownnote{font-size:.82rem;margin-bottom:6px}
+.shownsub{font-size:1rem;font-weight:700;margin:14px 0 8px}
+.showngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.shownpic{position:relative;padding:0;border:2.5px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--bg);aspect-ratio:1;cursor:pointer}
+.shownpic img{width:100%;height:100%;object-fit:cover;display:block}
+.shownpic.on{outline:3px solid var(--red);outline-offset:2px}
+.shownpic.on::after{content:"\2713";position:absolute;top:2px;right:5px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85)}
 </style>
 </head>
 <body>
@@ -204,6 +217,18 @@ html.night .nudge .btn{background:#fff;color:#1b1412}
           <p class="err" id="profErr" hidden></p>
           <button class="btn red" type="submit" id="profBtn"></button>
         </form>
+      </section>
+
+      <!-- photos shown on the scan page (owners only) -->
+      <section class="panel" id="p-shown" hidden>
+        <h2 id="shownH"></h2>
+        <p class="sub" id="shownP"></p>
+        <div class="shownslots" id="shownSlots"></div>
+        <p class="showncount" id="shownCount"></p>
+        <p class="sub shownnote" id="shownNote"></p>
+        <h3 class="shownsub" id="shownGalH"></h3>
+        <p class="sub" id="shownEmpty" hidden></p>
+        <div class="showngrid" id="shownGrid"></div>
       </section>
 
       <!-- no shirt yet -->
@@ -334,6 +359,7 @@ const T = {
        photoAdd:'Add photo', photoChange:'Change photo', photoDel:'Remove', photoUp:'Uploading…', photoSaved:'Photo saved. Scanners see it now.', photoBad:'That image didn’t work. Try a JPG or PNG.',
        codeH:'Your dare code', codeP:'After a dare, the person who scanned you types this code on their phone, and only then does the dare count on your profile. Tell it to the people you actually did a dare with.', newCode:'Make a new code', codeNew:'New code ready',
        profH:'Your profile', nameL:'First name', nameS:'This is what someone sees when they scan your shirt.', igL:'Instagram (optional)', igPubL:'Show my Instagram after someone completes a dare with me', igPubN:'Adding your Instagram shows it automatically. Untick this if you don’t want others to see it.', saveProf:'Save', saved:'Saved', badIg:'That Instagram handle doesn’t look right.',
+       shownH:'Photos on your shirt', shownP:'Pick up to 3 photos from your nights. Anyone who scans your shirt sees them before they spin a dare.', shownCount:'{n} of 3 chosen', shownNote:'Only pick photos that everyone in them is happy for strangers to see. While a photo is chosen, anyone who scans your shirt can see it.', shownGalH:'From your nights', shownEmpty:'No photos yet. They turn up here once someone scans your shirt and you do a dare with a photo together.', shownFull:'Three is the most you can show. Take one off first.', shownWorking:'Saving…', shownSaved:'It’s on your shirt ✓', shownOff:'Taken off your shirt', shownRm:'Take off', shownErr:'Couldn’t save that. Try again.',
        accH:'Account', loggedAs:'Logged in as {e}', logout:'Log out', del2:'Delete my account', delConfirm:'Delete your account? Your own dares are deleted and the shirt is unlinked from you. This can’t be undone.', err:'Something went wrong. Try again.' },
   hu:{ hello:'Szia, {n}', title:'A profilod', claimH:'Igényeld a pólódat', claimP:'Minden STREETDARE pólóhoz jár egy igénylőkód. Írd be ide, és a póló a tiéd: a statisztikáid, a kihívásaid és a neved a szkennelési oldalon.',
        claimBtn:'Igénylem a pólómat', claiming:'Ellenőrzés…', claimBad:'Ez a kód nem működött. Ellenőrizd, vagy lehet, hogy már igényelték.', noShirt:'Még nincs pólód? <a href="../#join">Csatlakozz a közösséghez</a>, és szólunk, amint elkészülnek.', claimed:'A tiéd! 🎉',
@@ -363,6 +389,7 @@ const T = {
        photoAdd:'Fotó feltöltése', photoChange:'Fotó cseréje', photoDel:'Eltávolítás', photoUp:'Feltöltés…', photoSaved:'Fotó elmentve. Már látják, akik beszkennelnek.', photoBad:'Ez a kép nem működött. Próbáld JPG-vel vagy PNG-vel.',
        codeH:'A kihíváskódod', codeP:'Egy kihívás után az, aki beszkennelt, beírja ezt a kódot a telefonján, és csak ekkor számít a kihívás a profilodon. Azoknak mondd meg, akikkel tényleg megcsináltatok egy kihívást.', newCode:'Új kódot kérek', codeNew:'Kész az új kód',
        profH:'A profilod', nameL:'Keresztnév', nameS:'Ezt látja az, aki beszkenneli a pólódat.', igL:'Instagram (nem kötelező)', igPubL:'Mutassa az Instagramomat, miután valaki teljesített velem egy kihívást', igPubN:'Ha megadod az Instagramodat, automatikusan látszik. Vedd ki a pipát, ha nem szeretnéd, hogy mások lássák.', saveProf:'Mentés', saved:'Elmentve', badIg:'Ez az Instagram-név nem tűnik jónak.',
+       shownH:'Fotók a pólódon', shownP:'Válassz ki legfeljebb 3 fotót az estéidről. Aki beszkenneli a pólódat, pörgetés előtt ezeket látja.', shownCount:'{n}/3 kiválasztva', shownNote:'Csak olyan fotót válassz, amit mindenki vállal rajta idegenek előtt is. Amíg egy fotó ki van választva, látja mindenki, aki beszkenneli a pólódat.', shownGalH:'Az estéidről', shownEmpty:'Még nincs fotó. Akkor jelennek meg itt, ha valaki beszkennel, és csináltok együtt egy fotós kihívást.', shownFull:'Legfeljebb 3 fotót mutathatsz. Előbb vegyél le egyet.', shownWorking:'Mentés…', shownSaved:'Felkerült a pólódra ✓', shownOff:'Lekerült a pólódról', shownRm:'Leveszem', shownErr:'Nem sikerült menteni. Próbáld újra.',
        accH:'Fiók', loggedAs:'Bejelentkezve: {e}', logout:'Kijelentkezés', del2:'Fiók törlése', delConfirm:'Törlöd a fiókodat? A saját kihívásaid törlődnek, és a póló már nem lesz hozzád kötve. Ez nem vonható vissza.', err:'Valami hiba történt. Próbáld újra.' },
   es:{ hello:'Hola {n}', title:'Tu perfil', claimH:'Reclama tu camiseta', claimP:'Cada camiseta STREETDARE viene con un código. Escríbelo aquí y la camiseta es tuya: tus estadísticas, tus retos y tu nombre en la página del escaneo.',
        claimBtn:'Reclamar mi camiseta', claiming:'Comprobando…', claimBad:'Ese código no ha funcionado. Revísalo; puede que ya esté reclamado.', noShirt:'¿Aún no tienes camiseta? <a href="../#join">Únete a la comunidad</a> y te avisamos cuando estén listas.', claimed:'¡Es tuya! 🎉',
@@ -392,6 +419,7 @@ const T = {
        photoAdd:'Añadir foto', photoChange:'Cambiar foto', photoDel:'Quitar', photoUp:'Subiendo…', photoSaved:'Foto guardada. Ya la ven al escanearte.', photoBad:'Esa imagen no ha funcionado. Prueba con un JPG o PNG.',
        codeH:'Tu código de reto', codeP:'Después de un reto, quien te ha escaneado escribe este código en su móvil, y solo entonces el reto cuenta en tu perfil. Díselo a la gente con la que de verdad has hecho un reto.', newCode:'Crear un código nuevo', codeNew:'Código nuevo listo',
        profH:'Tu perfil', nameL:'Nombre', nameS:'Esto es lo que ve quien escanea tu camiseta.', igL:'Instagram (opcional)', igPubL:'Mostrar mi Instagram cuando alguien complete un reto conmigo', igPubN:'Si añades tu Instagram, se muestra automáticamente. Desmárcalo si no quieres que lo vean los demás.', saveProf:'Guardar', saved:'Guardado', badIg:'Ese usuario de Instagram no parece correcto.',
+       shownH:'Fotos en tu camiseta', shownP:'Elige hasta 3 fotos de tus noches. Quien escanee tu camiseta las ve antes de girar un reto.', shownCount:'{n} de 3 elegidas', shownNote:'Elige solo fotos que todas las personas que salen en ellas acepten mostrar a desconocidos. Mientras una foto esté elegida, la ve cualquiera que escanee tu camiseta.', shownGalH:'De tus noches', shownEmpty:'Aún no hay fotos. Aparecen aquí cuando alguien escanea tu camiseta y hacéis juntos un reto con foto.', shownFull:'Puedes mostrar 3 como máximo. Quita una primero.', shownWorking:'Guardando…', shownSaved:'Ya está en tu camiseta ✓', shownOff:'Quitada de tu camiseta', shownRm:'Quitar', shownErr:'No se ha podido guardar. Inténtalo otra vez.',
        accH:'Cuenta', loggedAs:'Has entrado como {e}', logout:'Salir', del2:'Borrar mi cuenta', delConfirm:'¿Borrar tu cuenta? Se borran tus retos propios y la camiseta deja de estar vinculada a ti. No se puede deshacer.', err:'Algo ha fallado. Inténtalo otra vez.' }
 };
 let L = lang(), user = null, profile = null, shirts = [], shirt = null, decks = [], interest = new Set(), events = [], channel = null;
@@ -429,6 +457,7 @@ function paint(){
   $('logout').textContent = t('logout'); $('delAcc').textContent = t('del2');
   paintProfile(); paintNameCheck(); paintUser(); paintCountry(); saveLang();
   if (shirt){ paintStats(); paintDares(); paintDecks(); }
+  paintShown();
   liftSetup(); paintSetup();
 }
 window.paintLangPick = langPicker($('lang'), () => L, code => { L = code; setLang(L); paint(); });
@@ -458,7 +487,7 @@ new MutationObserver(paintQuick).observe($('shirtArea'), { attributes: true, att
      The live-group bar at the top of the page is the way back into the night. */
   user = session.user;
   const [p, d, i] = await Promise.all([
-    sb.from('profiles').select('name, role, avatar_url, instagram, instagram_public, marketing_opt_in, name_confirmed, country, country_confirmed, username, recap_opt_in, lang, setup_done').eq('id', user.id).maybeSingle(),
+    sb.from('profiles').select('name, role, avatar_url, instagram, instagram_public, marketing_opt_in, name_confirmed, country, country_confirmed, username, recap_opt_in, lang, setup_done, dare_photos').eq('id', user.id).maybeSingle(),
     sb.from('decks').select('id,name_en,name_es,name_hu,is_free,active,sort').order('sort'),
     sb.from('pack_interest').select('deck_id')
   ]);
@@ -497,7 +526,7 @@ async function loadShirts(pick){
   $('shirtPick').innerHTML = shirts.map(s => '<button data-id="' + esc(s.id) + '">👕 ' + esc(s.id) + '</button>').join('') + '<button type="button" id="claimMore">+ ' + esc(t('addClaim')) + '</button>';
   $('claimMore').onclick = () => { $('p-claim').hidden = false; $('p-claim').scrollIntoView({ behavior:'smooth' }); };
   $('shirtPick').querySelectorAll('button[data-id]').forEach(b => b.onclick = () => selectShirt(b.dataset.id));
-  if (shirts.length) await selectShirt(pick || shirts[0].id); else paint();
+  if (shirts.length){ await selectShirt(pick || shirts[0].id); initShown(); } else paint();
 }
 
 async function selectShirt(id){
@@ -918,6 +947,112 @@ $('delAcc').onclick = async () => {
   if (error) return toast(t('err'));
   await sb.auth.signOut(); location.replace('/');
 };
+/* ===== photos on your shirt (7 Dec 2026) =====
+   Up to 3 photos from the owner's own nights, shown on the scan page before the spin.
+   The originals sit in the private `moments` bucket (only the owner, the scanner who took it and
+   admins can read it), but the scan page is open to anyone with no login, so it cannot use a
+   signed URL: those expire. So a chosen photo is COPIED into the public `avatars` bucket and the
+   public URL goes into profiles.dare_photos, which shirt_intro() hands to the scan page. Taking a
+   photo off deletes the copy again. The original is never touched. */
+const SHOWN_MAX = 3;
+let shownItems = [], shownBusy = false;
+const shownPicked = () => (profile && profile.dare_photos) || [];
+/* the copy keeps the original's file name, so a photo in the grid knows its own copy */
+const shownCopyName = path => user.id + '/shown/' + path.split('/').pop();
+const shownUrlFor = path => shownPicked().find(u => u.endsWith('/' + shownCopyName(path)));
+
+async function initShown(){
+  try{
+    const { data } = await sb.rpc('owner_home');
+    const seen = new Set(), items = [];
+    ((data && data.encounters) || []).forEach(e => {
+      const add = (path, at) => { if (path && !seen.has(path)){ seen.add(path); items.push({ path, at }); } };
+      add(e.photo, e.goodbye_at || e.at);
+      (e.dares || []).forEach(d => { add(d.photo, d.at); add(d.owner_photo, d.at); });
+    });
+    items.sort((a, b) => new Date(b.at || 0) - new Date(a.at || 0));
+    const list = items.slice(0, 24);
+    shownItems = [];
+    if (list.length){
+      const { data: signed } = await sb.storage.from('moments').createSignedUrls(list.map(i => i.path), 3600);
+      const url = {}; (signed || []).forEach(x => { if (x.signedUrl) url[x.path] = x.signedUrl; });
+      shownItems = list.filter(i => url[i.path]).map(i => ({ path: i.path, at: i.at, url: url[i.path] }));
+    }
+  }catch(e){ shownItems = []; }
+  paintShown();
+}
+
+function paintShown(){
+  const panel = $('p-shown'); if (!panel) return;
+  panel.hidden = !(shirts && shirts.length);
+  if (panel.hidden) return;
+  $('shownH').textContent = t('shownH'); $('shownP').textContent = t('shownP');
+  $('shownNote').textContent = t('shownNote'); $('shownGalH').textContent = t('shownGalH');
+  const picked = shownPicked();
+  $('shownCount').textContent = t('shownCount').replace('{n}', picked.length);
+  const slots = $('shownSlots'); slots.innerHTML = '';
+  for (let i = 0; i < SHOWN_MAX; i++){
+    const u = picked[i], cell = document.createElement('div');
+    cell.className = 'shownslot' + (u ? '' : ' empty');
+    if (u){
+      const img = document.createElement('img'); img.src = u; img.alt = ''; cell.appendChild(img);
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'shownx'; x.textContent = '✕';
+      x.setAttribute('aria-label', t('shownRm')); x.onclick = () => shownRemove(u);
+      cell.appendChild(x);
+    } else cell.textContent = String(i + 1);
+    slots.appendChild(cell);
+  }
+  $('shownEmpty').textContent = t('shownEmpty');
+  $('shownEmpty').hidden = !!shownItems.length;
+  $('shownGalH').hidden = !shownItems.length;
+  const grid = $('shownGrid'); grid.innerHTML = '';
+  shownItems.forEach(i => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'shownpic' + (shownUrlFor(i.path) ? ' on' : '');
+    const img = document.createElement('img'); img.src = i.url; img.alt = ''; img.loading = 'lazy';
+    b.appendChild(img); b.onclick = () => shownPick(i.path);
+    grid.appendChild(b);
+  });
+}
+
+async function shownSave(next){
+  const { error } = await sb.from('profiles').update({ dare_photos: next }).eq('id', user.id);
+  if (error) throw error;
+  profile.dare_photos = next; paintShown();
+}
+
+/* take a photo off the shirt, by its public URL (also covers photos set by hand, not in the grid) */
+async function shownRemove(url){
+  if (shownBusy) return; shownBusy = true;
+  try{
+    await shownSave(shownPicked().filter(u => u !== url));
+    toast(t('shownOff'));
+    if (url.includes('/avatars/')) sb.storage.from('avatars').remove([url.split('/avatars/')[1]]);
+  }catch(e){ toast(t('shownErr')); }
+  shownBusy = false;
+}
+
+async function shownPick(path){
+  if (shownBusy) return;
+  const already = shownUrlFor(path);
+  if (already) return shownRemove(already);
+  const picked = shownPicked();
+  if (picked.length >= SHOWN_MAX) return toast(t('shownFull'));
+  const item = shownItems.find(i => i.path === path);
+  if (!item) return toast(t('shownErr'));
+  shownBusy = true; toast(t('shownWorking'));
+  try{
+    const res = await fetch(item.url);
+    if (!res.ok) throw new Error('fetch');
+    const name = shownCopyName(path);
+    const up = await sb.storage.from('avatars').upload(name, await res.blob(), { contentType:'image/jpeg', cacheControl:'31536000', upsert:true });
+    if (up.error) throw up.error;
+    await shownSave(picked.concat([sb.storage.from('avatars').getPublicUrl(name).data.publicUrl]));
+    toast(t('shownSaved'));
+  }catch(e){ toast(t('shownErr')); }
+  shownBusy = false;
+}
 </script>
 <script src="/js/menu.js"></script>
 <script src="/js/passbar.js"></script>
