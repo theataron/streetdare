@@ -13,19 +13,19 @@ type L = "en" | "es" | "hu";
 const T: Record<L, Record<string, string>> = {
   en: {
     subj: "Last night: {s}, {d} 🔥", hi: "Morning, {name} ☀️", intro: "Here’s what your STREETDARE shirt did last night.",
-    scans: "scans", dares: "dares done", people: "new people", scan1: "scan", dare1: "dare done", person1: "new person", s1: "scan", d1: "dare", sN: "scans", dN: "dares", top: "Your last dare", where: "Scanned in",
+    scans: "scans", dares: "dares done", people: "new people", scan1: "scan", dare1: "dare done", person1: "new person", s1: "scan", d1: "dare", sN: "scans", dN: "dares", top: "Your last dare",
     share: "Screenshot this and post it 📸 The best nights deserve proof.", cta: "See your night", again: "Wear it again this weekend, and let the next stranger make the first step.",
     foot: "You get this because you own a STREETDARE shirt. Don’t want morning recaps? Switch them off in your profile.", off: "Turn off recaps",
   },
   es: {
     subj: "Anoche: {s}, {d} 🔥", hi: "Buenos días, {name} ☀️", intro: "Esto es lo que hizo tu camiseta STREETDARE anoche.",
-    scans: "escaneos", dares: "retos hechos", people: "personas nuevas", scan1: "escaneo", dare1: "reto hecho", person1: "persona nueva", s1: "escaneo", d1: "reto", sN: "escaneos", dN: "retos", top: "Último reto que hiciste", where: "Escaneada en",
+    scans: "escaneos", dares: "retos hechos", people: "personas nuevas", scan1: "escaneo", dare1: "reto hecho", person1: "persona nueva", s1: "escaneo", d1: "reto", sN: "escaneos", dN: "retos", top: "Último reto que hiciste",
     share: "Hazle captura y súbela 📸 Las mejores noches merecen pruebas.", cta: "Ver tu noche", again: "Vuelve a ponértela este finde y deja que el próximo desconocido dé el primer paso.",
     foot: "Te llega porque tienes una camiseta STREETDARE. ¿No quieres estos resúmenes? Desactívalos en tu perfil.", off: "Desactivar resúmenes",
   },
   hu: {
     subj: "Tegnap este: {s}, {d} 🔥", hi: "Jó reggelt, {name} ☀️", intro: "Ezt csinálta tegnap este a STREETDARE pólód.",
-    scans: "szkennelés", dares: "teljesített kihívás", people: "új ember", scan1: "szkennelés", dare1: "teljesített kihívás", person1: "új ember", s1: "szkennelés", d1: "kihívás", sN: "szkennelés", dN: "kihívás", top: "Az utolsó kihívásotok", where: "Itt szkenneltek be",
+    scans: "szkennelés", dares: "teljesített kihívás", people: "új ember", scan1: "szkennelés", dare1: "teljesített kihívás", person1: "új ember", s1: "szkennelés", d1: "kihívás", sN: "szkennelés", dN: "kihívás", top: "Az utolsó kihívásotok",
     share: "Csinálj róla képernyőképet, és posztold 📸 A legjobb esték bizonyítékot érdemelnek.", cta: "Nézd meg az estédet", again: "Vedd fel újra a hétvégén, és hagyd, hogy a következő idegen tegye meg az első lépést.",
     foot: "Azért kapod, mert van STREETDARE pólód. Nem kérsz ilyen összefoglalót? Kapcsold ki a profilodban.", off: "Összefoglalók kikapcsolása",
   },
@@ -34,10 +34,12 @@ const T: Record<L, Record<string, string>> = {
 const subject = (t: Record<string, string>, scans: number, dares: number) =>
   t.subj.replace("{s}", scans + " " + (scans === 1 ? t.s1 : t.sN)).replace("{d}", dares + " " + (dares === 1 ? t.d1 : t.dN));
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
-const city = (tz: string) => tz.split("/").pop()!.replace(/_/g, " ");
+// The recap no longer claims a place: the only location we store is the scanner phone's time zone,
+// which says nothing about where the shirt actually was (a Hungarian phone in Madrid reports
+// Budapest). To put a city back, capture a real one at scan time first (Aron, 7 Dec).
 
 // 30 Nov 2026 redesign: the shared layout (./layout.ts), English only (Aron, 30 Nov).
-function html(t: Record<string, string>, name: string, s: { scans: number; dares: number; people: number; top: string; places: string[] }) {
+function html(t: Record<string, string>, name: string, s: { scans: number; dares: number; people: number; top: string }) {
   const day = new Date(Date.now() - 12 * 3600e3).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short", timeZone: "Europe/Madrid" });
   const card = kicker("Last night · " + esc(day)) + h1(esc(t.hi.replace("{name}", name))) +
     p(esc(t.intro), MUTE, 15) +
@@ -45,7 +47,6 @@ function html(t: Record<string, string>, name: string, s: { scans: number; dares
     tile(s.scans, s.scans === 1 ? t.scan1 : t.scans, "red") + tile(s.dares, s.dares === 1 ? t.dare1 : t.dares, "yellow") + tile(s.people, s.people === 1 ? t.person1 : t.people, "blue") +
     `</tr></table>` +
     (s.top ? quote(esc(t.top), esc(s.top)) : "") +
-    (s.places.length ? p("📍 " + esc(t.where) + " " + esc(s.places.join(", ")), MUTE, 14, 12, 0) : "") +
     button("https://streetdare.com/nights/", esc(t.cta)) +
     p(esc(t.again), MUTE, 14, 14, 0, 400, "center");
   return page(card, esc(t.foot) + ` <a href="https://streetdare.com/me/#recap" style="color:${MUTE}">${esc(t.off)}</a>`, esc(subject(t, s.scans, s.dares)));
@@ -143,7 +144,7 @@ Deno.serve(async (req) => {
   if (body.preview) {
     const t = T.en;
     return Response.json({ subject: subject(t, 9, 4),
-      html: html(t, "Luca", { scans: 9, dares: 4, people: 4, top: "Swap one item of clothing for the rest of the song.", places: ["Budapest"] }) });
+      html: html(t, "Luca", { scans: 9, dares: 4, people: 4, top: "Swap one item of clothing for the rest of the song." }) });
   }
   const test: string | null = body.test_shirt ?? null;
   const hours = test ? 24 * Math.min(Number(body.days) || 7, 30) : 24;
@@ -165,7 +166,7 @@ Deno.serve(async (req) => {
 
   const sent: string[] = [];
   for (const [ownerId, o] of owners) {
-    const { data: ev } = await sb.from("play_events").select("event, device_id, dare_id, dare_text, tz, created_at")
+    const { data: ev } = await sb.from("play_events").select("event, device_id, dare_id, dare_text, created_at")
       .in("shirt_id", o.ids).gte("created_at", since).order("created_at", { ascending: false }).limit(5000);
     const rows = ev ?? [];
     const remote = new Set(rows.filter((r) => r.event === "remote").map((r) => r.device_id));
@@ -174,7 +175,6 @@ Deno.serve(async (req) => {
     if (!scans && !test) continue;
     const dones = real.filter((r) => r.event === "done");
     const people = new Set(real.filter((r) => r.event === "accept").map((r) => r.device_id)).size;
-    const places = [...new Set(real.map((r) => r.tz).filter(Boolean).map((z) => city(z as string)))].slice(0, 3);
     let top = "";
     if (dones[0]) {
       top = dones[0].dare_text ?? "";
@@ -191,7 +191,7 @@ Deno.serve(async (req) => {
       body: JSON.stringify({
         from: "STREETDARE <hello@streetdare.com>", to: o.email,
         subject: subject(t, scans, dones.length),
-        html: html(t, name, { scans, dares: dones.length, people, top, places }),
+        html: html(t, name, { scans, dares: dones.length, people, top }),
       }),
     });
     const rb = await r.json().catch(() => ({}));

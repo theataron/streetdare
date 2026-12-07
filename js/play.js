@@ -58,7 +58,7 @@ function confetti(){
 
 /* decks: start with the built-in copy (js/quests.js), swap in the live ones from the database when they arrive */
 const DECKS = { classic: QUESTS.classic, spicy: QUESTS.devil, shirt: (owner && owner.quests) || [] };
-/* Devil mode adds the bolder dares on top of the Party deck */
+/* Wild mode adds the bolder dares on top of the Party deck */
 const deck = () => DECKS.classic.concat(DECKS.shirt, $('devil').checked ? DECKS.spicy : []);
 const isAdult = q => !!(q && (q.adult || q[2]));
 async function loadLiveDecks(){
