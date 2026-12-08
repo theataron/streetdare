@@ -6,47 +6,47 @@
 (function(){
 const MEM = {
   en:{ photoL:'Take the photo for this dare', photoBtn:'Open camera', retake:'Take another', winL:'Who won?', you:'You', hintPhoto:'Take the photo to finish.', hintWin:'Tap who won to finish.', hintAns:'Fill this in to finish.', ansYou:'You',
-       sayBye:'Say goodbye', sayByeS:'and swap contacts', doneSub:'You two officially know each other now. But your night with {name} isn’t saved yet.',
-       mcH:'Your memories with {name}', mcN:'{n} of 4', mcAdd:'Add more memories', tDare:'Dare', tPhoto:'Photo', tName:'Name', tMsgT:'Message', shirtLink:'Get my own shirt',
-       byeH:'Your memories with {name}', byeP:'Fill the gaps and add photos. {name} finds it tomorrow morning.',
-       hello:'HELLO my name is', wore:'wore the shirt', wentUp:'went up to {name}', namePh:'+ your name', dareDone:'Dare done ✓',
-       tMsg:'Leave a message for {name}', tMsgS:'{name} reads it tomorrow', msgPh:'You were the best part of my night…',
-       addPhoto:'Add photos', changePhoto:'+ Add more photos', upErr:'Some photos didn’t upload. Try again.', sending:'Sending…', launch:'The STREETDARE team can see this during the launch phase.',
-       igL:'Your Instagram', igNote:'You get {name}’s right after. {name} gets yours tomorrow morning.', igNoteNone:'{name} finds it tomorrow morning.', waL:'Or leave your WhatsApp',
-       send:'Swap Instagrams', sendS:'and say goodbye', sendBye:'Say goodbye', sendByeS:'and send your memories', another:'Another dare with {name}', skip:'Skip, back to my friends',
+       sayBye:'Say goodbye', sayByeS:'and swap Instagrams', doneSub:'You two officially know each other now. Don’t leave without saving it.',
+       mcH:'Your memories with {name}', mcN:'{n} of 4', mcAdd:'Add your part', tDare:'Dare', tPhoto:'Photo', tName:'Name', tMsgT:'Message', shirtLink:'Get my own shirt',
+       byeH:'Your memories with {name}', byeP:'Fill in the gaps. {name} wakes up to this tomorrow.',
+       hello:'HELLO my name is', wore:'wore the shirt', wentUp:'came over to say hi', namePh:'+ your name', dareDone:'Dare done ✓',
+       tMsg:'Leave {name} a message', tMsgS:'They’ll see it tomorrow morning', msgPh:'You were the best part of my night…',
+       addPhoto:'Add photos', changePhoto:'+ Add more', upErr:'Some photos didn’t upload. Try again.', sending:'Sending…', launch:'The STREETDARE team can see this while we’re launching.',
+       igL:'Your Instagram', igNote:'You both get each other’s Instagram right away.', igNoteNone:'{name} wakes up to it tomorrow.', waL:'Or leave your WhatsApp',
+       send:'Swap Instagrams', sendS:'and say goodbye', sendBye:'Say goodbye', sendByeS:'and send it', another:'One more dare with {name}', skip:'Skip, back to my friends',
        errContact:'That Instagram or number doesn’t look right.', errHurt:'Let’s keep it kind 🙏', errNet:'Couldn’t send it. Try again.',
-       sentH:'Memories sent', sentP:'{name} finds your wall tomorrow morning.', skipH:'That was a good one', skipP:'Your dare with {name} counts for their shirt.',
-       stampA:'Sent ✓', stampB:'ARRIVES TOMORROW', more:'+ Add more memories',
-       connK:'YOU’RE CONNECTED', connBtn:'Follow @{ig}', wantK:'ONE STEP LEFT', wantBtn:'Add your Instagram to swap', you2:'You',
-       saveH:'Keep your copy too', saveP:'Tonight’s photos and dares, saved on your own page.', saveBtn:'Save my memories', saveNote:'With Google or your email. Takes 20 seconds, no password.', notNow:'Not now' },
+       sentH:'Sent. Nice one.', sentP:'{name} gets it all tomorrow morning.', skipH:'That was a good one', skipP:'Your dare with {name} counts for their shirt.',
+       stampA:'Sent ✓', stampB:'LANDS TOMORROW', more:'+ Add something',
+       noIgK:'{name} GETS YOURS. THEY HAVEN’T ADDED THEIRS YET', connK:'YOU TWO ARE CONNECTED', connBtn:'Follow @{ig}', wantK:'ALMOST THERE', wantBtn:'Add your Instagram', you2:'You',
+       saveH:'Keep a copy for yourself', saveP:'Tonight’s photos and dares, on your own page.', saveBtn:'Save my copy', saveNote:'With Google or email, 20 seconds, no password.', notNow:'Not now' },
   es:{ photoL:'Haz la foto de este reto', photoBtn:'Abrir la cámara', retake:'Hacer otra', winL:'¿Quién ha ganado?', you:'Tú', hintPhoto:'Haz la foto para terminar.', hintWin:'Toca quién ha ganado para terminar.', hintAns:'Rellena esto para terminar.', ansYou:'Tú',
-       sayBye:'Despídete', sayByeS:'e intercambiad contactos', doneSub:'Oficialmente, ya os conocéis. Pero tu noche con {name} todavía no está guardada.',
-       mcH:'Tus recuerdos con {name}', mcN:'{n} de 4', mcAdd:'Añadir más recuerdos', tDare:'Reto', tPhoto:'Foto', tName:'Nombre', tMsgT:'Mensaje', shirtLink:'Quiero mi propia camiseta',
-       byeH:'Tus recuerdos con {name}', byeP:'Rellena los huecos y añade fotos. {name} lo encuentra mañana por la mañana.',
-       hello:'HOLA, me llamo', wore:'llevaba la camiseta', wentUp:'se acercó a {name}', namePh:'+ tu nombre', dareDone:'Reto hecho ✓',
-       tMsg:'Déjale un mensaje a {name}', tMsgS:'{name} lo lee mañana', msgPh:'Has sido lo mejor de mi noche…',
-       addPhoto:'Añadir fotos', changePhoto:'+ Añadir más fotos', upErr:'Algunas fotos no se han subido. Inténtalo otra vez.', sending:'Enviando…', launch:'El equipo de STREETDARE puede ver esto durante la fase de lanzamiento.',
-       igL:'Tu Instagram', igNote:'Tú recibes el de {name} al momento. {name} recibe el tuyo mañana por la mañana.', igNoteNone:'{name} lo encuentra mañana por la mañana.', waL:'O deja tu WhatsApp',
-       send:'Intercambiad Instagram', sendS:'y despídete', sendBye:'Despídete', sendByeS:'y envía tus recuerdos', another:'Otro reto con {name}', skip:'Saltar, vuelvo con mis amigos',
+       sayBye:'Despídete', sayByeS:'e intercambiad Instagram', doneSub:'Oficialmente, ya os conocéis. No te vayas sin guardarlo.',
+       mcH:'Tus recuerdos con {name}', mcN:'{n} de 4', mcAdd:'Añade tu parte', tDare:'Reto', tPhoto:'Foto', tName:'Nombre', tMsgT:'Mensaje', shirtLink:'Quiero mi propia camiseta',
+       byeH:'Tus recuerdos con {name}', byeP:'Rellena los huecos. {name} se despierta mañana con esto.',
+       hello:'HOLA, me llamo', wore:'llevaba la camiseta', wentUp:'se acercó a saludar', namePh:'+ tu nombre', dareDone:'Reto hecho ✓',
+       tMsg:'Déjale un mensaje a {name}', tMsgS:'Lo verá mañana por la mañana', msgPh:'Has sido lo mejor de mi noche…',
+       addPhoto:'Añadir fotos', changePhoto:'+ Añadir más', upErr:'Algunas fotos no se han subido. Inténtalo otra vez.', sending:'Enviando…', launch:'El equipo de STREETDARE puede ver esto mientras lanzamos.',
+       igL:'Tu Instagram', igNote:'Los dos recibís el Instagram del otro al momento.', igNoteNone:'{name} se despierta mañana con esto.', waL:'O deja tu WhatsApp',
+       send:'Intercambiad Instagram', sendS:'y despídete', sendBye:'Despídete', sendByeS:'y envíalo', another:'Un reto más con {name}', skip:'Saltar, vuelvo con mis amigos',
        errContact:'Ese Instagram o número no parece correcto.', errHurt:'Mejor algo bonito 🙏', errNet:'No se pudo enviar. Inténtalo otra vez.',
-       sentH:'Recuerdos enviados', sentP:'{name} encuentra tu muro mañana por la mañana.', skipH:'Ha estado genial', skipP:'Vuestro reto cuenta para la camiseta de {name}.',
-       stampA:'Enviado ✓', stampB:'LLEGA MAÑANA', more:'+ Añadir más recuerdos',
-       connK:'YA ESTÁIS CONECTADOS', connBtn:'Sigue a @{ig}', wantK:'TE QUEDA UN PASO', wantBtn:'Añade tu Instagram para intercambiarlo', you2:'Tú',
-       saveH:'Guarda tu copia también', saveP:'Las fotos y los retos de esta noche, guardados en tu propia página.', saveBtn:'Guardar mis recuerdos', saveNote:'Con Google o tu email. 20 segundos, sin contraseña.', notNow:'Ahora no' },
+       sentH:'Enviado. Bien hecho.', sentP:'{name} lo recibe todo mañana por la mañana.', skipH:'Ha estado genial', skipP:'Vuestro reto cuenta para la camiseta de {name}.',
+       stampA:'Enviado ✓', stampB:'LLEGA MAÑANA', more:'+ Añadir algo',
+       noIgK:'{name} RECIBE EL TUYO. AÚN NO HA AÑADIDO EL SUYO', connK:'YA ESTÁIS CONECTADOS', connBtn:'Sigue a @{ig}', wantK:'YA CASI', wantBtn:'Añade tu Instagram', you2:'Tú',
+       saveH:'Guárdate una copia', saveP:'Las fotos y los retos de esta noche, en tu propia página.', saveBtn:'Guardar mi copia', saveNote:'Con Google o email, 20 segundos, sin contraseña.', notNow:'Ahora no' },
   hu:{ photoL:'Készítsd el a kihíváshoz a fotót', photoBtn:'Kamera megnyitása', retake:'Új fotó', winL:'Ki nyert?', you:'Te', hintPhoto:'A befejezéshez készítsd el a fotót.', hintWin:'A befejezéshez koppints arra, aki nyert.', hintAns:'A befejezéshez töltsd ki.', ansYou:'Te',
-       sayBye:'Köszönj el', sayByeS:'és cseréljetek elérhetőséget', doneSub:'Mostantól hivatalosan is ismeritek egymást. De a közös estétek még nincs elmentve.',
-       mcH:'Közös emlékeitek: {name}', mcN:'{n} / 4', mcAdd:'Még több emlék', tDare:'Kihívás', tPhoto:'Fotó', tName:'Név', tMsgT:'Üzenet', shirtLink:'Kérem a saját pólómat',
-       byeH:'Közös emlékeitek: {name}', byeP:'Töltsd ki a hiányzó részeket, és adj hozzá fotót. {name} holnap reggel megtalálja.',
-       hello:'SZIA, a nevem', wore:'viselte a pólót', wentUp:'odament hozzá: {name}', namePh:'+ a neved', dareDone:'Kihívás teljesítve ✓',
-       tMsg:'Hagyj üzenetet neki: {name}', tMsgS:'{name} holnap olvassa el', msgPh:'Te voltál az estém legjobb része…',
-       addPhoto:'Fotók hozzáadása', changePhoto:'+ Még több fotó', upErr:'Néhány fotó nem töltődött fel. Próbáld újra.', sending:'Küldés…', launch:'A STREETDARE csapata az indulási időszakban ezt is láthatja.',
-       igL:'Az Instagramod', igNote:'Az övét azonnal megkapod. {name} holnap reggel kapja meg a tiédet.', igNoteNone:'{name} holnap reggel megtalálja.', waL:'Vagy add meg a WhatsAppodat',
-       send:'Cseréljetek Instagramot', sendS:'és köszönj el', sendBye:'Köszönj el', sendByeS:'és küldd el az emlékeiteket', another:'Még egy kihívás vele: {name}', skip:'Kihagyom, vissza a barátaimhoz',
+       sayBye:'Köszönj el', sayByeS:'és cseréljetek Instagramot', doneSub:'Mostantól hivatalosan is ismeritek egymást. Ne menj el úgy, hogy nem mented el.',
+       mcH:'Közös emlékeitek: {name}', mcN:'{n} / 4', mcAdd:'Add hozzá a részed', tDare:'Kihívás', tPhoto:'Fotó', tName:'Név', tMsgT:'Üzenet', shirtLink:'Kérem a saját pólómat',
+       byeH:'Közös emlékeitek: {name}', byeP:'Töltsd ki a hiányzó részeket. {name} holnap erre ébred.',
+       hello:'SZIA, a nevem', wore:'viselte a pólót', wentUp:'odajött köszönni', namePh:'+ a neved', dareDone:'Kihívás teljesítve ✓',
+       tMsg:'Hagyj üzenetet neki: {name}', tMsgS:'Holnap reggel látja meg', msgPh:'Te voltál az estém legjobb része…',
+       addPhoto:'Fotók hozzáadása', changePhoto:'+ Még több', upErr:'Néhány fotó nem töltődött fel. Próbáld újra.', sending:'Küldés…', launch:'A STREETDARE csapata az indulás alatt ezt is láthatja.',
+       igL:'Az Instagramod', igNote:'Mindketten azonnal megkapjátok a másik Instagramját.', igNoteNone:'{name} holnap erre ébred.', waL:'Vagy add meg a WhatsAppodat',
+       send:'Cseréljetek Instagramot', sendS:'és köszönj el', sendBye:'Köszönj el', sendByeS:'és küldd el', another:'Még egy kihívás vele: {name}', skip:'Kihagyom, vissza a barátaimhoz',
        errContact:'Ez az Instagram vagy szám nem tűnik jónak.', errHurt:'Legyen inkább kedves 🙏', errNet:'Nem sikerült elküldeni. Próbáld újra.',
-       sentH:'Emlékek elküldve', sentP:'{name} holnap reggel megtalálja a faladat.', skipH:'Ez jó volt', skipP:'A közös kihívásotok beszámít {name} pólójába.',
-       stampA:'Elküldve ✓', stampB:'HOLNAP ÉRKEZIK', more:'+ Még több emlék',
-       connK:'ÖSSZEKAPCSOLÓDTATOK', connBtn:'Kövesd: @{ig}', wantK:'MÉG EGY LÉPÉS', wantBtn:'Add meg az Instagramodat a cseréhez', you2:'Te',
-       saveH:'Tartsd meg te is', saveP:'A ma esti fotók és kihívások a saját oldaladon.', saveBtn:'Elmentem az emlékeimet', saveNote:'Google-lel vagy e-maillel. 20 másodperc, jelszó nélkül.', notNow:'Most nem' }
+       sentH:'Elküldve. Szép volt.', sentP:'{name} holnap reggel mindent megkap.', skipH:'Ez jó volt', skipP:'A közös kihívásotok beszámít {name} pólójába.',
+       stampA:'Elküldve ✓', stampB:'HOLNAP ÉRKEZIK', more:'+ Még valami',
+       noIgK:'{name} MEGKAPJA A TIÉDET. Ő MÉG NEM ADTA MEG AZ ÖVÉT', connK:'ÖSSZEKAPCSOLÓDTATOK', connBtn:'Kövesd: @{ig}', wantK:'MAJDNEM KÉSZ', wantBtn:'Add meg az Instagramodat', you2:'Te',
+       saveH:'Tarts meg egy példányt magadnak', saveP:'A ma esti fotók és kihívások a saját oldaladon.', saveBtn:'Elmentem', saveNote:'Google-lel vagy e-maillel, 20 másodperc, jelszó nélkül.', notNow:'Most nem' }
 };
 const m = k => ((MEM[LANG] || MEM.en)[k] || MEM.en[k] || '').replace(/\{name\}/g, who());
 const sh = () => SHIRT.toLowerCase();
@@ -144,6 +144,8 @@ async function collectExtras(){
 
 /* ===== 2. after "We did it": the done screen shows what's still missing (8 Dec 2026) ===== */
 function afterDone(counted){
+  if (counted && owner && owner.ig){ const e0 = enc(); e0.oig = owner.ig; encSave(e0); }
+  if (practice() && owner && !owner.ig) ownIgForPreview();
   if (counted || practice()){
     /* every dare is kept with its own photo, so the wall shows all of them */
     const e = enc(); e.dares.push({ t: (current || [])[0] || '', tx: txt(current || ['']), at: Date.now(), photo: lastPhoto, thumb: ex.thumb || null }); e.sent = null; encSave(e);
@@ -186,6 +188,17 @@ function paintDone(){
   });
 }
 $('memCard').onclick = () => toGoodbye();
+
+/* previewing your own shirt: your own Instagram stands in for the wearer's */
+async function ownIgForPreview(){
+  try{
+    const ses = await sbSession(); if (!ses) return;
+    const r = await fetch(SB.url + '/rest/v1/profiles?select=instagram&id=eq.' + ses.user.id, { headers:{ apikey: SB.key, Authorization: 'Bearer ' + ses.access_token } });
+    const d = r.ok ? await r.json() : []; const ig = d[0] && (d[0].instagram || '').replace(/^@/, '').trim();
+    if (ig && owner){ owner.ig = ig; const e = enc(); e.oig = ig; encSave(e); }
+  }catch(x){}
+}
+const ownerIg = () => (owner && owner.ig) || enc().oig || '';
 
 /* ===== 3. the memory wall ===== */
 let bye = { list: [] };  /* goodbye photos picked but not sent yet: { blob, thumb } */
@@ -240,7 +253,7 @@ function paintBye(){
   $('byeCamBtn').hidden = pics.length >= MAX_PICS;
   $('byeName').closest('.mtag').classList.toggle('on', !!$('byeName').value.trim());
   $('byeLaunch').textContent = m('launch');
-  $('byeIgL').textContent = m('igL'); $('byeIgNote').textContent = (owner && (owner.ig || hasIgOwner())) ? m('igNote') : m('igNoteNone');
+  $('byeIgL').textContent = m('igL'); $('byeIgNote').textContent = (ownerIg() || hasIgOwner()) ? m('igNote') : m('igNoteNone');
   $('byeWaL').textContent = m('waL');
   const ig = !!$('byeIg').value.trim();
   $('byeSendT').textContent = ig ? m('send') : m('sendBye'); $('byeSendS').textContent = ig ? m('sendS') : m('sendByeS');
@@ -333,18 +346,17 @@ function paintSent(){
     st.querySelector('b').textContent = m('stampA'); st.querySelector('small').textContent = m('stampB'); wall.appendChild(st); }
   wall.hidden = !wall.children.length;
   $('sentMore').textContent = m('more');
-  /* the connection: both faces, joined */
-  const ig = owner && owner.ig, card = $('connCard');
-  card.hidden = !ig;
-  if (ig){
-    const swapped = !!(e.swapped && d.ig);
+  /* the connection: both faces, joined. After a swap it always shows; Follow only when we know theirs */
+  const ig = ownerIg(), card = $('connCard'), swapped = !!(e.swapped && d.ig);
+  card.hidden = !(ig || swapped);
+  if (!card.hidden){
     card.classList.toggle('want', !swapped);
-    $('connK').textContent = m(swapped ? 'connK' : 'wantK');
+    $('connK').textContent = m(swapped ? (ig ? 'connK' : 'noIgK') : 'wantK');
     avatar($('connMe'), null, d.name || m('you2')); $('connMeT').textContent = swapped ? '@' + d.ig : (d.name || m('you2'));
-    avatar($('connThem'), owner.photo, who()); $('connThemT').textContent = '@' + ig;
-    const b = $('connBtn');
-    if (swapped){ b.href = 'https://instagram.com/' + encodeURIComponent(ig); b.target = '_blank'; b.textContent = m('connBtn').replace('{ig}', ig); b.onclick = () => sbLog('ig_click'); }
-    else { b.removeAttribute('target'); b.href = '#'; b.textContent = m('wantBtn'); b.onclick = ev => { ev.preventDefault(); toGoodbye('byeIg'); }; }
+    avatar($('connThem'), owner && owner.photo, who()); $('connThemT').textContent = ig ? '@' + ig : who();
+    const b = $('connBtn'); b.hidden = swapped && !ig;
+    if (swapped && ig){ b.href = 'https://instagram.com/' + encodeURIComponent(ig); b.target = '_blank'; b.textContent = m('connBtn').replace('{ig}', ig); b.onclick = () => sbLog('ig_click'); }
+    else if (!swapped){ b.removeAttribute('target'); b.href = '#'; b.textContent = m('wantBtn'); b.onclick = ev => { ev.preventDefault(); toGoodbye('byeIg'); }; }
   }
   $('saveH').textContent = m('saveH'); $('saveP').textContent = m('saveP');
   $('saveBtn').textContent = m('saveBtn'); $('saveBtn').href = saveHref(); $('saveNote').textContent = loggedIn() ? '' : m('saveNote');
@@ -358,27 +370,27 @@ $('notNowBtn').onclick = () => { track('save_not_now'); openStory(); };
    Six full-screen slides like Instagram Stories. Only a tap moves them (Aron, 8 Dec: no
    auto-advance): right side forward, left side back. The bars show where you are. */
 const ST = {
-  en:{ k0:'WHAT IF IT WAS YOU?', h0:'Tonight you walked up to {name}.', p0:'With your own shirt, people walk up to you.',
-       h1:'Your phone would light up all night.',
-       n:[['Someone just scanned your shirt','They’re spinning a dare for you','now'],['Someone is coming over','Ready for a dare with you','1 min'],['Dare done ✓','They typed your code. +1 person met','4 min'],['New memory on your wall','A photo and a message from Lena','6 min'],['Marco just scanned you','Here we go again','9 min']],
-       h2:'Every night out lights a star.', p2:'Photos, dares and messages from everyone you meet, collected in your own sky.',
+  en:{ k0:'WHAT IF IT WAS YOU?', h0:'Tonight you went up to {name}.', p0:'With your own shirt, people come up to you.',
+       h1:'Get notified when someone notices you.',
+       n:[['Someone just scanned your shirt','They’re spinning a dare for you','now'],['Someone’s on their way over','Ready for a dare with you','1 min'],['Dare done ✓','They typed your code. +1 person met','4 min'],['New memory on your wall','A photo and a message for you','6 min'],['Another scan','Here we go again','9 min']],
+       h2:'Every story, in one place.', p2:'The photos, dares and messages from every night out, all collected in your own sky.',
        k3:'THE MORNING AFTER', h3:'Wake up to what happened.', mFrom:'From STREETDARE · 12:00', mSub:'Last night: 14 scans, 5 dares', mScans:'scans', mDares:'dares done', mPeople:'new people', mMsgs:'3 messages waiting for you', m1:'Same time next Friday? You owe me a rematch.', m2:'Best conga line of my life 😂', m3:'Thanks for making my first week in Madrid',
-       h4:'Your shirt. Your dares.', p4:'Pick a deck for the night, or write dares only you would think of.', dParty:'+ Wild mode', dStreet:'for daytime', dFest:'for the weekend', dOwnK:'DARE BY YOU', dOwn:'Teach me one word in your language and use it all night.',
-       tag:'DROP ALERT', h5:'Be the first when the shirts drop.', p5:'Join the drop alert. Everyone on it gets the Founders’ price.', pass:'Out with friends tonight? Play with the Shirtless Pass', save:'Save my memories', again:'Watch again', tap:'Tap to continue' },
+       h4:'Your shirt. Your dares.', p4:'Pick a deck for the night, or write dares only you’d come up with.', dParty:'+ Wild mode', dStreet:'for daytime', dFest:'for the weekend', dOwnK:'DARE BY YOU', dOwn:'Get me to dance on top of the bar.',
+       tag:'DROP ALERT', h5:'Be first when the shirts drop.', p5:'Everyone on the list gets the Founders’ price.', pass:'Out with friends tonight? Try the Shirtless Pass', save:'Save my memories', again:'Watch again', tap:'Tap to continue' },
   es:{ k0:'¿Y SI FUERAS TÚ?', h0:'Esta noche te has acercado tú a {name}.', p0:'Con tu propia camiseta, la gente se acerca a ti.',
-       h1:'Tu móvil se iluminaría toda la noche.',
-       n:[['Alguien acaba de escanear tu camiseta','Está girando un reto para ti','ahora'],['Alguien viene hacia ti','Con ganas de un reto contigo','1 min'],['Reto hecho ✓','Ha escrito tu código. +1 persona','4 min'],['Nuevo recuerdo en tu muro','Una foto y un mensaje de Lena','6 min'],['Marco te acaba de escanear','Allá vamos otra vez','9 min']],
-       h2:'Cada noche enciende una estrella.', p2:'Fotos, retos y mensajes de toda la gente que conoces, en tu propio cielo.',
+       h1:'Entérate cuando alguien se fije en ti.',
+       n:[['Alguien acaba de escanear tu camiseta','Está girando un reto para ti','ahora'],['Alguien viene hacia ti','Con ganas de un reto contigo','1 min'],['Reto hecho ✓','Ha escrito tu código. +1 persona','4 min'],['Nuevo recuerdo en tu muro','Una foto y un mensaje para ti','6 min'],['Otro escaneo','Allá vamos otra vez','9 min']],
+       h2:'Todas tus historias, en un solo sitio.', p2:'Las fotos, los retos y los mensajes de cada noche, todo guardado en tu propio cielo.',
        k3:'LA MAÑANA SIGUIENTE', h3:'Despiértate con lo que pasó.', mFrom:'De STREETDARE · 12:00', mSub:'Anoche: 14 escaneos, 5 retos', mScans:'escaneos', mDares:'retos hechos', mPeople:'personas nuevas', mMsgs:'3 mensajes te esperan', m1:'¿Repetimos el viernes que viene? Me debes la revancha.', m2:'La mejor conga de mi vida 😂', m3:'Gracias por hacer genial mi primera semana en Madrid',
-       h4:'Tu camiseta. Tus retos.', p4:'Elige una baraja para la noche o escribe retos que solo se te ocurrirían a ti.', dParty:'+ Modo Salvaje', dStreet:'para el día', dFest:'para el finde', dOwnK:'RETO TUYO', dOwn:'Enséñame una palabra en tu idioma y úsala toda la noche.',
-       tag:'AVISO DE LANZAMIENTO', h5:'Sé de los primeros cuando salgan las camisetas.', p5:'Apúntate al aviso. Todos los que estén en la lista tienen el Founders’ price.', pass:'¿Sales con amigos esta noche? Jugad con el Shirtless Pass', save:'Guardar mis recuerdos', again:'Ver otra vez', tap:'Toca para seguir' },
+       h4:'Tu camiseta. Tus retos.', p4:'Elige una baraja para la noche o escribe retos que solo se te ocurrirían a ti.', dParty:'+ Modo Salvaje', dStreet:'para el día', dFest:'para el finde', dOwnK:'RETO TUYO', dOwn:'Consigue que baile encima de la barra.',
+       tag:'AVISO DE LANZAMIENTO', h5:'Sé de los primeros cuando salgan las camisetas.', p5:'Todos los de la lista tienen el Founders’ price.', pass:'¿Sales con amigos esta noche? Prueba el Shirtless Pass', save:'Guardar mis recuerdos', again:'Ver otra vez', tap:'Toca para seguir' },
   hu:{ k0:'MI LENNE, HA TE LENNÉL?', h0:'Ma este te mentél oda hozzá: {name}.', p0:'Saját pólóval hozzád jönnek oda az emberek.',
-       h1:'Egész este pörögne a telefonod.',
-       n:[['Valaki most szkennelte be a pólódat','Épp kihívást pörget neked','most'],['Valaki jön feléd','Kész egy kihívásra veled','1 perce'],['Kihívás teljesítve ✓','Beírta a kódodat. +1 új ismerős','4 perce'],['Új emlék a faladon','Egy fotó és egy üzenet Lenától','6 perce'],['Marco most szkennelt be','Kezdődik újra','9 perce']],
-       h2:'Minden este egy új csillag.', p2:'Fotók, kihívások és üzenetek mindenkitől, akit megismersz, a saját égboltodon.',
+       h1:'Kapj értesítést, amikor valaki felfigyel rád.',
+       n:[['Valaki most szkennelte be a pólódat','Épp kihívást pörget neked','most'],['Valaki jön feléd','Kész egy kihívásra veled','1 perce'],['Kihívás teljesítve ✓','Beírta a kódodat. +1 új ismerős','4 perce'],['Új emlék a faladon','Egy fotó és egy üzenet neked','6 perce'],['Újabb szkennelés','Kezdődik újra','9 perce']],
+       h2:'Minden sztorid egy helyen.', p2:'Minden este fotói, kihívásai és üzenetei, összegyűjtve a saját égboltodon.',
        k3:'MÁSNAP REGGEL', h3:'Ébredj arra, ami történt.', mFrom:'A STREETDARE-től · 12:00', mSub:'Tegnap este: 14 szkennelés, 5 kihívás', mScans:'szkennelés', mDares:'kihívás', mPeople:'új ismerős', mMsgs:'3 üzenet vár rád', m1:'Jövő péntek, ugyanitt? Tartozol egy visszavágóval.', m2:'Életem legjobb kongasora 😂', m3:'Köszi, hogy szuper lett az első hetem Madridban',
-       h4:'A te pólód. A te kihívásaid.', p4:'Válassz paklit az estére, vagy írj olyan kihívásokat, amik csak neked jutnának eszedbe.', dParty:'+ Vad mód', dStreet:'nappalra', dFest:'hétvégére', dOwnK:'A TE KIHÍVÁSOD', dOwn:'Taníts meg egy szót a nyelveden, és használd egész este.',
-       tag:'ÉRTESÍTŐ', h5:'Legyél az elsők között, amikor kijönnek a pólók.', p5:'Iratkozz fel az értesítőre. Aki fent van a listán, Founders’ price-t kap.', pass:'Ma este a barátaiddal vagy? Játsszatok a Shirtless Passszal', save:'Elmentem az emlékeimet', again:'Újra megnézem', tap:'Koppints a folytatáshoz' }
+       h4:'A te pólód. A te kihívásaid.', p4:'Válassz paklit az estére, vagy írj olyan kihívásokat, amik csak neked jutnának eszedbe.', dParty:'+ Vad mód', dStreet:'nappalra', dFest:'hétvégére', dOwnK:'A TE KIHÍVÁSOD', dOwn:'Érd el, hogy táncoljak a pult tetején.',
+       tag:'ÉRTESÍTŐ', h5:'Legyél az elsők között, amikor kijönnek a pólók.', p5:'Mindenki, aki fent van a listán, Founders’ price-t kap.', pass:'Ma este a barátaiddal vagy? Próbáld ki a Shirtless Passt', save:'Elmentem az emlékeimet', again:'Újra megnézem', tap:'Koppints a folytatáshoz' }
 };
 const sx = k => { const v = (ST[LANG] || ST.en)[k]; return typeof v === 'string' ? v.replace(/\{name\}/g, who()) : v; };
 const SN = 6;

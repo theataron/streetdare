@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="STREETDARE">
 <link rel="preload" href="../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/style.css?v=20261208e">
 <script src="../js/night.js"></script>
 <script src="/js/zoom.js?v=20261201"></script>
 <script src="/js/photo.js?v=20261201"></script>
@@ -103,7 +103,7 @@
 .darecard .brand .sdlogo{font-size:1.25rem;color:#fff}
 .darecard .brand small{font-weight:800;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 .sheetbrand{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.sheetbrand .sdlogo{font-size:1.15rem;color:var(--redt)}
+.sheetbrand .sdlogo{font-size:1.15rem;color:var(--ink)}
 .sheetbrand small{color:var(--mute);font-size:.8rem;font-weight:700}
 .sheetdare{background:var(--red);color:#fff;border-radius:16px;padding:12px 14px;font-weight:700;margin:0 0 14px;line-height:1.35}
 /* feed */
@@ -172,6 +172,7 @@ html.night .board li,html.night .nights li{border-color:#2f2826}
 .lbtop .sdlogo{font-size:1.25rem;color:#fff}
 /* the logo star is red by default and vanished on the red screens */
 .lobby .sdstar,.darecard .sdstar,.cd .sdstar{background:#fff}
+.lobby .sdwm,.darecard .sdwm,.cd .sdwm{--wmstar:#000;color:#fff}
 .lbtop small{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.68rem;opacity:.8}
 .lbhi{font-family:"Caprasimo","Bookman Old Style",Georgia,serif;font-weight:400;font-size:clamp(2.1rem,10.5vw,3.8rem);line-height:1;margin:22px 0 10px;color:#fff;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 .lbgroup{font-weight:800;font-size:1.05rem;opacity:.92;margin-bottom:16px}
@@ -378,7 +379,7 @@ html.night .badge{border-color:#211b19}
 <body>
 <div class="wrap">
   <header class="top" id="top">
-    <a class="mark display" href="/?home=1" aria-label="STREETDARE">STREETD<i class="sdstar" aria-hidden="true"></i>RE</a>
+    <a class="mark display" href="/?home=1" aria-label="STREETDARE"><i class="sdwm" aria-hidden="true"></i></a>
     <div class="right">
       <button class="lang" id="lang" aria-label="Language">EN</button>
     </div>
@@ -514,7 +515,7 @@ html.night .badge{border-color:#211b19}
 </div>
 
 <div class="lobby" id="lobby" hidden>
-  <div class="lbtop"><a class="sdlogo" href="/?home=1" style="text-decoration:none" aria-label="STREETDARE">STREETD<i class="sdstar" aria-hidden="true"></i>RE</a><small>Shirtless Pass</small></div>
+  <div class="lbtop"><a class="sdlogo" href="/?home=1" style="text-decoration:none" aria-label="STREETDARE"><i class="sdwm" aria-hidden="true"></i></a><small>Shirtless Pass</small></div>
   <div class="lbmain">
     <h1 class="lbhi" id="lbHi"></h1>
     <p class="lbgroup" id="lbGroup"></p>
@@ -556,7 +557,7 @@ html.night .badge{border-color:#211b19}
       <div class="shirtcard" id="shirtEnd" hidden></div>
       <div id="nPlay">
         <div class="darecard" id="dCard">
-          <div class="brand"><span class="sdlogo" aria-label="STREETDARE">STREETD<i class="sdstar" aria-hidden="true"></i>RE</span><small>Shirtless Pass</small></div>
+          <div class="brand"><span class="sdlogo" aria-label="STREETDARE"><i class="sdwm" aria-hidden="true"></i></span><small>Shirtless Pass</small></div>
           <div class="k"><span id="dK"></span><span class="ptsbadge" id="dPts"></span></div>
           <p id="dText"></p>
           <div class="tags" id="dTags"></div>
@@ -688,7 +689,7 @@ html.night .badge{border-color:#211b19}
 <!-- finishing a dare -->
 <div class="sheet" id="sheet" hidden>
   <div class="box">
-    <div class="sheetbrand"><span class="sdlogo" aria-label="STREETDARE">STREETD<i class="sdstar" aria-hidden="true"></i>RE</span><small id="sBrandS"></small></div>
+    <div class="sheetbrand"><span class="sdlogo" aria-label="STREETDARE"><i class="sdwm" aria-hidden="true"></i></span><small id="sBrandS"></small></div>
     <h2 id="sH"></h2>
     <div class="sheetdare" id="sDare"></div>
     <div class="handoff" id="sAnsBox" hidden>

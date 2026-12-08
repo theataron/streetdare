@@ -27,7 +27,10 @@ body{background:var(--bg);color:var(--ink);font:400 15px/1.45 "DM Sans",system-u
 .wrap{max-width:1100px;margin:0 auto;padding:0 18px 60px}
 .display{font-family:"Caprasimo","Bookman Old Style",Georgia,serif;font-weight:400;letter-spacing:.01em}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;flex-wrap:wrap}
-.mark{color:var(--red);font-size:1.3rem;text-decoration:none;transform:rotate(-2deg);display:inline-block}
+.mark{color:var(--ink);font-size:1.3rem;text-decoration:none;display:inline-block}
+.sdwm{display:inline-block;position:relative;height:1.3em;aspect-ratio:2324/384;vertical-align:-.28em}
+.sdwm::before,.sdwm::after{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url(/img/logo-letters.svg) center/contain no-repeat;mask:url(/img/logo-letters.svg) center/contain no-repeat}
+.sdwm::after{background:#e20000;-webkit-mask-image:url(/img/logo-star.svg);mask-image:url(/img/logo-star.svg)}
 .mark small{font:700 .7rem "DM Sans";letter-spacing:.14em;color:var(--ink);margin-left:6px;vertical-align:middle}
 .who{font-size:.85rem;color:var(--mute)}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -180,7 +183,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <!-- ===== admin board ===== -->
   <div id="v-admin" hidden>
     <header>
-      <a class="mark display" href="../" aria-label="STREETDARE">STREETD<i class="sdstar" aria-hidden="true"></i>RE<small>ADMIN</small></a>
+      <a class="mark display" href="../" aria-label="STREETDARE"><i class="sdwm" aria-hidden="true"></i><small>ADMIN</small></a>
       <div class="who"><span id="meEmail"></span> · <button class="btn ghost sm" id="logout">Log out</button></div>
     </header>
     <nav class="tabs">
