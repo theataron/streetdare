@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://streetdare.com/img/og.png">
 <meta name="theme-color" content="#fbf8ef">
 <link rel="preload" href="../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=20261208b">
+<link rel="stylesheet" href="../css/style.css?v=20261208c">
 <script src="../js/night.js"></script>
 <script src="/js/zoom.js?v=20261201"></script>
 <script src="/js/photo.js?v=20261201"></script>
@@ -321,11 +321,13 @@
           <div class="mside">
             <label class="mnote" for="byeMsgIn"><b id="tMsgL"></b><small id="tMsgS"></small>
               <textarea id="byeMsgIn" rows="3" maxlength="140"></textarea><small class="byecount" id="byeMsgCount">0 / 140</small></label>
-            <label class="madd" id="byeCamBtn"><input type="file" accept="image/*" id="byePhotoIn" multiple hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span id="byeCamT"></span></label>
+            <div class="mbyepics" id="byePics" hidden></div>
+            <label class="madd" id="byeCamBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span id="byeCamT"></span>
+              <!-- the input sits on top of the box, invisible: a tap lands on it directly (sturdier on iPhones than a hidden input) -->
+              <input type="file" accept="image/*" id="byePhotoIn" multiple aria-labelledby="byeCamT"></label>
           </div>
         </div>
-        <div class="mmore" id="byeMore" hidden></div>
       </div>
       <p class="smallnote center" id="byeLaunch"></p>
       <div class="mswap">
@@ -440,7 +442,7 @@
 <script src="../js/shirts.js"></script>
 <script src="../js/play.js?v=20261208"></script>
 <script src="../js/wordfilter.js"></script>
-<script src="../js/memories.js?v=20261208b"></script>
+<script src="../js/memories.js?v=20261208c"></script>
 <script src="../js/passbar.js"></script>
 <script src="/js/hello.js" defer></script>
 <script src="../js/header.js" defer></script>

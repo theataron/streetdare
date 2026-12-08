@@ -11,7 +11,7 @@ const MEM = {
        byeH:'Your memories with {name}', byeP:'Fill the gaps and add photos. {name} finds it tomorrow morning.',
        hello:'HELLO my name is', wore:'wore the shirt', wentUp:'went up to {name}', namePh:'+ your name', dareDone:'Dare done ✓',
        tMsg:'Leave a message for {name}', tMsgS:'{name} reads it tomorrow', msgPh:'You were the best part of my night…',
-       addPhoto:'Add a photo', changePhoto:'Change the photo', launch:'The STREETDARE team can see this during the launch phase.',
+       addPhoto:'Add photos', changePhoto:'+ Add more photos', upErr:'Some photos didn’t upload. Try again.', sending:'Sending…', launch:'The STREETDARE team can see this during the launch phase.',
        igL:'Your Instagram', igNote:'You get {name}’s right after. {name} gets yours tomorrow morning.', igNoteNone:'{name} finds it tomorrow morning.', waL:'Or leave your WhatsApp',
        send:'Swap Instagrams', sendS:'and say goodbye', sendBye:'Say goodbye', sendByeS:'and send your memories', another:'Another dare with {name}', skip:'Skip, back to my friends',
        errContact:'That Instagram or number doesn’t look right.', errHurt:'Let’s keep it kind 🙏', errNet:'Couldn’t send it. Try again.',
@@ -25,7 +25,7 @@ const MEM = {
        byeH:'Tus recuerdos con {name}', byeP:'Rellena los huecos y añade fotos. {name} lo encuentra mañana por la mañana.',
        hello:'HOLA, me llamo', wore:'llevaba la camiseta', wentUp:'se acercó a {name}', namePh:'+ tu nombre', dareDone:'Reto hecho ✓',
        tMsg:'Déjale un mensaje a {name}', tMsgS:'{name} lo lee mañana', msgPh:'Has sido lo mejor de mi noche…',
-       addPhoto:'Añadir una foto', changePhoto:'Cambiar la foto', launch:'El equipo de STREETDARE puede ver esto durante la fase de lanzamiento.',
+       addPhoto:'Añadir fotos', changePhoto:'+ Añadir más fotos', upErr:'Algunas fotos no se han subido. Inténtalo otra vez.', sending:'Enviando…', launch:'El equipo de STREETDARE puede ver esto durante la fase de lanzamiento.',
        igL:'Tu Instagram', igNote:'Tú recibes el de {name} al momento. {name} recibe el tuyo mañana por la mañana.', igNoteNone:'{name} lo encuentra mañana por la mañana.', waL:'O deja tu WhatsApp',
        send:'Intercambiad Instagram', sendS:'y despídete', sendBye:'Despídete', sendByeS:'y envía tus recuerdos', another:'Otro reto con {name}', skip:'Saltar, vuelvo con mis amigos',
        errContact:'Ese Instagram o número no parece correcto.', errHurt:'Mejor algo bonito 🙏', errNet:'No se pudo enviar. Inténtalo otra vez.',
@@ -39,7 +39,7 @@ const MEM = {
        byeH:'Közös emlékeitek: {name}', byeP:'Töltsd ki a hiányzó részeket, és adj hozzá fotót. {name} holnap reggel megtalálja.',
        hello:'SZIA, a nevem', wore:'viselte a pólót', wentUp:'odament hozzá: {name}', namePh:'+ a neved', dareDone:'Kihívás teljesítve ✓',
        tMsg:'Hagyj üzenetet neki: {name}', tMsgS:'{name} holnap olvassa el', msgPh:'Te voltál az estém legjobb része…',
-       addPhoto:'Fotó hozzáadása', changePhoto:'Fotó cseréje', launch:'A STREETDARE csapata az indulási időszakban ezt is láthatja.',
+       addPhoto:'Fotók hozzáadása', changePhoto:'+ Még több fotó', upErr:'Néhány fotó nem töltődött fel. Próbáld újra.', sending:'Küldés…', launch:'A STREETDARE csapata az indulási időszakban ezt is láthatja.',
        igL:'Az Instagramod', igNote:'Az övét azonnal megkapod. {name} holnap reggel kapja meg a tiédet.', igNoteNone:'{name} holnap reggel megtalálja.', waL:'Vagy add meg a WhatsAppodat',
        send:'Cseréljetek Instagramot', sendS:'és köszönj el', sendBye:'Köszönj el', sendByeS:'és küldd el az emlékeiteket', another:'Még egy kihívás vele: {name}', skip:'Kihagyom, vissza a barátaimhoz',
        errContact:'Ez az Instagram vagy szám nem tűnik jónak.', errHurt:'Legyen inkább kedves 🙏', errNet:'Nem sikerült elküldeni. Próbáld újra.',
@@ -63,6 +63,9 @@ function enc(){
 function encSave(e){ try{ store.set(encKey(), JSON.stringify(e)); }catch(x){ try{ (e.dares || []).forEach(d => { if (d.photo) d.thumb = null; }); store.set(encKey(), JSON.stringify(e)); }catch(y){} } }
 /* all the photos of this encounter: one per photo dare, then the goodbye photo */
 const shots = e => (e.dares || []).filter(d => d.thumb || d.photo).map(d => d.thumb).filter(Boolean);
+/* goodbye photos already sent from this phone (older shape: one e.bye.thumb) */
+const byeSent = e => e.bye ? (e.bye.photos || (e.bye.thumb ? [{ photo: e.bye.photo, thumb: e.bye.thumb }] : [])) : [];
+const MAX_PICS = 12;
 
 /* ----- photos: shrunk on the phone before upload (low resolution is all we keep) -----
    sdPhoto (js/photo.js) hands back a canvas that is already upright, whatever way the phone
@@ -156,7 +159,7 @@ function saveDraft(){
 /* what's on the wall so far: dare, photo, name, message */
 function wallState(){
   const e = enc(), d = draft();
-  return { dare: e.dares.length > 0, photo: shots(e).length > 0 || !!bye.thumb || !!(e.bye && e.bye.thumb),
+  return { dare: e.dares.length > 0, photo: shots(e).length > 0 || bye.list.length > 0 || byeSent(e).length > 0,
     name: !!(d.name || '').trim(), msg: !!(d.msg || '').trim() };
 }
 function paintDone(){
@@ -177,7 +180,7 @@ function paintDone(){
     const s = document.createElement('span'); s.className = 'mct' + (w[k] ? ' on' : '') + (k === 'photo' && w.photo ? ' pic' : '');
     s.style.setProperty('--r', [-3, 2, -2, 3][i] + 'deg');
     const b = document.createElement('b'); b.textContent = w[k] ? (k === 'photo' ? '' : '✓') : '?';
-    if (k === 'photo' && w.photo){ const src = shots(enc())[0] || bye.thumb || (enc().bye || {}).thumb; if (src){ const im = document.createElement('img'); im.src = src; im.alt = ''; b.appendChild(im); } }
+    if (k === 'photo' && w.photo){ const src = shots(enc())[0] || (bye.list[0] || {}).thumb || (byeSent(enc())[0] || {}).thumb; if (src){ const im = document.createElement('img'); im.src = src; im.alt = ''; b.appendChild(im); } }
     const l = document.createElement('small'); l.textContent = m(lab);
     s.appendChild(b); s.appendChild(l); box.appendChild(s);
   });
@@ -185,7 +188,7 @@ function paintDone(){
 $('memCard').onclick = () => toGoodbye();
 
 /* ===== 3. the memory wall ===== */
-let bye = { blob: null, thumb: null };
+let bye = { list: [] };  /* goodbye photos picked but not sent yet: { blob, thumb } */
 const MY_IG = 'sd_my_ig';
 function toGoodbye(focus){
   const d = draft();
@@ -229,11 +232,12 @@ function paintBye(){
   $('tMsgL').textContent = m('tMsg'); $('tMsgS').textContent = m('tMsgS'); $('byeMsgIn').placeholder = m('msgPh');
   $('byeMsgCount').textContent = $('byeMsgIn').value.length + ' / 140';
   $('byeMsgIn').closest('.mnote').classList.toggle('on', !!$('byeMsgIn').value.trim());
-  /* one goodbye photo of their own */
-  const extra = bye.thumb || (e.bye && e.bye.thumb);
-  $('byeCamT').textContent = extra ? m('changePhoto') : m('addPhoto');
-  const more = $('byeMore'); more.textContent = ''; more.hidden = !extra;
-  if (extra) more.appendChild(polaroid(extra, '', 'small'));
+  /* their own goodbye photos: the ones already sent, then the ones waiting to be sent */
+  const pics = byeSent(e).map(x => x.thumb).filter(Boolean).concat(bye.list.map(x => x.thumb));
+  const pb = $('byePics'); pb.textContent = ''; pb.hidden = !pics.length;
+  pics.forEach(src => pb.appendChild(polaroid(src, '', 'small')));
+  $('byeCamT').textContent = pics.length ? m('changePhoto') : m('addPhoto');
+  $('byeCamBtn').hidden = pics.length >= MAX_PICS;
   $('byeName').closest('.mtag').classList.toggle('on', !!$('byeName').value.trim());
   $('byeLaunch').textContent = m('launch');
   $('byeIgL').textContent = m('igL'); $('byeIgNote').textContent = (owner && (owner.ig || hasIgOwner())) ? m('igNote') : m('igNoteNone');
@@ -243,14 +247,17 @@ function paintBye(){
   $('byeAnother').textContent = m('another'); $('byeShirt').textContent = m('shirtLink'); $('byeSkip').textContent = m('skip');
 }
 const hasIgOwner = () => typeof hasIg !== 'undefined' && hasIg;
-const filled = () => { const w = wallState(); return (w.name ? 1 : 0) + (w.msg ? 1 : 0) + (bye.blob ? 1 : 0) + ($('byeIg').value.trim() || $('byeWa').value.trim() ? 1 : 0); };
+const filled = () => { const w = wallState(); return (w.name ? 1 : 0) + (w.msg ? 1 : 0) + (bye.list.length ? 1 : 0) + ($('byeIg').value.trim() || $('byeWa').value.trim() ? 1 : 0); };
 ['byeName','byeMsgIn','byeWa'].forEach(id => $(id).addEventListener('input', () => { saveDraft(); paintBye(); }));
 $('byeIg').oninput = () => { const v = $('byeIg').value, c = v.replace(/^@+/, '').replace(/\s/g, ''); if (c !== v) $('byeIg').value = c; saveDraft(); paintBye(); };
 $('byePhotoIn').onchange = async ev => {
-  const f = ev.target.files && ev.target.files[0]; if (!f) return;
-  try{ const r = await shrink(f, 1080, .78); bye.blob = r.blob; bye.thumb = r.thumb; }catch(x){}
-  ev.target.value = '';
-  paintBye();
+  const files = [...(ev.target.files || [])]; ev.target.value = '';
+  const room = MAX_PICS - byeSent(enc()).length - bye.list.length;
+  $('byeCamT').textContent = '…';
+  for (const f of files.slice(0, Math.max(0, room))){
+    try{ const r = await shrink(f, 1080, .78); bye.list.push(r); }catch(x){}
+  }
+  saveDraft(); paintBye();
 };
 /* another dare with the same person: the wall keeps everything typed so far */
 $('byeAnother').onclick = () => { saveDraft(); $('anotherBtn').click(); };
@@ -265,20 +272,36 @@ async function sendBye(kind){
   }
   const btn = $(kind === 'sent' ? 'byeSend' : 'byeSkip'); btn.disabled = true;
   const e = enc();
-  let photo = null;
-  if (kind === 'sent' && bye.blob){ photo = await upload(bye.blob); if (photo || practice()) e.bye = { photo: photo || 'practice', thumb: bye.thumb }; }
+  /* upload every photo still waiting; the ones that fail stay on the wall for another try */
+  const sentPics = byeSent(e), paths = [], left = [];
+  if (kind === 'sent' && bye.list.length){
+    $('byeSendT').textContent = m('sending');
+    for (const x of bye.list){
+      const path = await upload(x.blob);
+      if (path || practice()){ paths.push(path || 'practice'); sentPics.push({ photo: path || 'practice', thumb: x.thumb }); } else left.push(x);
+    }
+  }
   let ok = practice();
   if (!practice()){
     try{
       const r = await fetch(SB.url + '/rest/v1/rpc/encounter_goodbye', { method:'POST', headers:{ apikey: SB.key, 'Content-Type':'application/json' },
-        body: JSON.stringify({ p_shirt: sh(), p_device: deviceId(), p_kind: kind, p_name: kind === 'sent' ? name : null, p_message: msg || null, p_ig: ig || null, p_wa: wa || null, p_photo: photo }) });
+        body: JSON.stringify({ p_shirt: sh(), p_device: deviceId(), p_kind: kind, p_name: kind === 'sent' ? name : null, p_message: msg || null, p_ig: ig || null, p_wa: wa || null, p_photo: null }) });
       ok = r.ok;
+      const real = paths.filter(p => p !== 'practice');
+      if (ok && real.length){
+        const r2 = await fetch(SB.url + '/rest/v1/rpc/encounter_add_photos', { method:'POST', headers:{ apikey: SB.key, 'Content-Type':'application/json' },
+          body: JSON.stringify({ p_shirt: sh(), p_device: deviceId(), p_photos: real }) });
+        if (!r2.ok){ left.push(...bye.list.filter(x => !left.includes(x))); }
+      }
     }catch(x){}
   }
   btn.disabled = false;
-  if (!ok && kind === 'sent'){ err.textContent = m('errNet'); err.hidden = false; return; }
+  if (!ok && kind === 'sent'){ paintBye(); err.textContent = m('errNet'); err.hidden = false; return; }
   if (ig) store.set(MY_IG, ig);
-  bye = { blob: null, thumb: null };
+  /* keep at most 6 small previews on the phone; the photos themselves are uploaded */
+  e.bye = { photos: sentPics.slice(-MAX_PICS).map((x, i, a) => ({ photo: x.photo, thumb: i >= a.length - 6 ? x.thumb : null })) };
+  bye.list = left;
+  if (left.length){ encSave(e); paintBye(); err.textContent = m('upErr'); err.hidden = false; return; }
   e.sent = kind; e.swapped = e.swapped || !!(ig || wa); e.draft = { name, msg, ig, wa }; encSave(e);
   track('goodbye_' + kind, { ticked: filled() });
   paintSent(); show('sent');
@@ -300,7 +323,7 @@ function paintSent(){
   $('sentH').textContent = m(sent ? 'sentH' : 'skipH'); $('sentP').textContent = m(sent ? 'sentP' : 'skipP');
   /* the little wall, stamped */
   const wall = $('sentWall'); wall.textContent = '';
-  const pics = shots(e).concat(e.bye && e.bye.thumb ? [e.bye.thumb] : []);
+  const pics = shots(e).concat(byeSent(e).map(x => x.thumb).filter(Boolean));
   if (pics[0]) wall.appendChild(polaroid(pics[0], '', 'p1'));
   if (pics[1]) wall.appendChild(polaroid(pics[1], '', 'p2'));
   if (d.name){ const tg = document.createElement('div'); tg.className = 'mtag mini on'; tg.innerHTML = '<b class="mhello"></b><span class="display"></span>';

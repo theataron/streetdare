@@ -1333,3 +1333,8 @@ html.night .memcard,html.night .mwall,html.night .sentwall,html.night .savecard.
 .sph.g1{--g:linear-gradient(135deg,#ff5f6d,#c1358f 55%,#3b2a8f)}.sph.g2{--g:linear-gradient(135deg,#ffb347,#e20000)}.sph.g3{--g:linear-gradient(135deg,#2b5876,#4e4376)}
 .sph.g4{--g:linear-gradient(135deg,#f7797d,#fbd786)}.sph.g5{--g:linear-gradient(135deg,#00c6a7,#1e4d92)}.sph.g6{--g:linear-gradient(135deg,#ffe32a,#ff7a00)}
 .sslide.on .sph{animation:sPop .5s cubic-bezier(.2,.9,.3,1.3) var(--d) both}
+.madd{position:relative}
+.madd input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0;z-index:1}
+.mbyepics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mbyepics .mpol.small{width:auto;display:block;padding:5px 5px 12px}
+.mbyepics .mpol.small img{aspect-ratio:1}

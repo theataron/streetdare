@@ -148,7 +148,7 @@ async function signPhotos(){
   const need = new Set();
   const add = p => { if (p && !urls[p]) need.add(p); };
   const encs = [].concat((D.home && D.home.encounters) || [], D.mine || [], D.admin || []);
-  encs.forEach(e => { add(e.photo); (e.dares || []).forEach(d => { add(d.photo); add(d.owner_photo); }); });
+  encs.forEach(e => { add(e.photo); (e.photos || []).forEach(add); (e.dares || []).forEach(d => { add(d.photo); add(d.owner_photo); }); });
   if (!need.size) return;
   try{
     const { data } = await sb.storage.from('moments').createSignedUrls([...need], 6 * 3600);
@@ -180,7 +180,7 @@ function buildNights(){
     n.encs = encs;
     n.msgs = encs.filter(e => e.message || e.sealed).length;
     n.sealed = encs.filter(e => e.sealed).length;
-    n.photos = []; encs.forEach(e => { if (e.photo) n.photos.push(e.photo); (e.dares || []).forEach(d => { if (d.photo) n.photos.push(d.photo); if (d.owner_photo) n.photos.push(d.owner_photo); }); });
+    n.photos = []; encs.forEach(e => { if (e.photo) n.photos.push(e.photo); (e.photos || []).forEach(p => n.photos.push(p)); (e.dares || []).forEach(d => { if (d.photo) n.photos.push(d.photo); if (d.owner_photo) n.photos.push(d.owner_photo); }); });
     n.best = encs.map(e => e.message).filter(Boolean)[0] || '';
     n.key = new Date(n.start).toISOString().slice(0, 13);
   });
@@ -419,14 +419,15 @@ function momentCard(i, compact){
     /* the encounter's goodbye goes under its last dare */
     const lastOf = (en.dares || [])[en.dares.length - 1];
     if (lastOf && lastOf.id === d.id){
-      if (en.photo) s += '<div class="mpics p1 bye">' + img(en.photo) + '</div>';
+      const byePics = [en.photo].concat(en.photos || []).filter(Boolean);
+      if (byePics.length) s += '<div class="mpics p' + Math.min(byePics.length, 3) + ' bye">' + byePics.map(p => img(p)).join('') + '</div>';
       if (en.message) s += '<div class="msgbox"><small>' + esc(t('msgTomorrow')) + '</small><p class="display">“' + esc(en.message) + '”</p></div>';
       else if (en.sealed) s += '<div class="msgbox sealed"><small>' + esc(t('msgTomorrow')) + '</small><p>' + esc(t('sealedOne')) + '</p></div>';
       const c = [];
       if (en.instagram) c.push('<a class="cbtn ig" target="_blank" rel="noopener" href="https://instagram.com/' + encodeURIComponent(en.instagram) + '">Instagram @' + esc(en.instagram) + '</a>');
       if (en.whatsapp) c.push('<a class="cbtn wa" target="_blank" rel="noopener" href="https://wa.me/' + esc(en.whatsapp.replace(/\D/g, '')) + '">WhatsApp</a>');
       if (c.length) s += '<div class="crow">' + c.join('') + '</div>';
-      if (!en.message && !en.sealed && !c.length && !en.photo && en.name) s += '<small class="muted">' + esc(t('noMsg', { n: en.name })) + '</small>';
+      if (!en.message && !en.sealed && !c.length && !en.photo && !(en.photos || []).length && en.name) s += '<small class="muted">' + esc(t('noMsg', { n: en.name })) + '</small>';
     }
     s += '<div class="macts"><button class="mini" type="button" data-note="' + d.id + '">' + esc(t('addNote')) + '</button><button class="mini" type="button" data-photo="' + d.id + '">' + esc(t('addPhoto')) + '</button></div>';
   }

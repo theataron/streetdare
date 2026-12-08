@@ -217,3 +217,5 @@ html.night .ans{background:#1f1a19}
 .skpics img{flex:1;min-width:0;aspect-ratio:1;object-fit:cover;border-radius:12px}
 .sklist{margin-top:16px}
 .sklist summary{cursor:pointer;color:var(--mute);text-decoration:underline;font-size:.95rem}
+.mpics.p3{grid-template-columns:1fr 1fr 1fr}
+.mpics.p3 img{height:130px}
