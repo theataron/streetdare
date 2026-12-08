@@ -978,7 +978,7 @@ async function initShown(){
       const url = {}; (signed || []).forEach(x => { if (x.signedUrl) url[x.path] = x.signedUrl; });
       shownItems = list.filter(i => url[i.path]).map(i => ({ path: i.path, at: i.at, url: url[i.path] }));
     }
-  }catch(e){ shownItems = []; }
+  }catch(e){ console.error('[shirt photos] loading the gallery failed:', e); shownItems = []; }
   paintShown();
 }
 
@@ -1029,7 +1029,7 @@ async function shownRemove(url){
     await shownSave(shownPicked().filter(u => u !== url));
     toast(t('shownOff'));
     if (url.includes('/avatars/')) sb.storage.from('avatars').remove([url.split('/avatars/')[1]]);
-  }catch(e){ toast(t('shownErr')); }
+  }catch(e){ console.error('[shirt photos] taking one off failed:', e); toast(t('shownErr')); }
   shownBusy = false;
 }
 
@@ -1050,7 +1050,7 @@ async function shownPick(path){
     if (up.error) throw up.error;
     await shownSave(picked.concat([sb.storage.from('avatars').getPublicUrl(name).data.publicUrl]));
     toast(t('shownSaved'));
-  }catch(e){ toast(t('shownErr')); }
+  }catch(e){ console.error('[shirt photos] putting one on failed:', e); toast(t('shownErr')); }
   shownBusy = false;
 }
 </script>
