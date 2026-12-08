@@ -1,4 +1,4 @@
--- NOT APPLIED YET (8 Dec 2026). Lets a scanner add several goodbye photos to one encounter.
+-- APPLIED 8 Dec 2026 (migration encounter_extra_photos), with Aron's OK.
 -- Additive only: a new column, a new function, and one new key in private.encounter_json.
 -- After applying: memories.js can call encounter_add_photos with the uploaded paths, and
 -- nights.js should show e.photos next to e.photo.
