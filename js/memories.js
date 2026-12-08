@@ -355,8 +355,8 @@ $('saveBtn').addEventListener('click', () => track('save_encounter'));
 $('notNowBtn').onclick = () => { track('save_not_now'); openStory(); };
 
 /* ===== 5. the shirt, as a story: what you'd get with your own (8 Dec 2026) =====
-   Six full-screen slides like Instagram Stories. Each one moves on by itself after 6 s,
-   or with a tap: right side forward, left side back. The last one stays. */
+   Six full-screen slides like Instagram Stories. Only a tap moves them (Aron, 8 Dec: no
+   auto-advance): right side forward, left side back. The bars show where you are. */
 const ST = {
   en:{ k0:'WHAT IF IT WAS YOU?', h0:'Tonight you walked up to {name}.', p0:'With your own shirt, people walk up to you.',
        h1:'Your phone would light up all night.',
@@ -381,7 +381,7 @@ const ST = {
        tag:'ÉRTESÍTŐ', h5:'Legyél az elsők között, amikor kijönnek a pólók.', p5:'Iratkozz fel az értesítőre. Aki fent van a listán, Founders’ price-t kap.', pass:'Ma este a barátaiddal vagy? Játsszatok a Shirtless Passszal', save:'Elmentem az emlékeimet', again:'Újra megnézem', tap:'Koppints a folytatáshoz' }
 };
 const sx = k => { const v = (ST[LANG] || ST.en)[k]; return typeof v === 'string' ? v.replace(/\{name\}/g, who()) : v; };
-const SN = 6, STEP = 6000;
+const SN = 6;
 let si = 0, sTimer = null, sFrom = 'done';
 function paintStory(){
   const sec = $('v-thanks');
@@ -402,11 +402,10 @@ function goStory(i){
   /* bars: the done ones full, the current one filling; rebuilt so the animation restarts */
   const bars = $('sBars'); bars.textContent = '';
   for (let k = 0; k < SN; k++){ const b = document.createElement('span'); const f = document.createElement('i');
-    if (k < si || (si === SN - 1 && k === si)) f.style.width = '100%'; else if (k === si) f.className = 'run';
+    if (k <= si) f.style.width = '100%';
     b.appendChild(f); bars.appendChild(b); }
   const last = si === SN - 1;
   $('sTap').hidden = last; $('sNext').hidden = last; $('sPrev').hidden = last;
-  clearTimeout(sTimer); if (!last) sTimer = setTimeout(() => goStory(si + 1), STEP);
   track('story_step', { n: si + 1 });
 }
 function openStory(from){

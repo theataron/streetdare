@@ -1338,3 +1338,7 @@ html.night .memcard,html.night .mwall,html.night .sentwall,html.night .savecard.
 .mbyepics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .mbyepics .mpol.small{width:auto;display:block;padding:5px 5px 12px}
 .mbyepics .mpol.small img{aspect-ratio:1}
+
+/* first slide: the bottom line sits clear of "Tap to continue" */
+.sslide.s0{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.sslide.s0 .stee{margin:auto auto 28px}
