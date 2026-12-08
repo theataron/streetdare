@@ -214,6 +214,8 @@ function paintExtras(){
   $('leaveBtn').textContent = x.leave; $('leaveBtn').hidden = false; $('byeMsg').textContent = x.bye;
   paintStars();
   const m = $('mineLink'); if (m){ m.textContent = x.mine; m.hidden = !isMine; }
+  /* the done screen's memories card and goodbye button (js/memories.js) */
+  if (window.sdMem && sdMem.paintDone) sdMem.paintDone();
 }
 document.addEventListener('langchange', paintExtras);
 function logPlay(type){
