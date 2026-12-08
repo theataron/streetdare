@@ -442,10 +442,10 @@ function openInfo(text){
   const home = document.getElementById('v-home');
   if (!home || !loggedIn() || window.STAGE) return;
   const NC = {
-    en:{ live:'LIVE NOW', tonight:'Your shirt is out tonight', last:'Your last night', mem:'Your STREETDARE memories', people:'new people met', dares:'dares done', enc:'saved encounters', open:'Your nights →', since:'since {t}' },
-    es:{ live:'EN DIRECTO', tonight:'Tu camiseta está fuera esta noche', last:'Tu última noche', mem:'Tus recuerdos STREETDARE', people:'personas nuevas', dares:'retos hechos', enc:'encuentros guardados', open:'Tus noches →', since:'desde las {t}' },
-    hu:{ live:'ÉLŐ', tonight:'Ma este kint van a pólód', last:'Az utolsó estéd', mem:'A STREETDARE emlékeid', people:'új ember', dares:'kihívás', enc:'elmentett találkozás', open:'Az estéid →', since:'{t} óta' } };
-  let data = null;
+    en:{ live:'LIVE NOW', tonight:'Your shirt is out tonight', last:'Your last night', mem:'Your STREETDARE memories', people:'new people met', dares:'dares done', enc:'saved encounters', open:'Your nights →', since:'since {t}', all:'Your STREETDARE nights', nights:'nights out' },
+    es:{ live:'EN DIRECTO', tonight:'Tu camiseta está fuera esta noche', last:'Tu última noche', mem:'Tus recuerdos STREETDARE', people:'personas nuevas', dares:'retos hechos', enc:'encuentros guardados', open:'Tus noches →', since:'desde las {t}', all:'Tus noches STREETDARE', nights:'noches' },
+    hu:{ live:'ÉLŐ', tonight:'Ma este kint van a pólód', last:'Az utolsó estéd', mem:'A STREETDARE emlékeid', people:'új ember', dares:'kihívás', enc:'elmentett találkozás', open:'Az estéid →', since:'{t} óta', all:'A STREETDARE estéid', nights:'este' } };
+  let data = null, sess = null;
   const loc = () => LANG === 'hu' ? 'hu-HU' : LANG === 'es' ? 'es-ES' : 'en-GB';
   function nights(ev){
     const items = (ev || []).map(e => ({ e: e.e, d: e.d, at: +new Date(e.at) })).sort((a, b) => a.at - b.at), out = [];
@@ -471,14 +471,22 @@ function openInfo(text){
     if (owner && live) html += '<div class="nc-row live"><small><i class="nc-dot"></i>' + c.live + '</small><b>' + c.tonight + ' · ' + c.since.replace('{t}', hm(live.start)) + '</b>' + nums(live) + '</div>';
     /* nothing happened that night (no dares, nobody met): don't show it (Aron, 30 Nov) */
     if (owner && last && (last.dares || last.people)) html += '<div class="nc-row"><small>' + c.last + '</small><b>' + day(last) + '</b>' + nums(last) + '</div>';
+    /* owners always get the card, so the app's home shows their nights even after a quiet week (Aron, 8 Dec) */
+    if (owner && !html){
+      const tot = ns.reduce((a, n) => ({ people: a.people + n.people, dares: a.dares + n.dares }), { people: 0, dares: 0 });
+      html += '<div class="nc-row"><small>' + c.all + '</small><b>' + ns.length + ' ' + c.nights + '</b>' + nums(tot) + '</div>';
+    }
     const mem = (data.mine || []).length;
     if (!owner && mem) html += '<div class="nc-row"><small>' + c.mem + '</small><b>' + mem + ' ' + c.enc + '</b></div>';
     if (!html){ if (el) el.remove(); return; }
     if (!el){ el = document.createElement('a'); el.id = 'nightsCard'; el.className = 'nightscard'; el.href = '/nights/'; home.insertBefore(el, home.firstChild); }
     el.innerHTML = html + '<span class="nc-open">' + c.open + '</span>';
+    /* shirt owners: offer the "someone scanned you" notification right under the card */
+    if (owner && sess && window.sdPushOffer) sdPushOffer({ after: el, token: sess.access_token, uid: sess.user.id, lang: LANG });
   }
   setTimeout(() => sbSession().then(s => {
     if (!s) return;
+    sess = s;
     const h = { apikey: SB.key, Authorization: 'Bearer ' + s.access_token, 'Content-Type':'application/json' };
     const rpc = fn => fetch(SB.url + '/rest/v1/rpc/' + fn, { method:'POST', headers: h, body: '{}' }).then(r => r.ok ? r.json() : null).catch(() => null);
     return Promise.all([rpc('owner_home'), rpc('my_encounters')]).then(([home, mine]) => { data = { home, mine }; paint(); });

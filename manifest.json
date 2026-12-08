@@ -2,7 +2,7 @@
   "name": "STREETDARE",
   "short_name": "STREETDARE",
   "description": "The shirt that makes the first move. Dares with strangers, in Madrid and Budapest.",
-  "start_url": "/pass/",
+  "start_url": "/?app=1",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

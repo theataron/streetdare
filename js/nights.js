@@ -283,6 +283,8 @@ function renderOwner(app){
   app.innerHTML = html;
   wireShare(app);
   wireSky(app);
+  /* "someone scanned your shirt" notifications: offered right under the first block (Aron, 8 Dec) */
+  if (window.sdPushOffer && S && app.firstElementChild) sdPushOffer({ after: app.firstElementChild, token: S.access_token, uid: S.user.id, lang: L });
   const eye = $('eyeBtn'); if (eye) eye.onclick = () => { codeShown = !codeShown; renderOwner(app); };
 }
 function liveCard(n, h){
