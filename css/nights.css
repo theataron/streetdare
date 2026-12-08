@@ -177,3 +177,43 @@ html.night .ans{background:#1f1a19}
 /* the nights page uses the new yellow and blue (the other pages keep their colours) */
 .nightspage .upsell.yellow{background:#F7DF40}
 .nightspage .upsell.blue,.nightspage .swapcard{background:#2356E1}
+
+/* ===== your sky (8 Dec 2026) ===== */
+.skysec .sub{margin-bottom:12px}
+.sky{position:relative;height:440px;margin:0 -18px;border-radius:26px;overflow-x:auto;overflow-y:hidden;background:radial-gradient(120% 90% at 50% 0%,#2a1f3d 0%,#15101c 55%,#0d0a10 100%);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sky::-webkit-scrollbar{display:none}
+.sky.zoomed{overflow-x:hidden}
+.skyin{position:relative;transform-origin:0 0;transition:transform .8s cubic-bezier(.65,0,.25,1)}
+.skd{position:absolute;width:2px;height:2px;border-radius:50%;background:#fbf8ef;animation:skTw 3s ease-in-out infinite}
+@keyframes skTw{0%,100%{opacity:.2}50%{opacity:1}}
+.skpath{position:absolute;left:0;top:0}
+.skpath path{fill:none;stroke:#fbf8ef;stroke-opacity:.35;stroke-width:1.5;stroke-dasharray:4 6;stroke-linecap:round}
+.skst{position:absolute;width:80px;border:0;padding:0;background:none;cursor:pointer;color:#ffe32a;text-align:center}
+.skst.pass{color:#e20000}
+.skst svg{display:block;width:var(--s);height:var(--s);margin:0 auto;filter:drop-shadow(0 0 8px rgba(255,227,42,.6));animation:skGlow 2.6s ease-in-out infinite;animation-delay:var(--d)}
+.skst svg path{fill:currentColor}
+.skst small{display:block;font:700 11px "DM Sans",sans-serif;color:#fbf8ef;margin-top:3px;opacity:.85}
+@keyframes skGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.skth{position:absolute;width:62px;background:#fff;padding:5px 5px 12px;box-sizing:border-box;transform:rotate(-7deg);box-shadow:2px 3px 0 rgba(0,0,0,.45)}
+.skth.t1{transform:rotate(6deg)}
+.skth img,.skth .ph{display:block;width:52px;height:52px;object-fit:cover}
+.skth .ph{background:#f0ebe3;display:flex;align-items:center;justify-content:center}
+.skth .ph svg{width:30px;height:30px;fill:none;stroke:#8a7d77;stroke-width:2.4;stroke-linejoin:round}
+.skcap{position:absolute;width:120px;text-align:center;font:700 11px/1.25 "DM Sans",sans-serif;color:#c9bdb6;pointer-events:none}
+.sky.zoomed .skcap,.sky.zoomed .sklegend{opacity:0}
+.sknext{position:absolute;width:44px;text-align:center;opacity:.45;animation:skTw 2.4s ease-in-out infinite}
+.sknext .sdstar{width:44px;height:44px;background:#fbf8ef;margin:0}
+.sknext small{position:absolute;left:-30px;width:104px;top:48px;font:500 10px "DM Sans",sans-serif;color:#fbf8ef}
+.sklegend{position:sticky;left:0;bottom:12px;display:flex;justify-content:center;gap:14px;width:100%;margin-top:-34px;font-size:11px;color:#c9bdb6;pointer-events:none;transition:opacity .3s}
+.sklegend span{display:flex;align-items:center;gap:5px}
+.sklegend i{width:9px;height:9px;border-radius:50%;background:#ffe32a}
+.sklegend i.r{background:#e20000}
+.skysheet{margin-top:16px;background:var(--card);border:2.5px solid var(--ink);border-radius:22px;box-shadow:var(--sh);padding:18px}
+.skysheet .k{font-weight:700;font-size:.75rem;letter-spacing:.12em;color:var(--redt);text-transform:uppercase}
+.skysheet h3{margin:4px 0;font-size:1.6rem;line-height:1.1}
+.skysheet p{margin:0 0 12px;color:var(--mute)}
+.skysheet .skmsg{color:var(--ink);font-size:1.1rem}
+.skpics{display:flex;gap:8px;margin-bottom:14px}
+.skpics img{flex:1;min-width:0;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.sklist{margin-top:16px}
+.sklist summary{cursor:pointer;color:var(--mute);text-decoration:underline;font-size:.95rem}

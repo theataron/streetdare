@@ -1231,8 +1231,8 @@ div.savedares{padding-left:0}
 .conncard.want .cav:first-child .ring{background:none;border:2.5px dashed var(--mute)}
 .conncard.want .cav:first-child .ring span{background:var(--blush);color:var(--ink)}
 .cav b{display:block;font-size:.75rem;margin-top:6px;word-break:break-all}
-.clink{position:absolute;left:50%;top:22px;margin-left:-26px;width:52px;height:52px;border-radius:50%;background:#1b1412;border:2.5px solid var(--card);display:flex;align-items:center;justify-content:center;animation:stampIn .6s cubic-bezier(.3,1.4,.5,1) .3s both}
-.clink svg{width:26px;height:26px;fill:none;stroke:#ffe32a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.clink{position:absolute;left:50%;top:24px;margin-left:-24px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;animation:stampIn .6s cubic-bezier(.3,1.4,.5,1) .3s both}
+.clink svg{width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .conncard.want .clink{display:none}
 .savecard.dark{background:#1b1412;color:#fbf8ef;border-radius:22px;padding:20px 18px;margin-top:22px;border:0}
 .savecard.dark h2{margin:0 0 6px;font-size:1.5rem;color:#fbf8ef}
@@ -1298,7 +1298,7 @@ body.storying .top,body.storying .passbar{visibility:hidden}
 .snotes{display:flex;gap:10px}
 .snotes div{flex:1;min-height:100px;background:#ffe32a;padding:10px;font-size:.8rem;line-height:1.3;box-shadow:2px 3px 0 rgba(0,0,0,.15)}
 .snotes div:nth-child(1){rotate:-4deg}.snotes div:nth-child(2){rotate:3deg}.snotes div:nth-child(3){rotate:-2deg}
-.snotes span{display:block;filter:blur(4px)}
+.snotes span{display:block}
 .snotes b{display:block;font:400 .9rem "Caprasimo",Georgia,serif;margin-top:8px}
 .sdecks{position:relative;flex:1;margin-top:20px;min-height:320px}
 .dk{position:absolute;width:40%;height:220px;border-radius:18px;border:2.5px solid #1b1412;padding:14px;box-sizing:border-box}
@@ -1311,7 +1311,10 @@ body.storying .top,body.storying .passbar{visibility:hidden}
 .dk.own small{font-weight:700;letter-spacing:.12em;color:#c00000;margin:0 0 6px}
 .dk.own b{font:700 1.05rem/1.3 "DM Sans",sans-serif}
 .s5{align-items:center;text-align:center;overflow-y:auto;padding-bottom:30px}
-.stag{display:inline-block;font-weight:700;font-size:.75rem;letter-spacing:.14em;color:#1b1412;background:#ffe32a;padding:5px 12px;rotate:-3deg;margin:16px 0 12px}
+.stag{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.85rem;letter-spacing:.14em;color:#1b1412;background:#ffe32a;padding:7px 14px;rotate:-3deg;margin:-34px 0 12px}
+.stag svg{width:18px;height:18px;fill:none;stroke:#1b1412;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.sdrop{width:100%;box-sizing:border-box;margin-top:22px;border:3px solid #ffe32a;border-radius:24px;padding:0 16px 18px;box-shadow:0 0 0 6px rgba(255,227,42,.15),0 0 40px rgba(255,227,42,.25);text-align:center}
+.sdrop h1{margin-top:2px}
 .s5 h1{font-size:clamp(1.8rem,8vw,2.2rem)}
 .s5 p{margin:8px 0 18px}
 .s5 .wl{width:100%}
@@ -1323,3 +1326,10 @@ body.storying .top,body.storying .passbar{visibility:hidden}
 .s5 .wl input,.s5 .wlc input,.s5 .wlc select{border-color:#fbf8ef !important;color:#fbf8ef}
 .s5 .wl .btn{border-color:#fbf8ef}
 html.night .memcard,html.night .mwall,html.night .sentwall,html.night .savecard.dark{outline:2px solid #3a2f2b;outline-offset:-2px}
+
+.sph{position:absolute;width:50px;height:58px;background:#fff;padding:4px 4px 10px;box-sizing:border-box;box-shadow:2px 3px 0 rgba(0,0,0,.4);opacity:0;rotate:-6deg}
+.sph:nth-of-type(even){rotate:7deg}
+.sph::before{content:"";display:block;width:100%;height:100%;background:var(--g)}
+.sph.g1{--g:linear-gradient(135deg,#ff5f6d,#c1358f 55%,#3b2a8f)}.sph.g2{--g:linear-gradient(135deg,#ffb347,#e20000)}.sph.g3{--g:linear-gradient(135deg,#2b5876,#4e4376)}
+.sph.g4{--g:linear-gradient(135deg,#f7797d,#fbd786)}.sph.g5{--g:linear-gradient(135deg,#00c6a7,#1e4d92)}.sph.g6{--g:linear-gradient(135deg,#ffe32a,#ff7a00)}
+.sslide.on .sph{animation:sPop .5s cubic-bezier(.2,.9,.3,1.3) var(--d) both}

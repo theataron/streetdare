@@ -18,6 +18,7 @@ const T = {
        daresShirt:'dares done with your shirt', scansAll:'scans', msgsAll:'messages received', bestNight:'Best night', bestP:'{d} · {n} dares, your most so far',
        shirtless:'Shirtless dares, counted apart',
        goingH:'Going out tonight?', goingP:'Check if your shirt is ready before you leave.', deck:'Active deck', photo:'Profile photo', photoOk:'Set ✓', photoAdd:'Add it →',
+       skyH:'Your sky', skyP:'Every night out lights a new star. Swipe back in time and tap one.', skyList:'See all nights as a list', skyNext:'your next night', skyOpen:'Open this night', skyFeed:'Open the Group Feed', skyBack:'Back to the sky', skyShirt:'Shirt night', skyPass:'Shirtless Pass', skyLegend:'Bigger = more people', skyLast:'Last night',
        nightsH:'Your nights', nightsEmpty:'No nights yet. Wear your shirt out and your first night shows up here.', passTag:'Shirtless night', openFeed:'Open the Group Feed →',
        pm:'{p} people met · {d} dares', launch:'During the launch phase, Aron and the STREETDARE team can see your timeline too.',
        back:'← Home', rename:'Rename', renameQ:'Name this night', done:'Done together ✓', ownDare:'Your own dare', partyTag:'Party Deck', streetTag:'Street Deck', devilTag:'Wild mode',
@@ -45,6 +46,7 @@ const T = {
        daresShirt:'retos hechos con tu camiseta', scansAll:'escaneos', msgsAll:'mensajes recibidos', bestNight:'Mejor noche', bestP:'{d} · {n} retos, tu récord',
        shirtless:'Retos Shirtless, contados aparte',
        goingH:'¿Sales esta noche?', goingP:'Comprueba si tu camiseta está lista antes de salir.', deck:'Baraja activa', photo:'Foto de perfil', photoOk:'Puesta ✓', photoAdd:'Añádela →',
+       skyH:'Tu cielo', skyP:'Cada noche que sales enciende una estrella. Desliza hacia atrás en el tiempo y toca una.', skyList:'Ver todas las noches en lista', skyNext:'tu próxima noche', skyOpen:'Abrir esta noche', skyFeed:'Abrir el Group Feed', skyBack:'Volver al cielo', skyShirt:'Noche con camiseta', skyPass:'Shirtless Pass', skyLegend:'Más grande = más gente', skyLast:'Anoche',
        nightsH:'Tus noches', nightsEmpty:'Todavía no hay noches. Sal con tu camiseta y aquí aparecerá la primera.', passTag:'Noche Shirtless', openFeed:'Abrir el Group Feed →',
        pm:'{p} personas · {d} retos', launch:'Durante la fase de lanzamiento, Aron y el equipo de STREETDARE también pueden ver tu línea de tiempo.',
        back:'← Inicio', rename:'Renombrar', renameQ:'Ponle nombre a esta noche', done:'Hecho juntos ✓', ownDare:'Tu propio reto', partyTag:'Party Deck', streetTag:'Street Deck', devilTag:'Modo Salvaje',
@@ -72,6 +74,7 @@ const T = {
        daresShirt:'kihívás a pólóddal', scansAll:'szkennelés', msgsAll:'kapott üzenet', bestNight:'A legjobb estéd', bestP:'{d} · {n} kihívás, az eddigi csúcs',
        shirtless:'Shirtless kihívások, külön számolva',
        goingH:'Ma este mész valahova?', goingP:'Nézd meg, hogy kész-e a pólód, mielőtt elindulsz.', deck:'Aktív pakli', photo:'Profilkép', photoOk:'Megvan ✓', photoAdd:'Add hozzá →',
+       skyH:'Az égboltod', skyP:'Minden este, amikor kimész, egy új csillag. Lapozz vissza az időben, és koppints egyre.', skyList:'Az összes este listában', skyNext:'a következő estéd', skyOpen:'Megnyitom ezt az estét', skyFeed:'A Group Feed megnyitása', skyBack:'Vissza az égboltra', skyShirt:'Pólós este', skyPass:'Shirtless Pass', skyLegend:'Nagyobb = több ember', skyLast:'Tegnap este',
        nightsH:'Az estéid', nightsEmpty:'Még nincs egy este sem. Vedd fel a pólódat, és itt jelenik meg az első.', passTag:'Shirtless este', openFeed:'A Group Feed megnyitása →',
        pm:'{p} új ember · {d} kihívás', launch:'Az indulási időszakban Áron és a STREETDARE csapata is láthatja az idővonaladat.',
        back:'← Kezdőlap', rename:'Átnevezés', renameQ:'Adj nevet ennek az estének', done:'Együtt megcsináltátok ✓', ownDare:'A saját kihívásod', partyTag:'Party Deck', streetTag:'Street Deck', devilTag:'Vad mód',
@@ -275,10 +278,11 @@ function renderOwner(app){
       '<a class="gorow dark" href="/me/#s-decks"><span>' + esc(t('deck')) + '</span><b>' + esc(t('party')) + ' →</b></a>' +
       '<a class="gorow" href="/me/"><span>' + esc(t('photo')) + '</span><b>' + esc(ph ? t('photoOk') : t('photoAdd')) + '</b></a></section>';
   }
-  html += nightsList();
+  html += skyHtml();
   html += '<p class="launchnote">' + esc(t('launch')) + '</p>';
   app.innerHTML = html;
   wireShare(app);
+  wireSky(app);
   const eye = $('eyeBtn'); if (eye) eye.onclick = () => { codeShown = !codeShown; renderOwner(app); };
 }
 function liveCard(n, h){
@@ -318,6 +322,84 @@ function nightsList(){
     .concat(passList().map(x => ({ at: x.at, html: '<a class="nrow pass" href="/pass/?n=' + esc(x.p.id) + '"><i class="nth pass">' + ICO_PASS + '</i><span><small class="y">' + esc(t('passTag')) + '</small><b class="display">' + esc(x.p.name || '') + '</b><small>' + esc(dayMon(x.at) + ' · ' + t('openFeed')) + '</small></span></a>' })))
     .sort((a, b) => b.at - a.at);
   return '<section class="sect"><h2 class="display">' + esc(t('nightsH')) + '</h2>' + (rows.length ? '<div class="nlist">' + rows.map(r => r.html).join('') + '</div>' : '<p class="sub">' + esc(t('nightsEmpty')) + '</p>') + '</section>';
+}
+
+/* ===== your sky: every night a star (8 Dec 2026) =====
+   Oldest night on the left, newest on the right, then an outline star for the next one. Yellow =
+   shirt night, red = Shirtless Pass night, bigger = more people met. Each star carries up to two
+   of that night's photos. It opens scrolled to the newest night; tap a star and the sky zooms in. */
+let SKY = [];
+function skyItems(){
+  const a = NIGHTS.map(n => ({ at: n.start, kind: 'shirt', n }))
+    .concat(passList().map(x => ({ at: x.at, kind: 'pass', p: x.p })));
+  return a.sort((x, y) => x.at - y.at);
+}
+function skyHtml(){
+  SKY = skyItems();
+  const rows = NIGHTS.map(n => ({ at: n.start, html: '<a class="nrow" href="#n=' + encodeURIComponent(n.key) + '">' + (n.photos[0] ? img(n.photos[0], 'nth') : '<i class="nth ph">' + ICO_SHIRT + '</i>') +
+    '<span><b class="display">' + esc(nightName(n)) + '</b><small>' + esc(nightDate(n) + ' · ' + t('pm', { p: n.people, d: n.dares })) + '</small></span><em>→</em></a>' }))
+    .concat(passList().map(x => ({ at: x.at, html: '<a class="nrow pass" href="/pass/?n=' + esc(x.p.id) + '"><i class="nth pass">' + ICO_PASS + '</i><span><small class="y">' + esc(t('passTag')) + '</small><b class="display">' + esc(x.p.name || '') + '</b><small>' + esc(dayMon(x.at) + ' · ' + t('openFeed')) + '</small></span></a>' })))
+    .sort((a, b) => b.at - a.at);
+  if (!SKY.length) return '<section class="sect"><h2 class="display">' + esc(t('skyH')) + '</h2><p class="sub">' + esc(t('nightsEmpty')) + '</p></section>';
+  const H = 440, GAP = 150, W = Math.max(360, 100 + SKY.length * GAP + 90);
+  const YS = [300, 170, 320, 140, 280, 190, 330, 150];
+  let seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  let dots = '';
+  for (let k = 0; k < Math.round(W / 9); k++) dots += '<i class="skd" style="left:' + Math.round(rnd() * W) + 'px;top:' + Math.round(rnd() * H) + 'px;animation-delay:' + (Math.round(rnd() * 30) / 10) + 's' + (rnd() > .8 ? ';width:3px;height:3px' : '') + '"></i>';
+  const pts = [];
+  let stars = '';
+  SKY.forEach((it, i) => {
+    const x = 90 + i * GAP, y = YS[i % YS.length];
+    const people = it.kind === 'shirt' ? it.n.people : 4;
+    const size = Math.round(28 + Math.min(people, 8) * 5);
+    pts.push([x, y]); it.x = x; it.y = y;
+    const hi = y < 230, ty = hi ? y + size / 2 + 26 : y - size / 2 - 104;
+    const ph = it.kind === 'shirt' ? it.n.photos.slice(0, 2) : [];
+    const thumb = (src, k) => '<span class="skth t' + k + '" style="left:' + (x + (k ? 14 : -46)) + 'px;top:' + (ty + (k ? 6 : 0)) + 'px">' + (src ? img(src) : '<i class="ph">' + (it.kind === 'pass' ? ICO_PASS : ICO_SHIRT) + '</i>') + '</span>';
+    stars += (ph.length ? ph.map((p, k) => thumb(p, k)).join('') : thumb(null, 0));
+    const label = it.kind === 'shirt' ? nightName(it.n) : (it.p.name || t('passTag'));
+    const date = it.kind === 'shirt' ? nightDate(it.n) : dayMon(it.at);
+    stars += '<span class="skcap" style="left:' + (x - 60) + 'px;top:' + (hi ? ty + 84 : ty - 20) + 'px">' + esc(label) + '</span>';
+    stars += '<button type="button" class="skst ' + it.kind + '" data-sky="' + i + '" style="left:' + (x - 40) + 'px;top:' + (y - size / 2) + 'px;--s:' + size + 'px;--d:' + ((i * .37) % 2.6).toFixed(2) + 's" aria-label="' + esc(label + ', ' + date) + '">' + STAR + '<small>' + esc(date) + '</small></button>';
+  });
+  const nx = 90 + SKY.length * GAP - 20, ny = 120;
+  const path = pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ') + ' L' + nx + ' ' + ny;
+  stars += '<span class="sknext" style="left:' + (nx - 22) + 'px;top:' + (ny - 22) + 'px"><i class="sdstar"></i><small>' + esc(t('skyNext')) + '</small></span>';
+  return '<section class="sect skysec"><h2 class="display">' + esc(t('skyH')) + '</h2><p class="sub">' + esc(t('skyP')) + '</p>' +
+    '<div class="sky" id="sky"><div class="skyin" id="skyIn" style="width:' + W + 'px;height:' + H + 'px">' + dots +
+    '<svg class="skpath" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true"><path d="' + path + '"/></svg>' + stars + '</div>' +
+    '<div class="sklegend"><span><i class="y"></i>' + esc(t('skyShirt')) + '</span><span><i class="r"></i>' + esc(t('skyPass')) + '</span><span>' + esc(t('skyLegend')) + '</span></div></div>' +
+    '<div class="skysheet" id="skySheet" hidden></div>' +
+    '<details class="sklist"><summary>' + esc(t('skyList')) + '</summary><div class="nlist">' + rows.map(r => r.html).join('') + '</div></details></section>';
+}
+function wireSky(app){
+  const sky = app.querySelector('#sky'); if (!sky) return;
+  const inner = sky.querySelector('#skyIn'), sheet = app.querySelector('#skySheet');
+  requestAnimationFrame(() => { sky.scrollLeft = sky.scrollWidth; });
+  const reset = () => { inner.style.transform = ''; sky.classList.remove('zoomed'); sheet.hidden = true; inner.querySelectorAll('.skst.sel').forEach(b => b.classList.remove('sel')); };
+  inner.querySelectorAll('[data-sky]').forEach(b => b.onclick = () => {
+    const it = SKY[+b.dataset.sky]; if (!it) return;
+    if (b.classList.contains('sel')){ reset(); return; }
+    reset(); b.classList.add('sel');
+    const k = 1.8, vw = sky.clientWidth, sl = sky.scrollLeft;
+    inner.style.transform = 'translate(' + Math.round(vw / 2 + sl - it.x * k) + 'px,' + Math.round(200 - it.y * k) + 'px) scale(' + k + ')';
+    sky.classList.add('zoomed');
+    let h = '';
+    if (it.kind === 'shirt'){
+      const n = it.n, ph = n.photos.slice(0, 3);
+      h = (ph.length ? '<div class="skpics">' + ph.map(p => img(p)).join('') + '</div>' : '') +
+        '<small class="k">' + esc(nightDate(n)) + '</small><h3 class="display">' + esc(nightName(n)) + '</h3><p>' + esc(t('pm', { p: n.people, d: n.dares })) + '</p>' +
+        (n.best ? '<p class="skmsg display">“' + esc(n.best) + '”</p>' : '') +
+        '<a class="btn red" href="#n=' + encodeURIComponent(n.key) + '">' + esc(t('skyOpen')) + '</a>';
+    } else {
+      h = '<small class="k">' + esc(dayMon(it.at)) + '</small><h3 class="display">' + esc(it.p.name || t('passTag')) + '</h3><p>' + esc(t('passTag')) + '</p>' +
+        '<a class="btn red" href="/pass/?n=' + esc(it.p.id) + '">' + esc(t('skyFeed')) + '</a>';
+    }
+    sheet.innerHTML = h + '<button class="btn plain" type="button" data-skyback>' + esc(t('skyBack')) + '</button>';
+    sheet.hidden = false;
+    sheet.querySelector('[data-skyback]').onclick = reset;
+    sheet.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
 }
 
 /* ===== one moment on a timeline ===== */

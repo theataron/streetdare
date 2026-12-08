@@ -336,26 +336,26 @@ $('notNowBtn').onclick = () => { track('save_not_now'); openStory(); };
    or with a tap: right side forward, left side back. The last one stays. */
 const ST = {
   en:{ k0:'WHAT IF IT WAS YOU?', h0:'Tonight you walked up to {name}.', p0:'With your own shirt, people walk up to you.',
-       h1:'Your phone lights up all night.',
-       n:[['Someone just scanned your shirt','They’re spinning a dare for you','now'],['Lena is coming over','Ready for a dare with you','1 min'],['Dare done ✓','Lena typed your code. +1 person met','4 min'],['New memory on your wall','A photo and a message from Lena','6 min'],['Marco just scanned you','Here we go again','9 min']],
+       h1:'Your phone would light up all night.',
+       n:[['Someone just scanned your shirt','They’re spinning a dare for you','now'],['Someone is coming over','Ready for a dare with you','1 min'],['Dare done ✓','They typed your code. +1 person met','4 min'],['New memory on your wall','A photo and a message from Lena','6 min'],['Marco just scanned you','Here we go again','9 min']],
        h2:'Every night out lights a star.', p2:'Photos, dares and messages from everyone you meet, collected in your own sky.',
-       k3:'THE MORNING AFTER', h3:'Wake up to what happened.', mFrom:'From STREETDARE · 12:00', mSub:'Last night: 14 scans, 5 dares', mScans:'scans', mDares:'dares done', mPeople:'new people', mMsgs:'3 messages waiting for you',
+       k3:'THE MORNING AFTER', h3:'Wake up to what happened.', mFrom:'From STREETDARE · 12:00', mSub:'Last night: 14 scans, 5 dares', mScans:'scans', mDares:'dares done', mPeople:'new people', mMsgs:'3 messages waiting for you', m1:'Same time next Friday? You owe me a rematch.', m2:'Best conga line of my life 😂', m3:'Thanks for making my first week in Madrid',
        h4:'Your shirt. Your dares.', p4:'Pick a deck for the night, or write dares only you would think of.', dParty:'+ Wild mode', dStreet:'for daytime', dFest:'for the weekend', dOwnK:'DARE BY YOU', dOwn:'Teach me one word in your language and use it all night.',
-       tag:'FOUNDERS’ EDITION', h5:'Your own shirt is waiting.', p5:'The first shirts get the lowest numbers.', pass:'Out with friends tonight? Play with the Shirtless Pass', save:'Save my memories', again:'Watch again', tap:'Tap to continue' },
+       tag:'DROP ALERT', h5:'Be the first when the shirts drop.', p5:'Join the drop alert. Everyone on it gets the Founders’ price.', pass:'Out with friends tonight? Play with the Shirtless Pass', save:'Save my memories', again:'Watch again', tap:'Tap to continue' },
   es:{ k0:'¿Y SI FUERAS TÚ?', h0:'Esta noche te has acercado tú a {name}.', p0:'Con tu propia camiseta, la gente se acerca a ti.',
-       h1:'Tu móvil se ilumina toda la noche.',
-       n:[['Alguien acaba de escanear tu camiseta','Está girando un reto para ti','ahora'],['Lena viene hacia ti','Lista para un reto contigo','1 min'],['Reto hecho ✓','Lena ha escrito tu código. +1 persona','4 min'],['Nuevo recuerdo en tu muro','Una foto y un mensaje de Lena','6 min'],['Marco te acaba de escanear','Allá vamos otra vez','9 min']],
+       h1:'Tu móvil se iluminaría toda la noche.',
+       n:[['Alguien acaba de escanear tu camiseta','Está girando un reto para ti','ahora'],['Alguien viene hacia ti','Con ganas de un reto contigo','1 min'],['Reto hecho ✓','Ha escrito tu código. +1 persona','4 min'],['Nuevo recuerdo en tu muro','Una foto y un mensaje de Lena','6 min'],['Marco te acaba de escanear','Allá vamos otra vez','9 min']],
        h2:'Cada noche enciende una estrella.', p2:'Fotos, retos y mensajes de toda la gente que conoces, en tu propio cielo.',
-       k3:'LA MAÑANA SIGUIENTE', h3:'Despiértate con lo que pasó.', mFrom:'De STREETDARE · 12:00', mSub:'Anoche: 14 escaneos, 5 retos', mScans:'escaneos', mDares:'retos hechos', mPeople:'personas nuevas', mMsgs:'3 mensajes te esperan',
+       k3:'LA MAÑANA SIGUIENTE', h3:'Despiértate con lo que pasó.', mFrom:'De STREETDARE · 12:00', mSub:'Anoche: 14 escaneos, 5 retos', mScans:'escaneos', mDares:'retos hechos', mPeople:'personas nuevas', mMsgs:'3 mensajes te esperan', m1:'¿Repetimos el viernes que viene? Me debes la revancha.', m2:'La mejor conga de mi vida 😂', m3:'Gracias por hacer genial mi primera semana en Madrid',
        h4:'Tu camiseta. Tus retos.', p4:'Elige una baraja para la noche o escribe retos que solo se te ocurrirían a ti.', dParty:'+ Modo Salvaje', dStreet:'para el día', dFest:'para el finde', dOwnK:'RETO TUYO', dOwn:'Enséñame una palabra en tu idioma y úsala toda la noche.',
-       tag:'FOUNDERS’ EDITION', h5:'Tu propia camiseta te espera.', p5:'Las primeras camisetas llevan los números más bajos.', pass:'¿Sales con amigos esta noche? Jugad con el Shirtless Pass', save:'Guardar mis recuerdos', again:'Ver otra vez', tap:'Toca para seguir' },
+       tag:'AVISO DE LANZAMIENTO', h5:'Sé de los primeros cuando salgan las camisetas.', p5:'Apúntate al aviso. Todos los que estén en la lista tienen el Founders’ price.', pass:'¿Sales con amigos esta noche? Jugad con el Shirtless Pass', save:'Guardar mis recuerdos', again:'Ver otra vez', tap:'Toca para seguir' },
   hu:{ k0:'MI LENNE, HA TE LENNÉL?', h0:'Ma este te mentél oda hozzá: {name}.', p0:'Saját pólóval hozzád jönnek oda az emberek.',
-       h1:'Egész este pörög a telefonod.',
-       n:[['Valaki most szkennelte be a pólódat','Épp kihívást pörget neked','most'],['Lena jön feléd','Kész egy kihívásra veled','1 perce'],['Kihívás teljesítve ✓','Lena beírta a kódodat. +1 új ismerős','4 perce'],['Új emlék a faladon','Egy fotó és egy üzenet Lenától','6 perce'],['Marco most szkennelt be','Kezdődik újra','9 perce']],
+       h1:'Egész este pörögne a telefonod.',
+       n:[['Valaki most szkennelte be a pólódat','Épp kihívást pörget neked','most'],['Valaki jön feléd','Kész egy kihívásra veled','1 perce'],['Kihívás teljesítve ✓','Beírta a kódodat. +1 új ismerős','4 perce'],['Új emlék a faladon','Egy fotó és egy üzenet Lenától','6 perce'],['Marco most szkennelt be','Kezdődik újra','9 perce']],
        h2:'Minden este egy új csillag.', p2:'Fotók, kihívások és üzenetek mindenkitől, akit megismersz, a saját égboltodon.',
-       k3:'MÁSNAP REGGEL', h3:'Ébredj arra, ami történt.', mFrom:'A STREETDARE-től · 12:00', mSub:'Tegnap este: 14 szkennelés, 5 kihívás', mScans:'szkennelés', mDares:'kihívás', mPeople:'új ismerős', mMsgs:'3 üzenet vár rád',
+       k3:'MÁSNAP REGGEL', h3:'Ébredj arra, ami történt.', mFrom:'A STREETDARE-től · 12:00', mSub:'Tegnap este: 14 szkennelés, 5 kihívás', mScans:'szkennelés', mDares:'kihívás', mPeople:'új ismerős', mMsgs:'3 üzenet vár rád', m1:'Jövő péntek, ugyanitt? Tartozol egy visszavágóval.', m2:'Életem legjobb kongasora 😂', m3:'Köszi, hogy szuper lett az első hetem Madridban',
        h4:'A te pólód. A te kihívásaid.', p4:'Válassz paklit az estére, vagy írj olyan kihívásokat, amik csak neked jutnának eszedbe.', dParty:'+ Vad mód', dStreet:'nappalra', dFest:'hétvégére', dOwnK:'A TE KIHÍVÁSOD', dOwn:'Taníts meg egy szót a nyelveden, és használd egész este.',
-       tag:'FOUNDERS’ EDITION', h5:'Vár a saját pólód.', p5:'Az első pólók kapják a legkisebb számokat.', pass:'Ma este a barátaiddal vagy? Játsszatok a Shirtless Passszal', save:'Elmentem az emlékeimet', again:'Újra megnézem', tap:'Koppints a folytatáshoz' }
+       tag:'ÉRTESÍTŐ', h5:'Legyél az elsők között, amikor kijönnek a pólók.', p5:'Iratkozz fel az értesítőre. Aki fent van a listán, Founders’ price-t kap.', pass:'Ma este a barátaiddal vagy? Játsszatok a Shirtless Passszal', save:'Elmentem az emlékeimet', again:'Újra megnézem', tap:'Koppints a folytatáshoz' }
 };
 const sx = k => { const v = (ST[LANG] || ST.en)[k]; return typeof v === 'string' ? v.replace(/\{name\}/g, who()) : v; };
 const SN = 6, STEP = 6000;
