@@ -1061,12 +1061,13 @@ div.savedares{padding-left:0}
 .icount{align-self:flex-start;display:flex;align-items:center;gap:10px;font-weight:700;margin:-4px 0 8px}
 .icount b{background:var(--red);color:#fff;border-radius:99px;padding:6px 12px}
 .istack{position:relative;width:292px;height:210px;margin:8px auto 0}
-.istack .ph{position:absolute;width:120px;height:160px;background:var(--card);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:7px 7px 0;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;transform:rotate(var(--r))}
+.istack .ph{position:absolute;width:120px;height:160px;background:var(--card);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:7px;box-sizing:border-box;display:flex;flex-direction:column;transform:rotate(var(--r))}
 .istack .ph img{flex:1;min-height:0;width:100%;object-fit:cover;display:block}
-.istack .ph small{font-weight:700;font-size:.7rem;padding-bottom:6px;text-align:left}
 .istack.n1 .ph{width:250px;height:196px;left:21px!important;top:4px!important}
 .istack.n1{height:214px}
 .istack.n2 .ph:nth-child(1){left:20px!important}.istack.n2 .ph:nth-child(2){left:150px!important}
+/* three of them: narrower, so they overlap by 13px instead of covering each other (8 Dec) */
+.istack.n3 .ph{width:106px}
 .ipath{position:relative;width:292px;height:372px;margin:6px auto 0;text-align:left;color:var(--ink)}
 .iline{position:absolute;inset:0;width:292px;height:372px;fill:none}
 .idraw{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}

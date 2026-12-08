@@ -120,6 +120,9 @@ html.night .nudge .btn{background:#fff;color:#1b1412}
 .shownslot.empty{border-style:dashed;display:flex;align-items:center;justify-content:center;color:var(--mute);font-weight:700}
 .shownslot img{width:100%;height:100%;object-fit:cover;display:block}
 .shownx{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:.78rem;line-height:1;cursor:pointer;padding:0}
+.shownmove{position:absolute;left:0;right:0;bottom:5px;display:flex;justify-content:center;gap:6px}
+.shownmove button{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:.8rem;line-height:1;cursor:pointer;padding:0}
+.shownmove button:disabled{opacity:.3;cursor:default}
 .showncount{font-size:.85rem;color:var(--mute);margin:0 0 10px}
 .panel .shownnote{font-size:.82rem;margin-bottom:6px}
 .shownsub{font-size:1rem;font-weight:700;margin:14px 0 8px}
@@ -225,6 +228,7 @@ html.night .nudge .btn{background:#fff;color:#1b1412}
         <p class="sub" id="shownP"></p>
         <div class="shownslots" id="shownSlots"></div>
         <p class="showncount" id="shownCount"></p>
+        <p class="sub shownnote" id="shownOrder"></p>
         <p class="sub shownnote" id="shownNote"></p>
         <h3 class="shownsub" id="shownGalH"></h3>
         <p class="sub" id="shownEmpty" hidden></p>
@@ -359,7 +363,7 @@ const T = {
        photoAdd:'Add photo', photoChange:'Change photo', photoDel:'Remove', photoUp:'Uploading…', photoSaved:'Photo saved. Scanners see it now.', photoBad:'That image didn’t work. Try a JPG or PNG.',
        codeH:'Your dare code', codeP:'After a dare, the person who scanned you types this code on their phone, and only then does the dare count on your profile. Tell it to the people you actually did a dare with.', newCode:'Make a new code', codeNew:'New code ready',
        profH:'Your profile', nameL:'First name', nameS:'This is what someone sees when they scan your shirt.', igL:'Instagram (optional)', igPubL:'Show my Instagram after someone completes a dare with me', igPubN:'Adding your Instagram shows it automatically. Untick this if you don’t want others to see it.', saveProf:'Save', saved:'Saved', badIg:'That Instagram handle doesn’t look right.',
-       shownH:'Photos on your shirt', shownP:'Pick up to 3 photos from your nights. Anyone who scans your shirt sees them before they spin a dare.', shownCount:'{n} of 3 chosen', shownNote:'Only pick photos that everyone in them is happy for strangers to see. While a photo is chosen, anyone who scans your shirt can see it.', shownGalH:'From your nights', shownEmpty:'No photos yet. They turn up here once someone scans your shirt and you do a dare with a photo together.', shownFull:'Three is the most you can show. Take one off first.', shownWorking:'Saving…', shownSaved:'It’s on your shirt ✓', shownOff:'Taken off your shirt', shownRm:'Take off', shownErr:'Couldn’t save that. Try again.',
+       shownH:'Photos on your shirt', shownP:'Pick up to 3 photos from your nights. Anyone who scans your shirt sees them before they spin a dare.', shownCount:'{n} of 3 chosen', shownNote:'Only pick photos that everyone in them is happy for strangers to see. While a photo is chosen, anyone who scans your shirt can see it.', shownGalH:'From your nights', shownEmpty:'No photos yet. They turn up here once someone scans your shirt and you do a dare with a photo together.', shownFull:'Three is the most you can show. Take one off first.', shownWorking:'Saving…', shownSaved:'It’s on your shirt ✓', shownOff:'Taken off your shirt', shownRm:'Take off', shownLeft:'Move earlier', shownRight:'Move later', shownOrder:'Slot 1 is the first photo a scanner sees. Use the arrows to change the order.', shownErr:'Couldn’t save that. Try again.',
        accH:'Account', loggedAs:'Logged in as {e}', logout:'Log out', del2:'Delete my account', delConfirm:'Delete your account? Your own dares are deleted and the shirt is unlinked from you. This can’t be undone.', err:'Something went wrong. Try again.' },
   hu:{ hello:'Szia, {n}', title:'A profilod', claimH:'Igényeld a pólódat', claimP:'Minden STREETDARE pólóhoz jár egy igénylőkód. Írd be ide, és a póló a tiéd: a statisztikáid, a kihívásaid és a neved a szkennelési oldalon.',
        claimBtn:'Igénylem a pólómat', claiming:'Ellenőrzés…', claimBad:'Ez a kód nem működött. Ellenőrizd, vagy lehet, hogy már igényelték.', noShirt:'Még nincs pólód? <a href="../#join">Csatlakozz a közösséghez</a>, és szólunk, amint elkészülnek.', claimed:'A tiéd! 🎉',
@@ -389,7 +393,7 @@ const T = {
        photoAdd:'Fotó feltöltése', photoChange:'Fotó cseréje', photoDel:'Eltávolítás', photoUp:'Feltöltés…', photoSaved:'Fotó elmentve. Már látják, akik beszkennelnek.', photoBad:'Ez a kép nem működött. Próbáld JPG-vel vagy PNG-vel.',
        codeH:'A kihíváskódod', codeP:'Egy kihívás után az, aki beszkennelt, beírja ezt a kódot a telefonján, és csak ekkor számít a kihívás a profilodon. Azoknak mondd meg, akikkel tényleg megcsináltatok egy kihívást.', newCode:'Új kódot kérek', codeNew:'Kész az új kód',
        profH:'A profilod', nameL:'Keresztnév', nameS:'Ezt látja az, aki beszkenneli a pólódat.', igL:'Instagram (nem kötelező)', igPubL:'Mutassa az Instagramomat, miután valaki teljesített velem egy kihívást', igPubN:'Ha megadod az Instagramodat, automatikusan látszik. Vedd ki a pipát, ha nem szeretnéd, hogy mások lássák.', saveProf:'Mentés', saved:'Elmentve', badIg:'Ez az Instagram-név nem tűnik jónak.',
-       shownH:'Fotók a pólódon', shownP:'Válassz ki legfeljebb 3 fotót az estéidről. Aki beszkenneli a pólódat, pörgetés előtt ezeket látja.', shownCount:'{n}/3 kiválasztva', shownNote:'Csak olyan fotót válassz, amit mindenki vállal rajta idegenek előtt is. Amíg egy fotó ki van választva, látja mindenki, aki beszkenneli a pólódat.', shownGalH:'Az estéidről', shownEmpty:'Még nincs fotó. Akkor jelennek meg itt, ha valaki beszkennel, és csináltok együtt egy fotós kihívást.', shownFull:'Legfeljebb 3 fotót mutathatsz. Előbb vegyél le egyet.', shownWorking:'Mentés…', shownSaved:'Felkerült a pólódra ✓', shownOff:'Lekerült a pólódról', shownRm:'Leveszem', shownErr:'Nem sikerült menteni. Próbáld újra.',
+       shownH:'Fotók a pólódon', shownP:'Válassz ki legfeljebb 3 fotót az estéidről. Aki beszkenneli a pólódat, pörgetés előtt ezeket látja.', shownCount:'{n}/3 kiválasztva', shownNote:'Csak olyan fotót válassz, amit mindenki vállal rajta idegenek előtt is. Amíg egy fotó ki van választva, látja mindenki, aki beszkenneli a pólódat.', shownGalH:'Az estéidről', shownEmpty:'Még nincs fotó. Akkor jelennek meg itt, ha valaki beszkennel, és csináltok együtt egy fotós kihívást.', shownFull:'Legfeljebb 3 fotót mutathatsz. Előbb vegyél le egyet.', shownWorking:'Mentés…', shownSaved:'Felkerült a pólódra ✓', shownOff:'Lekerült a pólódról', shownRm:'Leveszem', shownLeft:'Előbbre', shownRight:'Hátrébb', shownOrder:'Az 1-es helyen lévő fotót látja először, aki beszkennel. A nyilakkal átrendezheted.', shownErr:'Nem sikerült menteni. Próbáld újra.',
        accH:'Fiók', loggedAs:'Bejelentkezve: {e}', logout:'Kijelentkezés', del2:'Fiók törlése', delConfirm:'Törlöd a fiókodat? A saját kihívásaid törlődnek, és a póló már nem lesz hozzád kötve. Ez nem vonható vissza.', err:'Valami hiba történt. Próbáld újra.' },
   es:{ hello:'Hola {n}', title:'Tu perfil', claimH:'Reclama tu camiseta', claimP:'Cada camiseta STREETDARE viene con un código. Escríbelo aquí y la camiseta es tuya: tus estadísticas, tus retos y tu nombre en la página del escaneo.',
        claimBtn:'Reclamar mi camiseta', claiming:'Comprobando…', claimBad:'Ese código no ha funcionado. Revísalo; puede que ya esté reclamado.', noShirt:'¿Aún no tienes camiseta? <a href="../#join">Únete a la comunidad</a> y te avisamos cuando estén listas.', claimed:'¡Es tuya! 🎉',
@@ -419,7 +423,7 @@ const T = {
        photoAdd:'Añadir foto', photoChange:'Cambiar foto', photoDel:'Quitar', photoUp:'Subiendo…', photoSaved:'Foto guardada. Ya la ven al escanearte.', photoBad:'Esa imagen no ha funcionado. Prueba con un JPG o PNG.',
        codeH:'Tu código de reto', codeP:'Después de un reto, quien te ha escaneado escribe este código en su móvil, y solo entonces el reto cuenta en tu perfil. Díselo a la gente con la que de verdad has hecho un reto.', newCode:'Crear un código nuevo', codeNew:'Código nuevo listo',
        profH:'Tu perfil', nameL:'Nombre', nameS:'Esto es lo que ve quien escanea tu camiseta.', igL:'Instagram (opcional)', igPubL:'Mostrar mi Instagram cuando alguien complete un reto conmigo', igPubN:'Si añades tu Instagram, se muestra automáticamente. Desmárcalo si no quieres que lo vean los demás.', saveProf:'Guardar', saved:'Guardado', badIg:'Ese usuario de Instagram no parece correcto.',
-       shownH:'Fotos en tu camiseta', shownP:'Elige hasta 3 fotos de tus noches. Quien escanee tu camiseta las ve antes de girar un reto.', shownCount:'{n} de 3 elegidas', shownNote:'Elige solo fotos que todas las personas que salen en ellas acepten mostrar a desconocidos. Mientras una foto esté elegida, la ve cualquiera que escanee tu camiseta.', shownGalH:'De tus noches', shownEmpty:'Aún no hay fotos. Aparecen aquí cuando alguien escanea tu camiseta y hacéis juntos un reto con foto.', shownFull:'Puedes mostrar 3 como máximo. Quita una primero.', shownWorking:'Guardando…', shownSaved:'Ya está en tu camiseta ✓', shownOff:'Quitada de tu camiseta', shownRm:'Quitar', shownErr:'No se ha podido guardar. Inténtalo otra vez.',
+       shownH:'Fotos en tu camiseta', shownP:'Elige hasta 3 fotos de tus noches. Quien escanee tu camiseta las ve antes de girar un reto.', shownCount:'{n} de 3 elegidas', shownNote:'Elige solo fotos que todas las personas que salen en ellas acepten mostrar a desconocidos. Mientras una foto esté elegida, la ve cualquiera que escanee tu camiseta.', shownGalH:'De tus noches', shownEmpty:'Aún no hay fotos. Aparecen aquí cuando alguien escanea tu camiseta y hacéis juntos un reto con foto.', shownFull:'Puedes mostrar 3 como máximo. Quita una primero.', shownWorking:'Guardando…', shownSaved:'Ya está en tu camiseta ✓', shownOff:'Quitada de tu camiseta', shownRm:'Quitar', shownLeft:'Antes', shownRight:'Después', shownOrder:'La foto del hueco 1 es la primera que ve quien escanea. Cambia el orden con las flechas.', shownErr:'No se ha podido guardar. Inténtalo otra vez.',
        accH:'Cuenta', loggedAs:'Has entrado como {e}', logout:'Salir', del2:'Borrar mi cuenta', delConfirm:'¿Borrar tu cuenta? Se borran tus retos propios y la camiseta deja de estar vinculada a ti. No se puede deshacer.', err:'Algo ha fallado. Inténtalo otra vez.' }
 };
 let L = lang(), user = null, profile = null, shirts = [], shirt = null, decks = [], interest = new Set(), events = [], channel = null;
@@ -988,6 +992,7 @@ function paintShown(){
   if (panel.hidden) return;
   $('shownH').textContent = t('shownH'); $('shownP').textContent = t('shownP');
   $('shownNote').textContent = t('shownNote'); $('shownGalH').textContent = t('shownGalH');
+  $('shownOrder').textContent = t('shownOrder');
   const picked = shownPicked();
   $('shownCount').textContent = t('shownCount').replace('{n}', picked.length);
   const slots = $('shownSlots'); slots.innerHTML = '';
@@ -1000,6 +1005,16 @@ function paintShown(){
       x.type = 'button'; x.className = 'shownx'; x.textContent = '✕';
       x.setAttribute('aria-label', t('shownRm')); x.onclick = () => shownRemove(u);
       cell.appendChild(x);
+      /* the slot order is the order the scan page shows them in, so it has to be changeable (8 Dec) */
+      const move = document.createElement('div'); move.className = 'shownmove';
+      [[-1, '‹', 'shownLeft'], [1, '›', 'shownRight']].forEach(([dir, glyph, label]) => {
+        const arrow = document.createElement('button');
+        arrow.type = 'button'; arrow.textContent = glyph; arrow.setAttribute('aria-label', t(label));
+        arrow.disabled = i + dir < 0 || i + dir >= picked.length;
+        arrow.onclick = () => shownSwap(i, i + dir);
+        move.appendChild(arrow);
+      });
+      cell.appendChild(move);
     } else cell.textContent = String(i + 1);
     slots.appendChild(cell);
   }
@@ -1020,6 +1035,19 @@ async function shownSave(next){
   const { error } = await sb.from('profiles').update({ dare_photos: next }).eq('id', user.id);
   if (error) throw error;
   profile.dare_photos = next; paintShown();
+}
+
+/* swap two slots: the order in dare_photos is the order the scan page shows */
+async function shownSwap(i, j){
+  if (shownBusy) return;
+  const next = shownPicked().slice();
+  if (!next[i] || !next[j]) return;
+  shownBusy = true;
+  try{
+    const tmp = next[i]; next[i] = next[j]; next[j] = tmp;
+    await shownSave(next);
+  }catch(e){ console.error('[shirt photos] reordering failed:', e); toast(t('shownErr')); }
+  shownBusy = false;
 }
 
 /* take a photo off the shirt, by its public URL (also covers photos set by hand, not in the grid) */
