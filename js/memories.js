@@ -363,7 +363,55 @@ function paintSent(){
   $('notNowBtn').textContent = m('notNow');
 }
 $('sentMore').onclick = () => toGoodbye();
-$('saveBtn').addEventListener('click', () => track('save_encounter'));
+$('saveBtn').addEventListener('click', ev => {
+  track('save_encounter');
+  if (!loggedIn()){ ev.preventDefault(); openKeep(); }
+});
+
+/* ===== 4b. not logged in yet: a page that shows what an account keeps (9 Dec 2026) ===== */
+const KP = {
+  en:{ kick:'DON’T LOSE TONIGHT', h:'Right now, tonight only lives on this phone.', p:'Make a free account and it’s yours for good: every dare, every photo, every person you met.',
+       name:'You + {name}', l1:'Tonight’s photos and dares', l1s:'Saved, even if you change phones or clear your browser.',
+       l2:'Your progress', l2s:'People met and dares done, counted across every night.',
+       l3:'Every encounter, one page', l3s:'Tonight is the first. The next ones land right under it.',
+       go:'Save my night', note:'With Google or email, 20 seconds, no password.', not:'Not now' },
+  es:{ kick:'QUE NO SE PIERDA ESTA NOCHE', h:'Ahora mismo, esta noche solo vive en este móvil.', p:'Crea una cuenta gratis y será tuya para siempre: cada reto, cada foto, cada persona que has conocido.',
+       name:'Tú + {name}', l1:'Las fotos y los retos de esta noche', l1s:'Guardados, aunque cambies de móvil o borres el navegador.',
+       l2:'Tu progreso', l2s:'Gente que has conocido y retos hechos, sumados noche tras noche.',
+       l3:'Cada encuentro, en una página', l3s:'Esta noche es el primero. Los siguientes van justo debajo.',
+       go:'Guardar mi noche', note:'Con Google o email, 20 segundos, sin contraseña.', not:'Ahora no' },
+  hu:{ kick:'NE VESSZEN EL A MAI ESTE', h:'A mai este most csak ezen a telefonon él.', p:'Csinálj egy ingyenes fiókot, és örökre a tiéd: minden kihívás, minden fotó, mindenki, akit megismertél.',
+       name:'Te + {name}', l1:'A ma esti fotók és kihívások', l1s:'Megmaradnak, akkor is, ha telefont váltasz vagy törlöd a böngészőt.',
+       l2:'A fejlődésed', l2s:'Új ismerősök és teljesített kihívások, minden estéről összeszámolva.',
+       l3:'Minden találkozás egy oldalon', l3s:'A mai az első. A következők közvetlenül alá kerülnek.',
+       go:'Elmentem az estémet', note:'Google-lel vagy e-maillel, 20 másodperc, jelszó nélkül.', not:'Most nem' }
+};
+const kx = k => ((KP[LANG] || KP.en)[k] || KP.en[k]).replace(/\{name\}/g, who());
+function paintKeep(){
+  [['kKick','kick'],['kH','h'],['kP','p'],['kName','name'],['kL1','l1'],['kL1s','l1s'],['kL2','l2'],['kL2s','l2s'],['kL3','l3'],['kL3s','l3s'],['kGo','go'],['kNote','note'],['kNot','not']]
+    .forEach(([id, k]) => { $(id).textContent = kx(k); });
+  $('kGo').href = saveHref();
+  /* tonight's real photos around the big star; made-up colour polaroids if there are none */
+  const e = enc(), pics = shots(e).concat(byeSent(e).map(x => x.thumb).filter(Boolean)).slice(0, 3), box = $('kPics');
+  box.textContent = '';
+  for (let i = 0; i < 3; i++){
+    const d = document.createElement('span'); d.className = 'kpol p' + i + (pics[i] ? '' : ' g' + (i + 1)); d.style.setProperty('--d', (1 + i * .18) + 's');
+    if (pics[i]){ const im = document.createElement('img'); im.src = pics[i]; im.alt = ''; d.appendChild(im); }
+    box.appendChild(d);
+  }
+}
+let kFrom = 'sent';
+function openKeep(){
+  kFrom = $('v-thanks').hidden ? 'sent' : 'thanks';
+  paintKeep(); show('keep'); document.body.classList.add('storying'); track('save_explainer');
+}
+function closeKeep(){
+  if (kFrom === 'thanks'){ show('thanks'); return; }
+  document.body.classList.remove('storying'); show('sent');
+}
+$('kClose').onclick = closeKeep;
+$('kNot').onclick = () => { track('save_not_now'); if (kFrom === 'thanks') show('thanks'); else openStory('sent'); };
+$('kGo').addEventListener('click', () => track('save_go'));
 $('notNowBtn').onclick = () => { track('save_not_now'); openStory(); };
 
 /* ===== 5. the shirt, as a story: what you'd get with your own (8 Dec 2026) =====
@@ -372,24 +420,24 @@ $('notNowBtn').onclick = () => { track('save_not_now'); openStory(); };
 const ST = {
   en:{ k0:'WHAT IF IT WAS YOU?', h0:'Tonight you went up to {name}.', p0:'With your own shirt, people come up to you.',
        h1:'Get notified when someone notices you.',
-       n:[['Someone just scanned your shirt','They’re spinning a dare for you','now'],['Someone’s on their way over','Ready for a dare with you','1 min'],['Dare done ✓','They typed your code. +1 person met','4 min'],['New memory on your wall','A photo and a message for you','6 min'],['Another scan','Here we go again','9 min']],
+       n:[['Someone just scanned your shirt','They’re spinning a dare for you','now'],['Someone’s on their way over','Ready for a dare with you','1 min'],['Dare done ✓','They typed your code. +1 person met','4 min'],['New memory in your sky','A photo and a message for you','6 min'],['Another scan','Here we go again','9 min']],
        h2:'Every story, in one place.', p2:'The photos, dares and messages from every night out, all collected in your own sky.',
        k3:'THE MORNING AFTER', h3:'Wake up to what happened.', mFrom:'From STREETDARE · 12:00', mSub:'Last night: 14 scans, 5 dares', mScans:'scans', mDares:'dares done', mPeople:'new people', mMsgs:'3 messages waiting for you', m1:'Same time next Friday? You owe me a rematch.', m2:'Best conga line of my life 😂', m3:'Thanks for making my first week in Madrid',
-       h4:'Your shirt. Your dares.', p4:'Pick a deck for the night, or write dares only you’d come up with.', dParty:'+ Wild mode', dStreet:'for daytime', dFest:'for the weekend', dOwnK:'DARE BY YOU', dOwn:'Get me to dance on top of the bar.',
+       h4:'Your shirt. Your dares.', p4:'Pick a deck for the night, or write dares only you’d come up with.', p4b:'One shirt, every deck: switch whenever you want.', dParty:'+ Wild mode', dStreet:'for daytime', dFest:'for the weekend', dOwnK:'DARE BY YOU', dOwn:'Get me to dance on top of the bar.',
        tag:'DROP ALERT', h5:'Be first when the shirts drop.', p5:'Everyone on the list gets the Founders’ price.', pass:'Out with friends tonight? Try the Shirtless Pass', save:'Save my memories', again:'Watch again', tap:'Tap to continue' },
   es:{ k0:'¿Y SI FUERAS TÚ?', h0:'Esta noche te has acercado tú a {name}.', p0:'Con tu propia camiseta, la gente se acerca a ti.',
        h1:'Entérate cuando alguien se fije en ti.',
-       n:[['Alguien acaba de escanear tu camiseta','Está girando un reto para ti','ahora'],['Alguien viene hacia ti','Con ganas de un reto contigo','1 min'],['Reto hecho ✓','Ha escrito tu código. +1 persona','4 min'],['Nuevo recuerdo en tu muro','Una foto y un mensaje para ti','6 min'],['Otro escaneo','Allá vamos otra vez','9 min']],
+       n:[['Alguien acaba de escanear tu camiseta','Está girando un reto para ti','ahora'],['Alguien viene hacia ti','Con ganas de un reto contigo','1 min'],['Reto hecho ✓','Ha escrito tu código. +1 persona','4 min'],['Nuevo recuerdo en tu cielo','Una foto y un mensaje para ti','6 min'],['Otro escaneo','Allá vamos otra vez','9 min']],
        h2:'Todas tus historias, en un solo sitio.', p2:'Las fotos, los retos y los mensajes de cada noche, todo guardado en tu propio cielo.',
        k3:'LA MAÑANA SIGUIENTE', h3:'Despiértate con lo que pasó.', mFrom:'De STREETDARE · 12:00', mSub:'Anoche: 14 escaneos, 5 retos', mScans:'escaneos', mDares:'retos hechos', mPeople:'personas nuevas', mMsgs:'3 mensajes te esperan', m1:'¿Repetimos el viernes que viene? Me debes la revancha.', m2:'La mejor conga de mi vida 😂', m3:'Gracias por hacer genial mi primera semana en Madrid',
-       h4:'Tu camiseta. Tus retos.', p4:'Elige una baraja para la noche o escribe retos que solo se te ocurrirían a ti.', dParty:'+ Modo Salvaje', dStreet:'para el día', dFest:'para el finde', dOwnK:'RETO TUYO', dOwn:'Consigue que baile encima de la barra.',
+       h4:'Tu camiseta. Tus retos.', p4:'Elige una baraja para la noche o escribe retos que solo se te ocurrirían a ti.', p4b:'Una camiseta, todas las barajas: cambia cuando quieras.', dParty:'+ Modo Salvaje', dStreet:'para el día', dFest:'para el finde', dOwnK:'RETO TUYO', dOwn:'Consigue que baile encima de la barra.',
        tag:'AVISO DE LANZAMIENTO', h5:'Sé de los primeros cuando salgan las camisetas.', p5:'Todos los de la lista tienen el Founders’ price.', pass:'¿Sales con amigos esta noche? Prueba el Shirtless Pass', save:'Guardar mis recuerdos', again:'Ver otra vez', tap:'Toca para seguir' },
   hu:{ k0:'MI LENNE, HA TE LENNÉL?', h0:'Ma este te mentél oda hozzá: {name}.', p0:'Saját pólóval hozzád jönnek oda az emberek.',
        h1:'Kapj értesítést, amikor valaki felfigyel rád.',
-       n:[['Valaki most szkennelte be a pólódat','Épp kihívást pörget neked','most'],['Valaki jön feléd','Kész egy kihívásra veled','1 perce'],['Kihívás teljesítve ✓','Beírta a kódodat. +1 új ismerős','4 perce'],['Új emlék a faladon','Egy fotó és egy üzenet neked','6 perce'],['Újabb szkennelés','Kezdődik újra','9 perce']],
+       n:[['Valaki most szkennelte be a pólódat','Épp kihívást pörget neked','most'],['Valaki jön feléd','Kész egy kihívásra veled','1 perce'],['Kihívás teljesítve ✓','Beírta a kódodat. +1 új ismerős','4 perce'],['Új emlék az égboltodon','Egy fotó és egy üzenet neked','6 perce'],['Újabb szkennelés','Kezdődik újra','9 perce']],
        h2:'Minden sztorid egy helyen.', p2:'Minden este fotói, kihívásai és üzenetei, összegyűjtve a saját égboltodon.',
        k3:'MÁSNAP REGGEL', h3:'Ébredj arra, ami történt.', mFrom:'A STREETDARE-től · 12:00', mSub:'Tegnap este: 14 szkennelés, 5 kihívás', mScans:'szkennelés', mDares:'kihívás', mPeople:'új ismerős', mMsgs:'3 üzenet vár rád', m1:'Jövő péntek, ugyanitt? Tartozol egy visszavágóval.', m2:'Életem legjobb kongasora 😂', m3:'Köszi, hogy szuper lett az első hetem Madridban',
-       h4:'A te pólód. A te kihívásaid.', p4:'Válassz paklit az estére, vagy írj olyan kihívásokat, amik csak neked jutnának eszedbe.', dParty:'+ Vad mód', dStreet:'nappalra', dFest:'hétvégére', dOwnK:'A TE KIHÍVÁSOD', dOwn:'Érd el, hogy táncoljak a pult tetején.',
+       h4:'A te pólód. A te kihívásaid.', p4:'Válassz paklit az estére, vagy írj olyan kihívásokat, amik csak neked jutnának eszedbe.', p4b:'Egy póló, az összes pakli: válts, amikor csak akarsz.', dParty:'+ Vad mód', dStreet:'nappalra', dFest:'hétvégére', dOwnK:'A TE KIHÍVÁSOD', dOwn:'Érd el, hogy táncoljak a pult tetején.',
        tag:'ÉRTESÍTŐ', h5:'Legyél az elsők között, amikor kijönnek a pólók.', p5:'Mindenki, aki fent van a listán, Founders’ price-t kap.', pass:'Ma este a barátaiddal vagy? Próbáld ki a Shirtless Passt', save:'Elmentem az emlékeimet', again:'Újra megnézem', tap:'Koppints a folytatáshoz' }
 };
 const sx = k => { const v = (ST[LANG] || ST.en)[k]; return typeof v === 'string' ? v.replace(/\{name\}/g, who()) : v; };
@@ -430,6 +478,7 @@ $('sPrev').onclick = () => goStory(si - 1);
 $('sClose').onclick = closeStory;
 $('sAgain').onclick = () => goStory(0);
 $('upPassBtn').addEventListener('click', () => track('upsell_pass'));
+$('thxSave').addEventListener('click', ev => { if (!loggedIn()){ ev.preventDefault(); openKeep(); } });
 document.querySelectorAll('[data-story]').forEach(b => b.addEventListener('click', () => openStory()));
 
 document.addEventListener('langchange', () => {
@@ -438,6 +487,7 @@ document.addEventListener('langchange', () => {
   if (!$('v-bye').hidden) paintBye();
   if (!$('v-sent').hidden) paintSent();
   if (!$('v-thanks').hidden) paintStory();
+  if (!$('v-keep').hidden) paintKeep();
 });
 
 window.sdMem = { paintExtras, collectExtras, afterDone, canSayBye, toGoodbye, paintDone };

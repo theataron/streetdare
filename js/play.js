@@ -1,5 +1,5 @@
 /* ===== STREETDARE - the page a shirt's QR code opens ===== */
-const VIEWS = ['hi','why','how','spin','show','accept','confirm','done','bye','sent','thanks'];
+const VIEWS = ['hi','why','how','spin','show','accept','confirm','done','bye','sent','thanks','keep'];
 let owner = SHIRTS[SHIRT.toLowerCase()] || null;
 const demo = !SHIRT || SHIRT === 'demo';
 let current = null, spinning = false, seen = [];

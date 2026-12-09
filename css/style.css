@@ -1351,3 +1351,67 @@ html.night .memcard,html.night .mwall,html.night .sentwall,html.night .savecard.
 .mark .sdwm{height:1.45em}
 .mark{transform:none}
 .onred .sdwm,.story[data-s="0"] .sdwm{--wmstar:#000;color:#fff}
+
+/* home hero: the final wordmark instead of the old stacked text (9 Dec 2026) */
+.hero h1.herowm{transform:none;margin:18px 0 10px;line-height:0;font-size:0}
+.hero h1.herowm .sdwm{height:auto;width:min(100%,520px);vertical-align:0}
+
+/* intro 1: the "How?" button is the main thing to press (9 Dec 2026) */
+#hiBtn{font-size:1.4rem;padding:20px 22px;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;box-shadow:6px 6px 0 var(--ink)}
+#hiBtn::after{content:"→";font-size:1.5rem;line-height:1;transition:transform .2s}
+#hiBtn::before{content:"";position:absolute;inset:-7px;border-radius:99px;border:2.5px solid var(--red);opacity:0;animation:hiRing 2s ease-out 1.4s infinite;pointer-events:none}
+@keyframes hiRing{0%{opacity:.7;transform:scale(.96)}70%,100%{opacity:0;transform:scale(1.07)}}
+#hiBtn:hover::after{transform:translateX(4px)}
+#hiSkip{font-size:.86rem;padding:8px;opacity:.8}
+@media (prefers-reduced-motion:reduce){#hiBtn::before{animation:none}}
+
+/* ===== keep a copy: what an account keeps, for people who aren't logged in (9 Dec 2026) ===== */
+.story.keepst{background:radial-gradient(120% 70% at 50% 0%,#2a1f3d 0%,#15101c 55%,#0d0a10 100%);overflow-y:auto}
+.keepst .kslide{position:relative;inset:auto;min-height:100%;padding:calc(64px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom))}
+.keepst h1{font-size:clamp(1.75rem,8vw,2.15rem)}
+.keepst .kslide>p{margin-top:10px}
+.ksky{position:relative;height:190px;margin:14px -6px 6px;flex:0 0 auto}
+.ksky svg{position:absolute;inset:0;width:100%;height:100%}
+.ksky svg path{fill:none;stroke:#fbf8ef;stroke-opacity:.45;stroke-width:1.6;stroke-dasharray:4 6}
+.ksky svg path.kfut{stroke-opacity:.18}
+.ksky .fst{opacity:1;animation:sPop .5s cubic-bezier(.2,.9,.3,1.3) var(--d) both}
+.ksky .fst.ghost{filter:none;opacity:.45}
+.ksky .fst.ghost{animation:kGhost .5s ease var(--d) both}
+@keyframes kGhost{from{opacity:0}to{opacity:.4}}
+.ksky .kme{animation:sPop .6s cubic-bezier(.2,.9,.3,1.3) var(--d) both,kGlow 2.4s ease-in-out 1.4s infinite}
+@keyframes kGlow{0%,100%{filter:drop-shadow(0 0 10px rgba(255,227,42,.7))}50%{filter:drop-shadow(0 0 22px rgba(255,227,42,1))}}
+.kname{position:absolute;left:50%;top:calc(75% + 44px);transform:translateX(-50%);white-space:nowrap;font:400 .95rem "Caprasimo",Georgia,serif;color:#ffe32a}
+.ksky .kname.pop{animation:kFade .5s ease var(--d) both}
+@keyframes kFade{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+.knext{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;display:grid;place-items:center;opacity:.35}
+.knext .sdstar{width:28px;height:28px;margin:0;background:#fbf8ef}
+.ksky .knext.pop{animation:kGhost .5s ease var(--d) both}
+.kpics{position:absolute;left:50%;top:75%;width:0;height:0}
+.kpol{position:absolute;width:56px;height:64px;background:#fff;padding:4px 4px 11px;box-sizing:border-box;box-shadow:2px 3px 0 rgba(0,0,0,.45);animation:sPop .5s cubic-bezier(.2,.9,.3,1.3) var(--d) both}
+.kpol img,.kpol::before{display:block;width:100%;height:100%;object-fit:cover}
+.kpol.g1::before,.kpol.g2::before,.kpol.g3::before{content:""}
+.kpol.g1::before{background:linear-gradient(135deg,#ff5f6d,#c1358f 55%,#3b2a8f)}.kpol.g2::before{background:linear-gradient(135deg,#ffb347,#e20000)}.kpol.g3::before{background:linear-gradient(135deg,#00c6a7,#1e4d92)}
+.kpol.p0{left:-130px;top:-116px;rotate:-9deg}
+.kpol.p1{left:-62px;top:-140px;rotate:4deg}
+.kpol.p2{left:4px;top:-124px;rotate:9deg}
+.klist{list-style:none;margin:30px 0 20px;padding:0;display:grid;gap:12px}
+.klist li{display:flex;align-items:center;gap:12px;background:rgba(251,248,239,.07);border:1px solid rgba(251,248,239,.14);border-radius:16px;padding:11px 13px}
+.klist li>span:last-child{flex:1;min-width:0}
+.klist b{display:block;font-size:.95rem}
+.klist small{display:block;font-size:.8rem;color:#c9bdb6;margin-top:2px;line-height:1.35}
+.ki{flex:0 0 38px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
+.ki svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ki.y{background:#ffe32a;color:#1b1412}.ki.r{background:#e20000;color:#fff}.ki.w{background:#fbf8ef}
+.ki.w .sdstar{width:22px;height:22px;margin:0;background:#1b1412;vertical-align:0}
+.keepst .kgo{margin-top:auto;border-color:#fbf8ef;box-shadow:4px 4px 0 #fbf8ef;font-size:1.15rem}
+.knote{display:block;text-align:center;color:#c9bdb6;font-size:.8rem;margin-top:10px}
+.keepst .txtlink{color:#c9bdb6;margin:6px auto 0;display:block}
+@media (prefers-reduced-motion:reduce){.ksky .kme{animation:none}}
+/* story slide 5: one shirt, every deck (9 Dec 2026) */
+.sswitch{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:14px;background:#1b1412;color:#ffe32a;border-radius:99px;padding:8px 14px 8px 10px;font-size:.88rem;line-height:1.25;rotate:-1.5deg}
+.sswitch svg{flex:0 0 20px;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* memory wall: the message note is solid white so it reads on the dark board (9 Dec 2026); yellow once written */
+.mside .mnote{background:#fffdf7;box-shadow:3px 4px 0 rgba(0,0,0,.45)}
+.mside .mnote.on{background:#ffe32a}
+.mside .mnote b{font-size:.88rem;color:#1b1412}
+.mside .mnote small{color:#4a3f3a}
