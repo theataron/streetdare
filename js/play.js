@@ -14,6 +14,7 @@ function show(v){
   document.body.classList.toggle('hot', $('devil').checked && ['spin','accept','confirm','done'].includes(v));
   document.body.style.overflow = v === 'show' ? 'hidden' : '';
   document.body.classList.toggle('showing', v === 'show');
+  document.body.classList.toggle('inintro', ['hi','why','how'].includes(v));
   window.scrollTo(0,0);
   if (['hi','why','how'].includes(v)) fitIntro($('v-' + v));
 }
@@ -21,8 +22,23 @@ function show(v){
    picture of each screen (picture, picture stack, the drawn path) shrinks until the page fits. */
 function fitIntro(sec){
   if (!sec || sec.hidden) return;
-  const vis = sec.querySelector('.ipic, .istack, .ipath'); if (!vis) return;
+  const vis = sec.querySelector('.ipic, .istack:not([hidden]), .ipath'); if (!vis) return;
   vis.style.zoom = '';
+  /* the wearer's pictures (9 Dec, Aron: "as big as possible"): as wide as the screen allows, then
+     taller until they reach the button. Never over the text above or the button below. */
+  if (vis.classList.contains('istack')){
+    vis.style.setProperty('--gx', '0px');
+    const z = Math.min(1.45, Math.max(1, (sec.clientWidth - 8) / 292));
+    vis.style.zoom = String(z);
+    requestAnimationFrame(() => {
+      const btns = sec.querySelector('.stack');
+      const over = document.documentElement.scrollHeight - window.innerHeight;
+      if (over > 0){ const h = vis.getBoundingClientRect().height; vis.style.zoom = String(Math.max(.5, z * (h - over - 4) / h)); return; }
+      const free = btns.getBoundingClientRect().top - vis.getBoundingClientRect().bottom - 14;
+      if (free > 0) vis.style.setProperty('--gx', Math.min(free / z, vis.classList.contains('n1') ? 170 : 120) + 'px');
+    });
+    return;
+  }
   requestAnimationFrame(() => {
     const over = document.documentElement.scrollHeight - window.innerHeight;
     if (over <= 0) return;
@@ -441,11 +457,29 @@ function byeBye(){ $('leaveBtn').hidden = true; $('igLocked').hidden = true; $('
 $('leaveBtn').onclick = () => (window.sdMem && sdMem.canSayBye()) ? sdMem.toGoodbye() : byeBye();
 $('igReveal').addEventListener('click', () => sbLog('ig_click'));
 
-/* the owner's own preview: a small note on top */
+/* the owner's own preview: a small yellow PREVIEW chip next to the name (not a banner that pushes
+   everything down, Aron 9 Dec). Tapping it explains that nothing here counts. */
 if (MINE_PREVIEW){
-  const MN = { en:'👀 This is what people see when they scan your shirt. Nothing here is counted.', es:'👀 Esto es lo que ve la gente cuando escanea tu camiseta. Aquí no se cuenta nada.', hu:'👀 Ezt látják, amikor valaki beszkenneli a pólódat. Itt semmi sem számít bele a statisztikádba.' };
-  const n = document.createElement('p'); n.className = 'minenote'; document.querySelector('main').prepend(n);
-  const pn = () => { n.textContent = MN[LANG] || MN.en; }; pn(); document.addEventListener('langchange', pn);
+  const PV = { en:{ chip:'Preview', h:'This is your preview', p:'It’s what people see when they scan your shirt. Nothing you do here counts: no scans, no dares, no notifications.', ok:'Got it' },
+               es:{ chip:'Vista previa', h:'Esto es tu vista previa', p:'Es lo que ve la gente cuando escanea tu camiseta. Nada de lo que hagas aquí cuenta: ni escaneos, ni retos, ni notificaciones.', ok:'Entendido' },
+               hu:{ chip:'Előnézet', h:'Ez az előnézeted', p:'Ezt látják, amikor valaki beszkenneli a pólódat. Semmi, amit itt csinálsz, nem számít: se szkennelés, se kihívás, se értesítés.', ok:'Értem' } };
+  const pv = k => (PV[LANG] || PV.en)[k];
+  const dlg = document.createElement('div'); dlg.className = 'prevdlg'; dlg.hidden = true;
+  dlg.innerHTML = '<div class="prevbox" role="dialog" aria-modal="true"><span class="prevchip big"></span><h2 class="display"></h2><p></p><button class="btn red" type="button"></button></div>';
+  document.body.appendChild(dlg);
+  const open = () => { dlg.hidden = false; }, close = () => { dlg.hidden = true; };
+  dlg.onclick = e => { if (e.target === dlg || e.target.tagName === 'BUTTON') close(); };
+  const chips = [];
+  const mk = (where, cls) => { if (!where) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'prevchip' + (cls ? ' ' + cls : ''); b.onclick = open; where.appendChild(b); chips.push(b); };
+  mk(document.querySelector('#v-hi .ibar > span'));
+  document.querySelectorAll('#v-why .iwho, #v-how .iwho').forEach(w => mk(w));
+  mk(document.body, 'float');   /* every other screen: a small chip under the header */
+  const pn = () => {
+    chips.forEach(c => { c.textContent = pv('chip'); });
+    dlg.querySelector('.prevchip').textContent = pv('chip'); dlg.querySelector('h2').textContent = pv('h');
+    dlg.querySelector('p').textContent = pv('p'); dlg.querySelector('button').textContent = pv('ok');
+  };
+  pn(); document.addEventListener('langchange', pn);
 }
 /* ----- the three intro screens before the spin (29 Nov 2026): who this is, why the shirt, how it works ----- */
 const INTRO = {

@@ -1243,13 +1243,14 @@ div.savedares{padding-left:0}
 body.storying{overflow:hidden}
 body.storying .top,body.storying .passbar{visibility:hidden}
 .story{position:fixed;inset:0;z-index:200;color:#fbf8ef;background:#e20000;overflow:hidden;font-family:"DM Sans",sans-serif;transition:background .4s}
-.story[data-s="1"]{background:#1b1412}
-.story[data-s="2"],.story[data-s="5"]{background:radial-gradient(120% 80% at 50% 0%,#2a1f3d 0%,#15101c 55%,#0d0a10 100%)}
+/* order since 9 Dec: 0 what if (red), 1 your shirt your dares (yellow), 2 notified (dark), 3 morning after (cream), 4 your sky, 5 drop */
+.story[data-s="2"]{background:#1b1412}
+.story[data-s="4"],.story[data-s="5"]{background:radial-gradient(120% 80% at 50% 0%,#2a1f3d 0%,#15101c 55%,#0d0a10 100%)}
 .story[data-s="3"]{background:#fbf8ef;color:#1b1412}
-.story[data-s="4"]{background:#ffe32a;color:#1b1412}
+.story[data-s="1"]{background:#ffe32a;color:#1b1412}
 .sbars{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));display:flex;gap:5px;z-index:3}
 .sbars span{flex:1;height:4px;border-radius:4px;background:rgba(251,248,239,.3);overflow:hidden}
-.story[data-s="3"] .sbars span,.story[data-s="4"] .sbars span{background:rgba(27,20,18,.2)}
+.story[data-s="3"] .sbars span,.story[data-s="1"] .sbars span{background:rgba(27,20,18,.2)}
 .sbars i{display:block;height:100%;width:0;background:currentColor}
 .sbars i.run{animation:sFill 6s linear forwards}
 @keyframes sFill{to{width:100%}}
@@ -1436,3 +1437,22 @@ html.night .memcard,html.night .mwall,html.night .sentwall,html.night .savecard.
   90%{z-index:3}
   95%,100%{transform:translate(8px,4px) rotate(12deg);z-index:3}}
 @media (prefers-reduced-motion:reduce){.shuf i{animation:none}.shuf i:nth-child(1){transform:rotate(-14deg)}.shuf i:nth-child(3){transform:rotate(12deg)}}
+/* the wearer's pictures on intro 2: as big as the screen allows (9 Dec 2026); JS sets zoom and --gx (extra height) */
+.istack{height:calc(210px + var(--gx,0px));flex:0 0 auto}
+.istack .ph{height:calc(160px + var(--gx,0px))}
+.istack.n1{height:calc(214px + var(--gx,0px))}
+.istack.n1 .ph{height:calc(196px + var(--gx,0px))}
+/* the owner's preview: a yellow chip next to the name instead of a banner (9 Dec 2026) */
+.prevchip{flex:none;display:inline-flex;align-items:center;gap:5px;background:#ffe32a;color:#1b1412;border:2px solid #1b1412;border-radius:99px;padding:3px 10px 3px 8px;font:800 .7rem/1.2 "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:2px 2px 0 #1b1412}
+.prevchip::before{content:"";width:7px;height:7px;border-radius:50%;background:#e20000;animation:prevBlink 1.6s ease-in-out infinite}
+@keyframes prevBlink{50%{opacity:.25}}
+.prevchip.float{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 74px);z-index:40}
+body.inintro .prevchip.float,body.storying .prevchip.float,body.showing .prevchip.float{display:none}
+.prevchip.big{box-shadow:none;cursor:default;margin-bottom:10px}
+.prevdlg{position:fixed;inset:0;z-index:200;background:rgba(15,10,12,.55);display:grid;place-items:center;padding:24px}
+.prevdlg[hidden]{display:none}
+.prevdlg .prevbox{background:#fbf8ef;color:#1b1412;border:2.5px solid #1b1412;box-shadow:6px 6px 0 #1b1412;border-radius:22px;padding:22px 20px 18px;max-width:340px;width:100%;text-align:left}
+.prevdlg .prevbox h2{font-size:1.5rem;margin:0 0 8px;color:#1b1412}
+.prevdlg .prevbox p{margin:0 0 16px;font-size:.95rem;line-height:1.45;color:#1b1412;opacity:1}
+.prevbox .btn{width:100%}
+@media (prefers-reduced-motion:reduce){.prevchip::before{animation:none}}
