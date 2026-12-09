@@ -18,7 +18,7 @@ function show(v){
   if (['hi','why','how'].includes(v)) fitIntro($('v-' + v));
 }
 /* The intro screens must fit on one phone screen without scrolling (Aron, 30 Nov). The big
-   picture of each screen (photo, photo stack, the drawn path) shrinks until the page fits. */
+   picture of each screen (picture, picture stack, the drawn path) shrinks until the page fits. */
 function fitIntro(sec){
   if (!sec || sec.hidden) return;
   const vis = sec.querySelector('.ipic, .istack, .ipath'); if (!vis) return;
@@ -71,7 +71,7 @@ async function loadLiveDecks(){
     ]);
     const live = { classic: [], spicy: [], shirt: [] };
     rows.forEach(r => { const q = [r.text_en, r.text_es]; q.id = r.id; q.adult = !!r.adult; q.hu = r.text_hu || ''; q.deck = r.shirt_id ? 'shirt' : r.deck_id;
-      /* what the dare saves for the memory: a photo, who won, a short answer */
+      /* what the dare saves for the memory: a picture, who won, a short answer */
       q.x = { extra: r.extra || 'none', photo: !!r.needs_photo, lab: { en: r.label_en || '', es: r.label_es || '', hu: r.label_hu || '' }, two: !!r.two_fields, win: !!r.also_winner };
       (live[q.deck] || []).push(q); });
     if (live.classic.length){ DECKS.classic = live.classic; DECKS.spicy = live.spicy.length ? live.spicy : DECKS.spicy; DECKS.shirt = live.shirt; seen = []; }
@@ -126,7 +126,7 @@ function shirtOff(){
 const NEWS = {
   en:{ h:'This shirt isn\u2019t activated yet \ud83d\udd12', p:'STREETDARE shirts have a QR code on the back. You scan it, you get a dare, and you do it together with the person wearing it. It is the easiest way to start talking to someone new.',
        s1:'Scan the shirt', s2:'Get a random dare', s3:'Do it together',
-       boxH:'Is this your shirt?', boxP:'It came with a claim code. Enter it and the shirt becomes yours: your name and photo, your dare code and your own dares.',
+       boxH:'Is this your shirt?', boxP:'It came with a claim code. Enter it and the shirt becomes yours: your name and picture, your dare code and your own dares.',
        btn:'Activate my shirt \u2192', bad:'That code doesn\u2019t look right. It looks like DARE-XXXXXX.',
        p2:'Not your shirt? Nobody has activated this one yet, so there are no dares on it. Two ways to play tonight anyway:',
        b1:'Play with the Shirtless Pass', b2:'I want my own shirt' },
@@ -342,7 +342,7 @@ async function finishVerified(){
   const btn = $('doneBtn'); btn.disabled = true;
   try{
     const q = current || [];
-    /* the dare's photo / winner / answer go with it, so they land on the wearer's timeline */
+    /* the dare's picture / winner / answer go with it, so they land on the wearer's timeline */
     const ex = window.sdMem ? await sdMem.collectExtras() : {};
     const r = await fetch(SB.url + '/rest/v1/rpc/finish_dare_ex', { method:'POST', headers:{ apikey: SB.key, 'Content-Type':'application/json' },
       body: JSON.stringify({ p_shirt: SHIRT.toLowerCase(), p_device: deviceId(), p_dare_id: q.id || null, p_dare_text: q[0] || null, p_deck: q.deck || 'classic', p_lang: LANG,
@@ -358,7 +358,7 @@ async function finishVerified(){
    "Practice" is every way of playing that writes nothing: the demo shirt, and an owner looking at
    their own scan page from "Try a dare" (?mine=1). Aron, 30 Nov: a dare he tries on his own page
    was landing in his statistics and his nights, which it must not. Nothing below is sent for it:
-   no confirmed dare, no finished dare, no rating, no photo, no saved encounter. */
+   no confirmed dare, no finished dare, no rating, no picture, no saved encounter. */
 const practice = () => demo || !!window.STAGE || MINE_PREVIEW;
 /* ----- rate the dare: 1–5 empty stars, tap one; tapping another star changes it ----- */
 let rated = 0, ratedDare = null;
@@ -423,7 +423,7 @@ $('codeForm').onsubmit = async e => {
 };
 $('codeSkip').onclick = () => { verified = false; codeStage === 'late' ? show('done') : toAccept(); };
 
-/* ----- tapping the wearer's photo or name: how to get their Instagram ----- */
+/* ----- tapping the wearer's picture or name: how to get their Instagram ----- */
 function igTip(){
   const src = owner && owner.photo, ok = src && /^https:\/\/[a-z0-9.-]+\.supabase\.co\//.test(src);
   const m = sdModal((ok ? '<img class="tippic" alt="">' : '') + '<p></p><button class="btn red" type="button" data-close></button>', 'info');
@@ -468,7 +468,7 @@ const INTRO = {
        howH:'Így működik', s1:'Pörgess egy kihívást', s1p:'Itt, a telefonodon.', s2:'Menj oda hozzá', s2Anon:'Menj oda hozzá', s2p:'Mutasd meg neki a kihívást a képernyődön.',
        s3:'Csináljátok meg együtt', s3p:'Ennyi.', ag:'Nem tetszik a kihívás? Pörgess újra.', agp:'Ahányszor csak akarod. Bármelyikőtök mondhat nemet.', howBtn:'Pörgess egy kihívást' }
 };
-/* photos the wearer chose to show (profiles.dare_photos) and their done-dare count, from shirt_intro */
+/* pictures the wearer chose to show (profiles.dare_photos) and their done-dare count, from shirt_intro */
 let intro = { n: 0, photos: [] };
 const okPic = u => typeof u === 'string' && (/^https:\/\/[a-z0-9.-]+\.supabase\.co\//.test(u) || /^\/img\/[\w.-]+$/.test(u));
 const COUNT_MIN = 10;
@@ -523,7 +523,7 @@ $('howBtn').onclick = () => { show('spin'); if (!current) spin(); };
 document.querySelectorAll('[data-back]').forEach(b => { b.onclick = () => show(b.dataset.back); });
 document.addEventListener('langchange', paintIntro);
 
-/* ----- the owner's photo next to their name ----- */
+/* ----- the owner's picture next to their name ----- */
 function paintPhoto(){
   paintIntro();
   const img = $('ownerPic'), src = owner && owner.photo;
@@ -557,7 +557,7 @@ document.addEventListener('langchange', () => {
 initLang(T);
 initWaitlist();
 initDareForms();
-/* ----- scanned from far away (a photo or video)? Ask once, and explain STREETDARE if they're not with the wearer ----- */
+/* ----- scanned from far away (a picture or video)? Ask once, and explain STREETDARE if they're not with the wearer ----- */
 const FAR = {
   en:{ h:'Are you with {name} right now? 👀', p:'Looks like you scanned this from somewhere else. Is {name} right next to you?', yes:'Yes, they’re right here', no:'No, I saw it online',
        h2:'Want your own shirt? 👕', p2:'STREETDARE is a shirt with a QR code on the back. At a party, a stranger scans it, gets a dare and does it together with the person wearing it. It’s the easiest way to meet someone new.',

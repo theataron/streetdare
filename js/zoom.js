@@ -1,11 +1,11 @@
 /* ===== tap any picture to see it big =====
-   Photos used to be openable only in a few places (the profile picture, the Shirtless Pass
-   photos). Aron, 30 Nov: every picture on the site should open. So this listens for a tap on
+   Pictures used to be openable only in a few places (the profile picture, the Shirtless Pass
+   pictures). Aron, 30 Nov: every picture on the site should open. So this listens for a tap on
    any picture, anywhere, and shows it full screen on a black background.
 
    It leaves alone the pictures that are part of something else you tap: a picture inside a link
    or a button does what the link or the button does, and the pages that already have their own
-   photo viewer (the Shirtless Pass photos, the profile picture) keep it. Add data-nozoom to a
+   picture viewer (the Shirtless Pass pictures, the profile picture) keep it. Add data-nozoom to a
    picture to keep it out of here.
 
    The styles live in here too, so the file works on its own on every page, /admin included. */

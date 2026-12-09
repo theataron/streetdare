@@ -10,7 +10,7 @@ const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 
 type L = "en" | "es" | "hu";
 const T: Record<L, { photo: string; dare: string }> = {
-  en: { photo: "sent a photo 📸", dare: "did a dare 🔥" },
+  en: { photo: "sent a picture 📸", dare: "did a dare 🔥" },
   es: { photo: "ha enviado una foto 📸", dare: "ha hecho un reto 🔥" },
   hu: { photo: "küldött egy fotót 📸", dare: "teljesített egy kihívást 🔥" },
 };

@@ -10,7 +10,7 @@
 <title>STREETDARE · Admin</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#fbf8ef">
-<script src="/js/zoom.js?v=20261201"></script>
+<script src="/js/zoom.js?v=20261209b"></script>
 <style>
 @font-face{font-family:"Caprasimo";src:url(../fonts/caprasimo.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"DM Sans";src:url(../fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
@@ -244,7 +244,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           <div class="opts">
             <label>Points <select name="points"><option>1</option><option selected>2</option><option>3</option></select></label>
             <label><input type="checkbox" name="needs_answer"> The stranger types an answer</label>
-            <label><input type="checkbox" name="needs_photo"> Needs a photo</label>
+            <label><input type="checkbox" name="needs_photo"> Needs a picture</label>
           </div>
           <div class="tri asks" hidden>
             <div><div class="lbl">Answer field label (EN)</div><input type="text" name="ask_en" maxlength="60" placeholder="e.g. Celebrity"></div>
@@ -350,7 +350,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         <table><thead><tr><th>Code</th><th>Status</th><th class="n">Seats</th><th>Night</th><th>Who</th><th>Ends</th><th>Paid</th><th></th></tr></thead><tbody id="passRows"></tbody></table>
       </div>
       <div class="card" id="nightFeed" hidden></div>
-      <p class="muted" style="font-size:.85rem">Group Feeds are private to each group; during the launch phase you can read them here (the players are told this in the feed and in the privacy policy). Photos are deleted automatically after 7 days.</p>
+      <p class="muted" style="font-size:.85rem">Group Feeds are private to each group; during the launch phase you can read them here (the players are told this in the feed and in the privacy policy). Pictures are deleted automatically after 7 days.</p>
       <div class="card" id="fairPlay">
         <h3>Fair play: blocked players</h3>
         <p class="muted" style="font-size:.88rem;margin-bottom:10px">After reports (see Terms → Reports and warnings): 1st report = private warning email, 2nd report or anything serious = block. A blocked player can't join or start Shirtless Pass groups. To switch off someone's <b>shirt</b>, set it to Disabled in the Shirts tab.</p>
@@ -508,7 +508,7 @@ function paintChips(){
 function paintDeckSettings(){
   const box = $('deckSettings');
   $('addDare').closest('.card').hidden = !!scope.pass; $('addPassCard').hidden = !scope.pass;
-  if (scope.pass){ box.innerHTML = '<h3>🎟️ Shirtless deck</h3><p class="muted">The dares people get with a Shirtless Pass: they go up to strangers themselves, without a shirt. Each dare has points (1 easy · 2 medium · 3 bold), can let the stranger type an answer on the player\'s phone, can require a photo, and writes a line in the Group Feed when it\'s done. Changes are live straight away.</p>'; return; }
+  if (scope.pass){ box.innerHTML = '<h3>🎟️ Shirtless deck</h3><p class="muted">The dares people get with a Shirtless Pass: they go up to strangers themselves, without a shirt. Each dare has points (1 easy · 2 medium · 3 bold), can let the stranger type an answer on the player\'s phone, can require a picture, and writes a line in the Group Feed when it\'s done. Changes are live straight away.</p>'; return; }
   if (scope.shirt_id){ const s = shirtsAll.find(x => x.id === scope.shirt_id); box.innerHTML = '<h3>' + esc(s ? s.name : scope.shirt_id) + "'s own dares</h3><p class=\"muted\">These only show up when someone scans this shirt, mixed into the Party deck.</p>"; return; }
   const d = decks.find(x => x.id === scope.deck_id); if (!d){ box.innerHTML = ''; return; }
   box.innerHTML =
@@ -606,7 +606,7 @@ async function loadPassDares(){
       '<div class="tri"><div><div class="lbl">English</div>' + ta('en', r.en) + '</div><div><div class="lbl">Español</div>' + ta('es', r.es) + '</div><div><div class="lbl">Magyar</div>' + ta('hu', r.hu) + '</div></div>' +
       '<div class="opts"><label>Points <select name="points">' + [1,2,3].map(n => '<option' + (n === r.points ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label>' +
         '<label><input type="checkbox" name="needs_answer"' + (r.needs_answer ? ' checked' : '') + '> The stranger types an answer</label>' +
-        '<label><input type="checkbox" name="needs_photo"' + (r.needs_photo ? ' checked' : '') + '> Needs a photo</label></div>' +
+        '<label><input type="checkbox" name="needs_photo"' + (r.needs_photo ? ' checked' : '') + '> Needs a picture</label></div>' +
       '<div class="tri asks"' + (r.needs_answer ? '' : ' hidden') + '><div><div class="lbl">Answer label (EN)</div>' + inp('ask_en', r.ask_en) + '</div><div><div class="lbl">Etiqueta (ES)</div>' + inp('ask_es', r.ask_es) + '</div><div><div class="lbl">Címke (HU)</div>' + inp('ask_hu', r.ask_hu) + '</div></div>' +
       '<div class="tri"><div><div class="lbl">Group Feed line (EN)</div>' + ta('feed_en', r.feed_en) + '</div><div><div class="lbl">Línea del feed (ES)</div>' + ta('feed_es', r.feed_es) + '</div><div><div class="lbl">Feed sor (HU)</div>' + ta('feed_hu', r.feed_hu) + '</div></div>' +
       '<div class="acts">' + skipTag(r.id) + '<label><input type="checkbox" name="active"' + (r.active ? ' checked' : '') + '> Live</label>' +

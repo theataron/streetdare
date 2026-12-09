@@ -11,9 +11,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fbf8ef">
 <link rel="preload" href="../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=20261209">
+<link rel="stylesheet" href="../css/style.css?v=20261209b">
 <script src="/js/night.js"></script>
-<script src="/js/zoom.js?v=20261201"></script>
+<script src="/js/zoom.js?v=20261209b"></script>
 <script src="/js/photo.js?v=20261201"></script>
 <style>
 .me{padding:6px 0 70px}
@@ -222,7 +222,7 @@ html.night .nudge .btn{background:#fff;color:#1b1412}
         </form>
       </section>
 
-      <!-- photos shown on the scan page (owners only) -->
+      <!-- pictures shown on the scan page (owners only) -->
       <section class="panel" id="p-shown" hidden>
         <h2 id="shownH"></h2>
         <p class="sub" id="shownP"></p>
@@ -344,7 +344,7 @@ const T = {
        hidden:'Hidden by STREETDARE', added:'Dare added. It’s live on your shirt now.', delSure:'Delete this dare?',
        decksH:'Your decks', decksP:'What’s in the deck when someone scans your shirt.', decksOnly:'Right now the Party Deck is the one playing on your shirt, with Wild mode as a free switch on top. The other decks are still being written, and you’ll pick your two as soon as they’re ready.', pickInfo:'Your shirt comes with 2 packs of your choice: {n} of 2 chosen. Pick the ones that fit how you go out.', pickDone:'You’ve chosen your 2 packs ✓ They unlock on your shirt as soon as they’re ready.', pickBtn:'Choose', picked:'Yours ✓', pickQ:'Add “{deck}” to your shirt? Your choice is final.', pickErr:'Couldn’t save your choice. Try again.', included:'Included', soon:'Coming soon', soonNext:'Coming next', want:'I want this', wanted:'You’re on the list ✓',
        setupH:'Get set up', setupP:'Four quick steps and your shirt is ready for its first night out.', addClaim:'Claim another shirt',
-       st1:'Add your photo', st1s:'People who scan you see it next to your name, so they know who they’re looking for.', st1b:'Add my photo',
+       st1:'Add your picture', st1s:'People who scan you see it next to your name, so they know who they’re looking for.', st1b:'Add my picture',
        st2:'Learn your dare code', st2s:'When you both say yes to a dare, the person who scanned you types it so the dare counts. It’s further down, under your shirt.', st2b:'Show me',
        st3:'Test your shirt', st3s:'Open your own scan page and spin a dare, so you know what people see.', st3b:'Open my scan page',
        st4:'Wear it out', st4s:'This ticks itself the first time someone scans you.',
@@ -353,17 +353,17 @@ const T = {
        recapL:'Morning recap ☀️', recapN:'The day after a night out, we email you how many people scanned your shirt and how many dares you did.', mktL:'Email me about new shirts, decks, features and events', mktN:'No spam. Switch it off here any time, or reply “unsubscribe” to any email. <a href="/privacy/">Privacy</a>', codeSave:'Save code', codeBad:'Use exactly 4 numbers.', codeSaved:'Code saved',
        setupDone:'{n} of 4 done',
        guideH:'How your shirt works',
-       g:[['What happens when someone scans you','They land on your page, see your photo and name, and spin a dare. When they accept it, they show you their phone and you do it together. Every dare is optional: either of you can say no or spin again.'],
+       g:[['What happens when someone scans you','They land on your page, see your picture and name, and spin a dare. When they accept it, they show you their phone and you do it together. Every dare is optional: either of you can say no or spin again.'],
           ['Your dare code','When you both say yes to a dare, they type your 4-digit code to seal it, before you do it. That is what makes the dare count on your profile. If they skip it, they can still enter the code afterwards to unlock your Instagram. Tell the code to the people you actually did a dare with, and change it whenever you like.'],
           ['Wild mode and 18+ dares','On the scan page there’s a Wild mode switch that adds bolder dares. Some dares are about drinks and are marked 18+. Water always counts, nobody has to drink.'],
           ['Your own dares','Add as many dares as you like that only your shirt has. They’re mixed into the deck when someone scans you. Keep them fun and safe for strangers.'],
-          ['Photo and Instagram','Your photo shows next to your name so people know who to look for. Your Instagram only shows after a completed dare, and only if you switch it on.'],
+          ['Picture and Instagram','Your picture shows next to your name so people know who to look for. Your Instagram only shows after a completed dare, and only if you switch it on.'],
           ['What to say when someone asks','“Scan it, you get a dare and we do it together.” That’s all. Smile, point at your back, and let the shirt do the talking.'],
           ['If something feels off','You never have to do a dare. If someone makes you uncomfortable, walk away, and tell us at streetdare.official@gmail.com if it’s serious.']],
-       photoAdd:'Add photo', photoChange:'Change photo', photoDel:'Remove', photoUp:'Uploading…', photoSaved:'Photo saved. Scanners see it now.', photoBad:'That image didn’t work. Try a JPG or PNG.',
+       photoAdd:'Add picture', photoChange:'Change picture', photoDel:'Remove', photoUp:'Uploading…', photoSaved:'Picture saved. Scanners see it now.', photoBad:'That image didn’t work. Try a JPG or PNG.',
        codeH:'Your dare code', codeP:'After a dare, the person who scanned you types this code on their phone, and only then does the dare count on your profile. Tell it to the people you actually did a dare with.', newCode:'Make a new code', codeNew:'New code ready',
        profH:'Your profile', nameL:'First name', nameS:'This is what someone sees when they scan your shirt.', igL:'Instagram (optional)', igPubL:'Show my Instagram after someone completes a dare with me', igPubN:'Adding your Instagram shows it automatically. Untick this if you don’t want others to see it.', saveProf:'Save', saved:'Saved', badIg:'That Instagram handle doesn’t look right.',
-       shownH:'Photos on your shirt', shownP:'Pick up to 3 photos from your nights. Anyone who scans your shirt sees them before they spin a dare.', shownCount:'{n} of 3 chosen', shownNote:'Only pick photos that everyone in them is happy for strangers to see. While a photo is chosen, anyone who scans your shirt can see it.', shownGalH:'From your nights', shownEmpty:'No photos yet. They turn up here once someone scans your shirt and you do a dare with a photo together.', shownFull:'Three is the most you can show. Take one off first.', shownWorking:'Saving…', shownSaved:'It’s on your shirt ✓', shownOff:'Taken off your shirt', shownRm:'Take off', shownLeft:'Move earlier', shownRight:'Move later', shownOrder:'Slot 1 is the first photo a scanner sees. Use the arrows to change the order.', shownErr:'Couldn’t save that. Try again.',
+       shownH:'Pictures on your shirt', shownP:'Pick up to 3 pictures from your nights. Anyone who scans your shirt sees them before they spin a dare.', shownCount:'{n} of 3 chosen', shownNote:'Only pick pictures that everyone in them is happy for strangers to see. While a picture is chosen, anyone who scans your shirt can see it.', shownGalH:'From your nights', shownEmpty:'No pictures yet. They turn up here once someone scans your shirt and you do a dare with a picture together.', shownFull:'Three is the most you can show. Take one off first.', shownWorking:'Saving…', shownSaved:'It’s on your shirt ✓', shownOff:'Taken off your shirt', shownRm:'Take off', shownLeft:'Move earlier', shownRight:'Move later', shownOrder:'Slot 1 is the first picture a scanner sees. Use the arrows to change the order.', shownErr:'Couldn’t save that. Try again.',
        accH:'Account', loggedAs:'Logged in as {e}', logout:'Log out', del2:'Delete my account', delConfirm:'Delete your account? Your own dares are deleted and the shirt is unlinked from you. This can’t be undone.', err:'Something went wrong. Try again.' },
   hu:{ hello:'Szia, {n}', title:'A profilod', claimH:'Igényeld a pólódat', claimP:'Minden STREETDARE pólóhoz jár egy igénylőkód. Írd be ide, és a póló a tiéd: a statisztikáid, a kihívásaid és a neved a szkennelési oldalon.',
        claimBtn:'Igénylem a pólómat', claiming:'Ellenőrzés…', claimBad:'Ez a kód nem működött. Ellenőrizd, vagy lehet, hogy már igényelték.', noShirt:'Még nincs pólód? <a href="../#join">Csatlakozz a közösséghez</a>, és szólunk, amint elkészülnek.', claimed:'A tiéd! 🎉',
@@ -466,7 +466,7 @@ function paint(){
 }
 window.paintLangPick = langPicker($('lang'), () => L, code => { L = code; setLang(L); paint(); });
 /* the round shortcut buttons at the top: labels per language; the shirt ones only once there is a shirt */
-const QN = { en:{ shirts:'Shirts', stats:'Stats', dares:'My dares', pass:'Shirtless Pass', nr:'My nights', nrs:'Your timeline, photos and messages' },
+const QN = { en:{ shirts:'Shirts', stats:'Stats', dares:'My dares', pass:'Shirtless Pass', nr:'My nights', nrs:'Your timeline, pictures and messages' },
              es:{ shirts:'Camisetas', stats:'Estadísticas', dares:'Mis retos', pass:'Shirtless Pass', nr:'Mis noches', nrs:'Tu línea de tiempo, fotos y mensajes' },
              hu:{ shirts:'Pólók', stats:'Statisztika', dares:'Kihívásaim', pass:'Shirtless Pass', nr:'Az estéim', nrs:'Idővonal, fotók és üzenetek' } };
 const paintQuick = () => {
@@ -739,7 +739,7 @@ $('profForm').onsubmit = async e => {
 };
 
 
-/* ===== photo shown to scanners ===== */
+/* ===== picture shown to scanners ===== */
 let profFilled = false;
 function paintProfile(){
   const u = profile && profile.avatar_url;
@@ -951,17 +951,17 @@ $('delAcc').onclick = async () => {
   if (error) return toast(t('err'));
   await sb.auth.signOut(); location.replace('/');
 };
-/* ===== photos on your shirt (7 Dec 2026) =====
-   Up to 3 photos from the owner's own nights, shown on the scan page before the spin.
+/* ===== pictures on your shirt (7 Dec 2026) =====
+   Up to 3 pictures from the owner's own nights, shown on the scan page before the spin.
    The originals sit in the private `moments` bucket (only the owner, the scanner who took it and
    admins can read it), but the scan page is open to anyone with no login, so it cannot use a
-   signed URL: those expire. So a chosen photo is COPIED into the public `avatars` bucket and the
+   signed URL: those expire. So a chosen picture is COPIED into the public `avatars` bucket and the
    public URL goes into profiles.dare_photos, which shirt_intro() hands to the scan page. Taking a
-   photo off deletes the copy again. The original is never touched. */
+   picture off deletes the copy again. The original is never touched. */
 const SHOWN_MAX = 3;
 let shownItems = [], shownBusy = false;
 const shownPicked = () => (profile && profile.dare_photos) || [];
-/* the copy keeps the original's file name, so a photo in the grid knows its own copy */
+/* the copy keeps the original's file name, so a picture in the grid knows its own copy */
 const shownCopyName = path => user.id + '/shown/' + path.split('/').pop();
 const shownUrlFor = path => shownPicked().find(u => u.endsWith('/' + shownCopyName(path)));
 
@@ -982,7 +982,7 @@ async function initShown(){
       const url = {}; (signed || []).forEach(x => { if (x.signedUrl) url[x.path] = x.signedUrl; });
       shownItems = list.filter(i => url[i.path]).map(i => ({ path: i.path, at: i.at, url: url[i.path] }));
     }
-  }catch(e){ console.error('[shirt photos] loading the gallery failed:', e); shownItems = []; }
+  }catch(e){ console.error('[shirt pictures] loading the gallery failed:', e); shownItems = []; }
   paintShown();
 }
 
@@ -1046,18 +1046,18 @@ async function shownSwap(i, j){
   try{
     const tmp = next[i]; next[i] = next[j]; next[j] = tmp;
     await shownSave(next);
-  }catch(e){ console.error('[shirt photos] reordering failed:', e); toast(t('shownErr')); }
+  }catch(e){ console.error('[shirt pictures] reordering failed:', e); toast(t('shownErr')); }
   shownBusy = false;
 }
 
-/* take a photo off the shirt, by its public URL (also covers photos set by hand, not in the grid) */
+/* take a picture off the shirt, by its public URL (also covers pictures set by hand, not in the grid) */
 async function shownRemove(url){
   if (shownBusy) return; shownBusy = true;
   try{
     await shownSave(shownPicked().filter(u => u !== url));
     toast(t('shownOff'));
     if (url.includes('/avatars/')) sb.storage.from('avatars').remove([url.split('/avatars/')[1]]);
-  }catch(e){ console.error('[shirt photos] taking one off failed:', e); toast(t('shownErr')); }
+  }catch(e){ console.error('[shirt pictures] taking one off failed:', e); toast(t('shownErr')); }
   shownBusy = false;
 }
 
@@ -1078,7 +1078,7 @@ async function shownPick(path){
     if (up.error) throw up.error;
     await shownSave(picked.concat([sb.storage.from('avatars').getPublicUrl(name).data.publicUrl]));
     toast(t('shownSaved'));
-  }catch(e){ console.error('[shirt photos] putting one on failed:', e); toast(t('shownErr')); }
+  }catch(e){ console.error('[shirt pictures] putting one on failed:', e); toast(t('shownErr')); }
   shownBusy = false;
 }
 </script>

@@ -36,7 +36,7 @@ export function claimed(_lang: L, v: { name: string; shirt: string; code: string
       "When you both say yes to a dare, tell it to the person who scanned you. That makes the dare count.",
       "<b>You can change it any time in your profile.</b>"]) +
     p("Get it ready for its first night:", INK, 15, 18, 8, 700) +
-    stars(["<b>Add a photo</b> so people know they found the right person.",
+    stars(["<b>Add a picture</b> so people know they found the right person.",
       "<b>Add dares of your own.</b> They’re mixed into your deck when someone scans you.",
       "<b>Add your Instagram</b>, shown only after a dare you did together."]) +
     button("https://streetdare.com/me/", "Set up your shirt") +

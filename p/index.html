@@ -22,9 +22,9 @@
 <meta name="twitter:image" content="https://streetdare.com/img/og.png">
 <meta name="theme-color" content="#fbf8ef">
 <link rel="preload" href="../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=20261209">
+<link rel="stylesheet" href="../css/style.css?v=20261209b">
 <script src="../js/night.js"></script>
-<script src="/js/zoom.js?v=20261201"></script>
+<script src="/js/zoom.js?v=20261209b"></script>
 <script src="/js/photo.js?v=20261201"></script>
 </head>
 <body class="scanpage">
@@ -227,11 +227,11 @@
       <div class="kicker" data-i18n="accKicker"></div>
       <div class="ticket"><small>Dare <span class="adult" id="accAdult" hidden>18+</span></small><div id="accText"></div><div class="byline" id="byAcc" hidden></div></div>
       <p class="note" id="accNote"></p>
-      <!-- the dare's extra for the memory: photo / who won / the answer. Needed before "We did it" on a code-confirmed dare -->
+      <!-- the dare's extra for the memory: picture / who won / the answer. Needed before "We did it" on a code-confirmed dare -->
       <div class="extras" id="extras" hidden>
         <div class="xbox" id="xPhotoBox" hidden>
           <b class="xl" id="xPhotoL"></b>
-          <label class="btn xcam" id="xPhotoBtn"><input type="file" accept="image/*" id="xPhotoIn" hidden><span id="xPhotoBtnT"></span></label>
+          <label class="btn xcam" id="xPhotoBtn"><span id="xPhotoBtnT"></span><!-- invisible on top of the button, like the wall's: a hidden input lost the picture on iPhones (9 Dec 2026) --><input type="file" accept="image/*" id="xPhotoIn" aria-labelledby="xPhotoBtnT"></label>
           <div class="xthumb" id="xThumbWrap" hidden><img id="xThumb" alt=""><button type="button" class="btn plain xretake" id="xRetake"></button></div>
         </div>
         <div class="xbox" id="xWinBox" hidden>
@@ -284,14 +284,14 @@
     <section class="play" id="v-done" hidden>
       <h1 class="display" data-i18n="doneTitle"></h1>
       <p class="sub center" id="doneSubT"></p>
-      <!-- what's on the wall so far: the dare is done, name, photo and message are still open -->
+      <!-- what's on the wall so far: the dare is done, name, picture and message are still open -->
       <button class="memcard" type="button" id="memCard" hidden>
         <span class="mctop"><b class="display" id="mcH"></b><small id="mcN"></small></span>
         <span class="mctiles" id="mcTiles"></span>
         <span class="mcbot"><span class="mcbar"><i id="mcFill"></i></span><span class="mcadd" id="mcAdd"></span></span>
       </button>
       <div class="stack exits" id="exits">
-        <button class="btn red big" type="button" id="anotherBtn" data-i18n="another"></button>
+        <button class="btn red big anotherb" type="button" id="anotherBtn"><span data-i18n="another"></span><span class="shuf" aria-hidden="true"><i></i><i></i><i></i></span></button>
         <button class="btn big" type="button" id="leaveBtn"></button>
       </div>
       <p class="byebye" id="byeMsg" hidden></p>
@@ -306,7 +306,7 @@
       <button class="txtlink" type="button" data-story id="doneShirt"></button>
     </section>
 
-    <!-- ===== THE MEMORY WALL: name, photos, a message for tomorrow, then swap Instagrams and say goodbye ===== -->
+    <!-- ===== THE MEMORY WALL: name, pictures, a message for tomorrow, then swap Instagrams and say goodbye ===== -->
     <section class="play" id="v-bye" hidden>
       <h1 class="display" id="byeH"></h1>
       <p class="sub" id="byeP"></p>
@@ -468,9 +468,9 @@
 <script src="../js/common.js"></script>
 <script src="../js/quests.js"></script>
 <script src="../js/shirts.js"></script>
-<script src="../js/play.js?v=20261209"></script>
+<script src="../js/play.js?v=20261209b"></script>
 <script src="../js/wordfilter.js"></script>
-<script src="../js/memories.js?v=20261209"></script>
+<script src="../js/memories.js?v=20261209b"></script>
 <script src="../js/passbar.js"></script>
 <script src="/js/hello.js" defer></script>
 <script src="../js/header.js" defer></script>

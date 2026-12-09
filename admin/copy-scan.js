@@ -34,7 +34,7 @@ export const GROUPS = [
 const FN_NAMES = {
   paint:'Page text', paintStats:'Your shirt live', paintDares:'Your own dares',
   paintDecks:'Decks', paintProfile:'Your profile', paintLangs:'Language',
-  paintLobby:'The lobby', paintCoach:'First-time tips', paintPfPhoto:'Your photo',
+  paintLobby:'The lobby', paintCoach:'First-time tips', paintPfPhoto:'Your picture',
   paintCountry:'Country', paintSetup:'Set-up checklist', paintPush:'Notifications',
   renderDare:'The dare', renderNight:'The night', renderMsgs:'The group chat',
   renderPhotos:'Photos', sdBubble:'Chat bubbles', hub:'The hub', loadCode:'Your dare code'

@@ -7,24 +7,24 @@ const $ = id => document.getElementById(id);
 let L = lang();
 
 const T = {
-  en:{ loginH:'Your nights', loginP:'Log in to see your STREETDARE nights: the dares you did, the photos and the messages people left you.', loginBtn:'Log in',
+  en:{ loginH:'Your nights', loginP:'Log in to see your STREETDARE nights: the dares you did, the pictures and the messages people left you.', loginBtn:'Log in',
        hey:'Hey {n}', live:'LIVE NOW', since:'Your shirt has been out since {t} · {deck}', party:'Party Deck', yourCode:'Your dare code', showCode:'Show the code', hideCode:'Hide the code', codeTap:'Tap the eye to see it.',
        codeP:'Tell it to the person you just said yes to.', people:'new people met', dares:'dares done', scans:'scans tonight', igSoFar:'{n} clicks on your Instagram so far', igSoFar1:'1 click on your Instagram so far',
        justNow:'Just now · {t}', sealed:'{n} messages waiting for you', sealed1:'1 message waiting for you', sealedP:'They open tomorrow morning. No peeking.',
        soFar:'Tonight so far', started:'{t} · Your night started with the first scan', openTonight:'Open tonight’s timeline →', fullTomorrow:'Your full night lands here tomorrow',
-       fullTomorrowP:'With every photo, answer and message, ready to share.',
-       lastNight:'Your last night', openNight:'Open the night →', share:'Share this night', pickH:'Pick your photos', pickP:'Choose up to 4 for the picture. Tap a photo to add or remove it.', pickGo:'Make the picture', pickN:'{n} of 4 chosen', pickNone:'No photos, just the night', igClicks:'clicks on your Instagram', messages:'messages', msgFor:'{n} messages for you',
+       fullTomorrowP:'With every picture, answer and message, ready to share.',
+       lastNight:'Your last night', openNight:'Open the night →', share:'Share this night', pickH:'Pick your pictures', pickP:'Choose up to 4 for the picture. Tap a picture to add or remove it.', pickGo:'Make the picture', pickN:'{n} of 4 chosen', pickNone:'No pictures, just the night', igClicks:'clicks on your Instagram', messages:'messages', msgFor:'{n} messages for you',
        statsH:'Your STREETDARE so far', statsP:'Since your first scan', peopleMet:'people met', peopleMetP:'who did a dare with you and typed your code',
        daresShirt:'dares done with your shirt', scansAll:'scans', msgsAll:'messages received', bestNight:'Best night', bestP:'{d} · {n} dares, your most so far',
        shirtless:'Shirtless dares, counted apart',
-       goingH:'Going out tonight?', goingP:'Check if your shirt is ready before you leave.', deck:'Active deck', photo:'Profile photo', photoOk:'Set ✓', photoAdd:'Add it →',
+       goingH:'Going out tonight?', goingP:'Check if your shirt is ready before you leave.', deck:'Active deck', photo:'Profile picture', photoOk:'Set ✓', photoAdd:'Add it →',
        skyH:'Your sky', skyP:'Every night out lights a new star. Swipe back in time and tap one.', skyList:'See all nights as a list', skyNext:'your next night', skyOpen:'Open this night', skyFeed:'Open the Group Feed', skyBack:'Back to the sky', skyShirt:'Shirt night', skyPass:'Shirtless Pass', skyLegend:'Bigger = more people', skyLast:'Last night',
        nightsH:'Your nights', nightsEmpty:'No nights yet. Wear your shirt out and your first night shows up here.', passTag:'Shirtless night', openFeed:'Open the Group Feed →',
        pm:'{p} people met · {d} dares', launch:'During the launch phase, Aron and the STREETDARE team can see your timeline too.',
        back:'← Home', rename:'Rename', renameQ:'Name this night', done:'Done together ✓', ownDare:'Your own dare', partyTag:'Party Deck', streetTag:'Street Deck', devilTag:'Wild mode',
-       photoDare:'photo dare', private:'What happened here stays between you two.', someone:'Someone', youWon:'You won', theyWon:'{n} won',
+       photoDare:'picture dare', private:'What happened here stays between you two.', someone:'Someone', youWon:'You won', theyWon:'{n} won',
        msgTomorrow:'Message for tomorrow', sealedOne:'A message is waiting for you. It opens tomorrow morning.', noMsg:'{n} said goodbye without leaving a message.',
-       addNote:'Add a note', addPhoto:'Add a photo', notePh:'What do you want to remember?', save:'Save', noteSaved:'Saved', photoUp:'Uploading…',
+       addNote:'Add a note', addPhoto:'Add a picture', notePh:'What do you want to remember?', save:'Save', noteSaved:'Saved', photoUp:'Uploading…',
        hide:'Remove this moment', hideQ:'Remove this encounter from your timeline? You can’t undo this.',
        plainDare:'A dare done together', earlier:'Before memories existed, so only the dare is saved.',
        tooGood:'Too good to keep to yourself', tooGoodP:'We turn this night into a Story image for your Instagram.',
@@ -110,7 +110,7 @@ const params = new URLSearchParams(location.search);
 let S = null;        /* session */
 let D = { home: null, mine: [], pass: [], prof: null };
 let NIGHTS = [];     /* shirt nights, newest first */
-let urls = {};       /* signed photo urls by path */
+let urls = {};       /* signed picture urls by path */
 let codeShown = false;
 let NAMES = {};      /* the owner's own names for their nights, by night key */
 
@@ -329,7 +329,7 @@ function nightsList(){
 /* ===== your sky: every night a star (8 Dec 2026) =====
    Oldest night on the left, newest on the right, then an outline star for the next one. Yellow =
    shirt night, red = Shirtless Pass night, bigger = more people met. Each star carries up to two
-   of that night's photos. It opens scrolled to the newest night; tap a star and the sky zooms in. */
+   of that night's pictures. It opens scrolled to the newest night; tap a star and the sky zooms in. */
 let SKY = [];
 function skyItems(){
   const a = NIGHTS.map(n => ({ at: n.start, kind: 'shirt', n }))
@@ -541,7 +541,7 @@ function cover(ctx, im, x, y, w, h, r){
   const k = Math.max(w / im.width, h / im.height), iw = im.width * k, ih = im.height * k;
   ctx.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); ctx.restore();
 }
-/* Before the picture is drawn, the player picks which photos go on it (Aron, 30 Nov). */
+/* Before the picture is drawn, the player picks which pictures go on it (Aron, 30 Nov). */
 function pickPhotos(n){
   const all = (n.photos || []).filter(p => urls[p]);
   if (all.length <= 1) return Promise.resolve(all);
@@ -587,7 +587,7 @@ async function shareNight(n, btn){
     const words = nightName(n).split(' '); let line = '', y = 430;
     words.forEach(w => { const tl = line ? line + ' ' + w : w; if (x.measureText(tl).width > 900 && line){ x.fillText(line, 72, y); y += 130; line = w; } else line = tl; });
     x.fillText(line, 72, y);
-    /* the photos decide the layout: none, 1, 2, 3, or 4+ (four shown, "+N" on the last). Never an empty placeholder. */
+    /* the pictures decide the layout: none, 1, 2, 3, or 4+ (four shown, "+N" on the last). Never an empty placeholder. */
     const pics = (await Promise.all(picked.slice(0, 4).map(p => urls[p] ? loadImg(urls[p]) : null))).filter(Boolean);
     const more = 0;   /* they chose exactly what goes on the picture, so no "+N" */
     const top = y + 70, L0 = 72, FW = W - 144, G = 18;

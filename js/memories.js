@@ -1,24 +1,24 @@
 /* ===== STREETDARE - memories on the scan page =====
-   After a code-confirmed yes, a dare can save something for the memory: a photo, who won, a short
+   After a code-confirmed yes, a dare can save something for the memory: a picture, who won, a short
    answer. Those have to be filled in before "We did it". Then "Say goodbye" lets the scanner leave
-   a photo together, a message for tomorrow and their contacts, and save the encounter for themselves.
+   a picture together, a message for tomorrow and their contacts, and save the encounter for themselves.
    Loaded after js/play.js and uses its globals (current, verified, owner, who, show, practice …). */
 (function(){
 const MEM = {
-  en:{ photoL:'Take the photo for this dare', photoBtn:'Open camera', retake:'Take another', winL:'Who won?', you:'You', hintPhoto:'Take the photo to finish.', hintWin:'Tap who won to finish.', hintAns:'Fill this in to finish.', ansYou:'You',
+  en:{ photoL:'Take the picture for this dare', photoBtn:'Open camera', retake:'Take another', winL:'Who won?', you:'You', hintPhoto:'Take the picture to finish.', hintWin:'Tap who won to finish.', hintAns:'Fill this in to finish.', ansYou:'You',
        sayBye:'Say goodbye', sayByeS:'and swap Instagrams', doneSub:'You two officially know each other now. Don’t leave without saving it.',
        mcH:'Your memories with {name}', mcN:'{n} of 4', mcAdd:'Add your part', tDare:'Dare', tPhoto:'Photo', tName:'Name', tMsgT:'Message', shirtLink:'Get my own shirt',
        byeH:'Your memories with {name}', byeP:'Fill in the gaps. {name} wakes up to this tomorrow.',
        hello:'HELLO my name is', wore:'wore the shirt', wentUp:'came over to say hi', namePh:'+ your name', dareDone:'Dare done ✓',
        tMsg:'Leave {name} a message', tMsgS:'They’ll see it tomorrow morning', msgPh:'You were the best part of my night…',
-       addPhoto:'Add photos', changePhoto:'+ Add more', upErr:'Some photos didn’t upload. Try again.', sending:'Sending…', launch:'The STREETDARE team can see this while we’re launching.',
+       addPhoto:'Add pictures', changePhoto:'+ Add more', upErr:'Some pictures didn’t upload. Try again.', sending:'Sending…', launch:'The STREETDARE team can see this while we’re launching.',
        igL:'Your Instagram', igNote:'You both get each other’s Instagram right away.', igNoteNone:'{name} wakes up to it tomorrow.', waL:'Or leave your WhatsApp',
        send:'Swap Instagrams', sendS:'and say goodbye', sendBye:'Say goodbye', sendByeS:'and send it', another:'One more dare with {name}', skip:'Skip, back to my friends',
        errContact:'That Instagram or number doesn’t look right.', errHurt:'Let’s keep it kind 🙏', errNet:'Couldn’t send it. Try again.',
        sentH:'Sent. Nice one.', sentP:'{name} gets it all tomorrow morning.', skipH:'That was a good one', skipP:'Your dare with {name} counts for their shirt.',
        stampA:'Sent ✓', stampB:'LANDS TOMORROW', more:'+ Add something',
        noIgK:'{name} GETS YOURS. THEY HAVEN’T ADDED THEIRS YET', connK:'YOU TWO ARE CONNECTED', connBtn:'Follow @{ig}', wantK:'ALMOST THERE', wantBtn:'Add your Instagram', you2:'You',
-       saveH:'Keep a copy for yourself', saveP:'Tonight’s photos and dares, on your own page.', saveBtn:'Save my copy', saveNote:'With Google or email, 20 seconds, no password.', notNow:'Not now' },
+       saveH:'Keep a copy for yourself', saveP:'Tonight’s pictures and dares, on your own page.', saveBtn:'Save my copy', saveNote:'With Google or email, 20 seconds, no password.', notNow:'Not now' },
   es:{ photoL:'Haz la foto de este reto', photoBtn:'Abrir la cámara', retake:'Hacer otra', winL:'¿Quién ha ganado?', you:'Tú', hintPhoto:'Haz la foto para terminar.', hintWin:'Toca quién ha ganado para terminar.', hintAns:'Rellena esto para terminar.', ansYou:'Tú',
        sayBye:'Despídete', sayByeS:'e intercambiad Instagram', doneSub:'Oficialmente, ya os conocéis. No te vayas sin guardarlo.',
        mcH:'Tus recuerdos con {name}', mcN:'{n} de 4', mcAdd:'Añade tu parte', tDare:'Reto', tPhoto:'Foto', tName:'Nombre', tMsgT:'Mensaje', shirtLink:'Quiero mi propia camiseta',
@@ -57,13 +57,13 @@ const encKey = () => 'sd_enc_' + sh();
 function enc(){
   let e = null; try{ e = JSON.parse(store.get(encKey()) || 'null'); }catch(x){}
   if (!e || Date.now() - e.at > ENC_MAX) e = { at: Date.now(), dares: [], bye: null, sent: null };
-  if (e.thumb || e.photo){ /* older shape: one photo for the whole encounter */ e.dares = e.dares || []; if (e.dares.length && !e.dares.some(d => d.thumb || d.photo)) Object.assign(e.dares[e.dares.length - 1], { photo: e.photo, thumb: e.thumb }); delete e.photo; delete e.thumb; }
+  if (e.thumb || e.photo){ /* older shape: one picture for the whole encounter */ e.dares = e.dares || []; if (e.dares.length && !e.dares.some(d => d.thumb || d.photo)) Object.assign(e.dares[e.dares.length - 1], { photo: e.photo, thumb: e.thumb }); delete e.photo; delete e.thumb; }
   return e;
 }
 function encSave(e){ try{ store.set(encKey(), JSON.stringify(e)); }catch(x){ try{ (e.dares || []).forEach(d => { if (d.photo) d.thumb = null; }); store.set(encKey(), JSON.stringify(e)); }catch(y){} } }
-/* all the photos of this encounter: one per photo dare, then the goodbye photo */
+/* all the pictures of this encounter: one per picture dare, then the goodbye picture */
 const shots = e => (e.dares || []).filter(d => d.thumb || d.photo).map(d => d.thumb).filter(Boolean);
-/* goodbye photos already sent from this phone (older shape: one e.bye.thumb) */
+/* goodbye pictures already sent from this phone (older shape: one e.bye.thumb) */
 const byeSent = e => e.bye ? (e.bye.photos || (e.bye.thumb ? [{ photo: e.bye.photo, thumb: e.bye.thumb }] : [])) : [];
 const MAX_PICS = 12;
 
@@ -84,14 +84,14 @@ async function upload(blob){
   const path = sh() + '/' + deviceId() + '/' + uid() + '.jpg';
   try{
     const r = await fetch(SB.url + '/storage/v1/object/moments/' + path, { method:'POST',
-      headers:{ apikey: SB.key, Authorization: 'Bearer ' + SB.key, 'Content-Type':'image/jpeg', 'x-upsert':'false' }, body: blob });
+      headers:{ apikey: SB.key, Authorization: 'Bearer ' + SB.key, 'Content-Type': blob.type || 'image/jpeg', 'x-upsert':'false' }, body: blob });
     return r.ok ? path : null;
   }catch(e){ return null; }
 }
 
 /* ===== 1. the dare's extra, before "We did it" ===== */
 let ex = { blob: null, thumb: null, winner: null };
-let lastPhoto = null; /* where the dare's photo was uploaded, for afterDone */
+let lastPhoto = null; /* where the dare's picture was uploaded, for afterDone */
 const xOf = () => (current && current.x) || { extra:'none', photo:false, lab:{}, two:false, win:false };
 const wants = () => {
   const x = xOf(), on = verified || practice();
@@ -123,11 +123,18 @@ function check(){
   return !hint;
 }
 function resetExtras(){ lastPhoto = null; ex = { blob: null, thumb: null, winner: null }; $('xA1').value = ''; $('xA2').value = ''; $('xPhotoIn').value = ''; }
-$('xPhotoIn').onchange = async e => {
+/* the dare's picture. On iPhones the old hidden input sometimes lost it; now the input sits on top of
+   the button, we listen to both events, and if the picture can't be shrunk we keep the original file */
+async function takeDarePic(e){
   const f = e.target.files && e.target.files[0]; if (!f) return;
-  try{ const r = await shrink(f, 1080, .78); ex.blob = r.blob; ex.thumb = r.thumb; }catch(x){}
+  e.target.value = '';
+  $('xPhotoBtnT').textContent = '…';
+  try{ const r = await shrink(f, 1080, .78); ex.blob = r.blob; ex.thumb = r.thumb; }
+  catch(x){ ex.blob = f; try{ ex.thumb = URL.createObjectURL(f); }catch(y){ ex.thumb = null; } }
   paintExtras();
-};
+}
+$('xPhotoIn').addEventListener('change', takeDarePic);
+$('xPhotoIn').addEventListener('input', takeDarePic);
 $('xRetake').onclick = () => $('xPhotoIn').click();
 $('xWinMe').onclick = () => { ex.winner = 'scanner'; paintExtras(); };
 $('xWinThem').onclick = () => { ex.winner = 'owner'; paintExtras(); };
@@ -147,7 +154,7 @@ function afterDone(counted){
   if (counted && owner && owner.ig){ const e0 = enc(); e0.oig = owner.ig; encSave(e0); }
   if (practice() && owner && !owner.ig) ownIgForPreview();
   if (counted || practice()){
-    /* every dare is kept with its own photo, so the wall shows all of them */
+    /* every dare is kept with its own picture, so the wall shows all of them */
     const e = enc(); e.dares.push({ t: (current || [])[0] || '', tx: txt(current || ['']), at: Date.now(), photo: lastPhoto, thumb: ex.thumb || null }); e.sent = null; encSave(e);
   }
   resetExtras();
@@ -158,7 +165,7 @@ const draft = () => enc().draft || {};
 function saveDraft(){
   const e = enc(); e.draft = { name: $('byeName').value, msg: $('byeMsgIn').value, ig: $('byeIg').value, wa: $('byeWa').value }; encSave(e);
 }
-/* what's on the wall so far: dare, photo, name, message */
+/* what's on the wall so far: dare, picture, name, message */
 function wallState(){
   const e = enc(), d = draft();
   return { dare: e.dares.length > 0, photo: shots(e).length > 0 || bye.list.length > 0 || byeSent(e).length > 0,
@@ -201,7 +208,7 @@ async function ownIgForPreview(){
 const ownerIg = () => (owner && owner.ig) || enc().oig || '';
 
 /* ===== 3. the memory wall ===== */
-let bye = { list: [] };  /* goodbye photos picked but not sent yet: { blob, thumb } */
+let bye = { list: [] };  /* goodbye pictures picked but not sent yet: { blob, thumb } */
 const MY_IG = 'sd_my_ig';
 function toGoodbye(focus){
   const d = draft();
@@ -236,7 +243,7 @@ function paintBye(){
   $('wHello1').textContent = $('wHello2').textContent = m('hello');
   $('wOwner').textContent = who(); $('wOwnerS').textContent = m('wore'); $('wYouS').textContent = m('wentUp');
   $('byeName').placeholder = m('namePh');
-  /* the dares they did together: each one a polaroid if it has a photo, a ticket if not */
+  /* the dares they did together: each one a polaroid if it has a picture, a ticket if not */
   const box = $('byeShots'); box.textContent = '';
   (e.dares.length ? e.dares : [{ tx: txt(current || ['']) }]).slice(-3).forEach((d, i) => {
     const cap = '<small>' + esc(m('dareDone')) + '</small>' + esc(d.tx || d.t || '');
@@ -285,7 +292,7 @@ async function sendBye(kind){
   }
   const btn = $(kind === 'sent' ? 'byeSend' : 'byeSkip'); btn.disabled = true;
   const e = enc();
-  /* upload every photo still waiting; the ones that fail stay on the wall for another try */
+  /* upload every picture still waiting; the ones that fail stay on the wall for another try */
   const sentPics = byeSent(e), paths = [], left = [];
   if (kind === 'sent' && bye.list.length){
     $('byeSendT').textContent = m('sending');
@@ -311,7 +318,7 @@ async function sendBye(kind){
   btn.disabled = false;
   if (!ok && kind === 'sent'){ paintBye(); err.textContent = m('errNet'); err.hidden = false; return; }
   if (ig) store.set(MY_IG, ig);
-  /* keep at most 6 small previews on the phone; the photos themselves are uploaded */
+  /* keep at most 6 small previews on the phone; the pictures themselves are uploaded */
   e.bye = { photos: sentPics.slice(-MAX_PICS).map((x, i, a) => ({ photo: x.photo, thumb: i >= a.length - 6 ? x.thumb : null })) };
   bye.list = left;
   if (left.length){ encSave(e); paintBye(); err.textContent = m('upErr'); err.hidden = false; return; }
@@ -370,8 +377,8 @@ $('saveBtn').addEventListener('click', ev => {
 
 /* ===== 4b. not logged in yet: a page that shows what an account keeps (9 Dec 2026) ===== */
 const KP = {
-  en:{ kick:'DON’T LOSE TONIGHT', h:'Right now, tonight only lives on this phone.', p:'Make a free account and it’s yours for good: every dare, every photo, every person you met.',
-       name:'You + {name}', l1:'Tonight’s photos and dares', l1s:'Saved, even if you change phones or clear your browser.',
+  en:{ kick:'DON’T LOSE TONIGHT', h:'Right now, tonight only lives on this phone.', p:'Make a free account and it’s yours for good: every dare, every picture, every person you met.',
+       name:'You + {name}', l1:'Tonight’s pictures and dares', l1s:'Saved, even if you change phones or clear your browser.',
        l2:'Your progress', l2s:'People met and dares done, counted across every night.',
        l3:'Every encounter, one page', l3s:'Tonight is the first. The next ones land right under it.',
        go:'Save my night', note:'With Google or email, 20 seconds, no password.', not:'Not now' },
@@ -391,7 +398,7 @@ function paintKeep(){
   [['kKick','kick'],['kH','h'],['kP','p'],['kName','name'],['kL1','l1'],['kL1s','l1s'],['kL2','l2'],['kL2s','l2s'],['kL3','l3'],['kL3s','l3s'],['kGo','go'],['kNote','note'],['kNot','not']]
     .forEach(([id, k]) => { $(id).textContent = kx(k); });
   $('kGo').href = saveHref();
-  /* tonight's real photos around the big star; made-up colour polaroids if there are none */
+  /* tonight's real pictures around the big star; made-up colour polaroids if there are none */
   const e = enc(), pics = shots(e).concat(byeSent(e).map(x => x.thumb).filter(Boolean)).slice(0, 3), box = $('kPics');
   box.textContent = '';
   for (let i = 0; i < 3; i++){
@@ -418,21 +425,21 @@ $('notNowBtn').onclick = () => { track('save_not_now'); openStory(); };
    Six full-screen slides like Instagram Stories. Only a tap moves them (Aron, 8 Dec: no
    auto-advance): right side forward, left side back. The bars show where you are. */
 const ST = {
-  en:{ k0:'WHAT IF IT WAS YOU?', h0:'Tonight you went up to {name}.', p0:'With your own shirt, people come up to you.',
+  en:{ k0:'WHAT IF IT WAS YOU?', h0:'Tonight you went up to {name}.', p0:'With your own shirt and QR code, people come up to YOU.',
        h1:'Get notified when someone notices you.',
-       n:[['Someone just scanned your shirt','They’re spinning a dare for you','now'],['Someone’s on their way over','Ready for a dare with you','1 min'],['Dare done ✓','They typed your code. +1 person met','4 min'],['New memory in your sky','A photo and a message for you','6 min'],['Another scan','Here we go again','9 min']],
-       h2:'Every story, in one place.', p2:'The photos, dares and messages from every night out, all collected in your own sky.',
+       n:[['Someone just scanned your shirt','They’re spinning a dare for you','now'],['Someone’s on their way over','Ready for a dare with you','1 min'],['Dare done ✓','They typed your code. +1 person met','4 min'],['New memory in your sky','A picture and a message for you','6 min'],['Another scan','Here we go again','9 min']],
+       h2:'Every story, in one place.', p2:'The pictures, dares and messages from every night out, all collected in your own sky.',
        k3:'THE MORNING AFTER', h3:'Wake up to what happened.', mFrom:'From STREETDARE · 12:00', mSub:'Last night: 14 scans, 5 dares', mScans:'scans', mDares:'dares done', mPeople:'new people', mMsgs:'3 messages waiting for you', m1:'Same time next Friday? You owe me a rematch.', m2:'Best conga line of my life 😂', m3:'Thanks for making my first week in Madrid',
        h4:'Your shirt. Your dares.', p4:'Pick a deck for the night, or write dares only you’d come up with.', p4b:'One shirt, every deck: switch whenever you want.', dParty:'+ Wild mode', dStreet:'for daytime', dFest:'for the weekend', dOwnK:'DARE BY YOU', dOwn:'Get me to dance on top of the bar.',
        tag:'DROP ALERT', h5:'Be first when the shirts drop.', p5:'Everyone on the list gets the Founders’ price.', pass:'Out with friends tonight? Try the Shirtless Pass', save:'Save my memories', again:'Watch again', tap:'Tap to continue' },
-  es:{ k0:'¿Y SI FUERAS TÚ?', h0:'Esta noche te has acercado tú a {name}.', p0:'Con tu propia camiseta, la gente se acerca a ti.',
+  es:{ k0:'¿Y SI FUERAS TÚ?', h0:'Esta noche te has acercado tú a {name}.', p0:'Con tu propia camiseta y tu código QR, la gente se acerca a TI.',
        h1:'Entérate cuando alguien se fije en ti.',
        n:[['Alguien acaba de escanear tu camiseta','Está girando un reto para ti','ahora'],['Alguien viene hacia ti','Con ganas de un reto contigo','1 min'],['Reto hecho ✓','Ha escrito tu código. +1 persona','4 min'],['Nuevo recuerdo en tu cielo','Una foto y un mensaje para ti','6 min'],['Otro escaneo','Allá vamos otra vez','9 min']],
        h2:'Todas tus historias, en un solo sitio.', p2:'Las fotos, los retos y los mensajes de cada noche, todo guardado en tu propio cielo.',
        k3:'LA MAÑANA SIGUIENTE', h3:'Despiértate con lo que pasó.', mFrom:'De STREETDARE · 12:00', mSub:'Anoche: 14 escaneos, 5 retos', mScans:'escaneos', mDares:'retos hechos', mPeople:'personas nuevas', mMsgs:'3 mensajes te esperan', m1:'¿Repetimos el viernes que viene? Me debes la revancha.', m2:'La mejor conga de mi vida 😂', m3:'Gracias por hacer genial mi primera semana en Madrid',
        h4:'Tu camiseta. Tus retos.', p4:'Elige una baraja para la noche o escribe retos que solo se te ocurrirían a ti.', p4b:'Una camiseta, todas las barajas: cambia cuando quieras.', dParty:'+ Modo Salvaje', dStreet:'para el día', dFest:'para el finde', dOwnK:'RETO TUYO', dOwn:'Consigue que baile encima de la barra.',
        tag:'AVISO DE LANZAMIENTO', h5:'Sé de los primeros cuando salgan las camisetas.', p5:'Todos los de la lista tienen el Founders’ price.', pass:'¿Sales con amigos esta noche? Prueba el Shirtless Pass', save:'Guardar mis recuerdos', again:'Ver otra vez', tap:'Toca para seguir' },
-  hu:{ k0:'MI LENNE, HA TE LENNÉL?', h0:'Ma este te mentél oda hozzá: {name}.', p0:'Saját pólóval hozzád jönnek oda az emberek.',
+  hu:{ k0:'MI LENNE, HA TE LENNÉL?', h0:'Ma este te mentél oda hozzá: {name}.', p0:'Saját pólóval és QR-kóddal HOZZÁD jönnek oda az emberek.',
        h1:'Kapj értesítést, amikor valaki felfigyel rád.',
        n:[['Valaki most szkennelte be a pólódat','Épp kihívást pörget neked','most'],['Valaki jön feléd','Kész egy kihívásra veled','1 perce'],['Kihívás teljesítve ✓','Beírta a kódodat. +1 új ismerős','4 perce'],['Új emlék az égboltodon','Egy fotó és egy üzenet neked','6 perce'],['Újabb szkennelés','Kezdődik újra','9 perce']],
        h2:'Minden sztorid egy helyen.', p2:'Minden este fotói, kihívásai és üzenetei, összegyűjtve a saját égboltodon.',

@@ -78,7 +78,7 @@ function passHtml(night: { id: string; name: string }, me: Row, board: Row[], da
       `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>`, "#ffffff") : "") +
     (done ? p("What your group did:", INK, 15, 18, 8, 700) + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${done}</table>` : "") +
     button(`https://streetdare.com/pass/?n=${night.id}`, "Open your night") +
-    p("The chat stays open. Photos disappear 7 days after they were taken, so save the ones you love.", MUTE, 13, 10, 0, 400, "center") +
+    p("The chat stays open. Pictures disappear 7 days after they were taken, so save the ones you love.", MUTE, 13, 10, 0, 400, "center") +
     box(`<p style="margin:0 0 4px;font:400 20px/1.2 'Caprasimo','Arial Black',Arial,sans-serif;color:${INK}">Next time, let strangers come to you</p>` +
       p("With your own STREETDARE shirt, people scan the QR on your back and come over for a dare. No first move needed, every night out.", INK, 14, 6, 0) +
       (listed ? p("<b>You’re already on the list ✓</b> You’ll hear first when the shirts drop, with the Founders’ price.", INK, 14, 10, 0)
@@ -90,7 +90,7 @@ function passHtml(night: { id: string; name: string }, me: Row, board: Row[], da
 const SAMPLE = () => passHtml({ id: "00000000-0000-4000-8000-000000000000", name: "Chaos Night" },
   { id: "a", name: "Luca", points: 14, dares: 6 },
   [{ id: "b", name: "Marta", points: 17, dares: 7 }, { id: "a", name: "Luca", points: 14, dares: 6 }, { id: "c", name: "Bence", points: 9, dares: 4 }],
-  [{ text: "Mind Meld: say the same word at the same time as a stranger", who: "Marta" }, { text: "Fake wedding photo with a stranger", who: "Luca, Bence" }, { text: "Compliment relay", who: "Bence" }], 13, false);
+  [{ text: "Mind Meld: say the same word at the same time as a stranger", who: "Marta" }, { text: "Fake wedding picture with a stranger", who: "Luca, Bence" }, { text: "Compliment relay", who: "Bence" }], 13, false);
 
 async function passSummaries(sinceIso: string) {
   const { data: nights } = await sb.from("nights").select("id, name, ends_at, begun_at").not("begun_at", "is", null)
