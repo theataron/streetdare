@@ -132,4 +132,6 @@ paintStatement();
 if (!$('v-home').hidden && !REDUCE){ document.body.classList.add('hin'); setTimeout(() => document.body.classList.remove('hin'), 1600); }
 /* founder photo: always the current profile picture of Aron's account */
 fetch(SB.url + '/rest/v1/rpc/shirt_card?p_id=aron', { headers:{ apikey: SB.key } })
-  .then(r => r.ok ? r.json() : []).then(d => { const u = d[0] && d[0].photo; if (u && /^https:\/\/[a-z0-9.-]+\.supabase\.co\//.test(u)){ const i = $('founderPic'); if (i){ i.src = u; i.hidden = false; } } }).catch(() => {});
+  .then(r => r.ok ? r.json() : []).then(d => { const u = d[0] && d[0].photo; if (u && /^https:\/\/[a-z0-9.-]+\.supabase\.co\//.test(u)){ const i = $('founderPic'); if (i){ i.src = u; i.hidden = false; }
+    /* his picture in the scanned-shirt phone on the home page ("Aron's shirt"), the A stays if it fails */
+    const av = $('phAv'); if (av){ const im = new Image(); im.alt = ''; im.onload = () => { av.textContent = ''; av.appendChild(im); }; im.src = u; } } }).catch(() => {});
