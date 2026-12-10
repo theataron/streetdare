@@ -56,3 +56,7 @@ html.night #xPhotoBox .btn{color:#1b1412;background:#fbf8ef}
 /* the narrowest phones: menu, wordmark, language and Log in on one line */
 @media (max-width:360px){.top .lang .globe,.top .lang .caret{display:none}}
 @media (max-width:340px){.top{gap:3px}}
+
+/* tapping the code keys fast must not zoom the page (double-tap zoom off on the scan buttons) */
+#v-confirm,#v-confirm *,.play button,.play .btn,.play label{touch-action:manipulation}
+.dialpad button{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
