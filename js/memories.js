@@ -12,7 +12,7 @@ const MEM = {
        hello:'HELLO my name is', wore:'wore the shirt', wentUp:'came over to say hi', namePh:'+ your name', dareDone:'Dare done ✓',
        tMsg:'Leave {name} a message', tMsgS:'They’ll see it tomorrow morning', msgPh:'You were the best part of my night…',
        addPhoto:'Add pictures', changePhoto:'+ Add more', upErr:'Some pictures didn’t upload. Try again.', sending:'Sending…', launch:'The STREETDARE team can see this while we’re launching.',
-       igL:'Your Instagram', igNote:'You both get each other’s Instagram right away.', igNoteNone:'{name} wakes up to it tomorrow.', waL:'Or leave your WhatsApp',
+       igL:'Your Instagram', igNote:'Get {name}’s Instagram by giving them yours.', pillH:'Memories with {name} saved', pillS:'Say goodbye and swap Instagrams whenever you want', msgPhD:'A message {name} reads tomorrow', savedD:'Saved ✓ It reaches {name} when you say goodbye, even later tonight.', addPics:'+ Pictures', igNoteNone:'{name} wakes up to it tomorrow.', waL:'Or leave your WhatsApp',
        send:'Swap Instagrams', sendS:'and say goodbye', sendBye:'Say goodbye', sendByeS:'and send it', another:'One more dare with {name}', skip:'Skip, back to my friends',
        errContact:'That Instagram or number doesn’t look right.', errHurt:'Let’s keep it kind 🙏', errNet:'Couldn’t send it. Try again.',
        sentH:'Sent. Nice one.', sentP:'{name} gets it all tomorrow morning.', skipH:'That was a good one', skipP:'Your dare with {name} counts for their shirt.',
@@ -26,7 +26,7 @@ const MEM = {
        hello:'HOLA, me llamo', wore:'llevaba la camiseta', wentUp:'se acercó a saludar', namePh:'+ tu nombre', dareDone:'Reto hecho ✓',
        tMsg:'Déjale un mensaje a {name}', tMsgS:'Lo verá mañana por la mañana', msgPh:'Has sido lo mejor de mi noche…',
        addPhoto:'Añadir fotos', changePhoto:'+ Añadir más', upErr:'Algunas fotos no se han subido. Inténtalo otra vez.', sending:'Enviando…', launch:'El equipo de STREETDARE puede ver esto mientras lanzamos.',
-       igL:'Tu Instagram', igNote:'Los dos recibís el Instagram del otro al momento.', igNoteNone:'{name} se despierta mañana con esto.', waL:'O deja tu WhatsApp',
+       igL:'Tu Instagram', igNote:'Consigue el Instagram de {name} dándole el tuyo.', pillH:'Recuerdos con {name} guardados', pillS:'Despídete e intercambiad Instagram cuando queráis', msgPhD:'Un mensaje que {name} leerá mañana', savedD:'Guardado ✓ Le llega a {name} cuando te despidas, aunque sea más tarde.', addPics:'+ Fotos', igNoteNone:'{name} se despierta mañana con esto.', waL:'O deja tu WhatsApp',
        send:'Intercambiad Instagram', sendS:'y despídete', sendBye:'Despídete', sendByeS:'y envíalo', another:'Un reto más con {name}', skip:'Saltar, vuelvo con mis amigos',
        errContact:'Ese Instagram o número no parece correcto.', errHurt:'Mejor algo bonito 🙏', errNet:'No se pudo enviar. Inténtalo otra vez.',
        sentH:'Enviado. Bien hecho.', sentP:'{name} lo recibe todo mañana por la mañana.', skipH:'Ha estado genial', skipP:'Vuestro reto cuenta para la camiseta de {name}.',
@@ -40,7 +40,7 @@ const MEM = {
        hello:'SZIA, a nevem', wore:'viselte a pólót', wentUp:'odajött köszönni', namePh:'+ a neved', dareDone:'Kihívás teljesítve ✓',
        tMsg:'Hagyj üzenetet neki: {name}', tMsgS:'Holnap reggel látja meg', msgPh:'Te voltál az estém legjobb része…',
        addPhoto:'Fotók hozzáadása', changePhoto:'+ Még több', upErr:'Néhány fotó nem töltődött fel. Próbáld újra.', sending:'Küldés…', launch:'A STREETDARE csapata az indulás alatt ezt is láthatja.',
-       igL:'Az Instagramod', igNote:'Mindketten azonnal megkapjátok a másik Instagramját.', igNoteNone:'{name} holnap erre ébred.', waL:'Vagy add meg a WhatsAppodat',
+       igL:'Az Instagramod', igNote:'Add meg a tiédet, és megkapod {name} Instagramját.', pillH:'Elmentve: emlékek vele: {name}', pillS:'Búcsúzz el és cseréljetek Instagramot, amikor csak akarjátok', msgPhD:'Üzenet, amit {name} holnap olvas', savedD:'Elmentve ✓ Akkor kapja meg {name}, amikor elbúcsúzol, akár később is.', addPics:'+ Fotók', igNoteNone:'{name} holnap erre ébred.', waL:'Vagy add meg a WhatsAppodat',
        send:'Cseréljetek Instagramot', sendS:'és köszönj el', sendBye:'Köszönj el', sendByeS:'és küldd el', another:'Még egy kihívás vele: {name}', skip:'Kihagyom, vissza a barátaimhoz',
        errContact:'Ez az Instagram vagy szám nem tűnik jónak.', errHurt:'Legyen inkább kedves 🙏', errNet:'Nem sikerült elküldeni. Próbáld újra.',
        sentH:'Elküldve. Szép volt.', sentP:'{name} holnap reggel mindent megkap.', skipH:'Ez jó volt', skipP:'A közös kihívásotok beszámít {name} pólójába.',
@@ -184,6 +184,13 @@ function paintDone(){
   const n = tiles.filter(x => w[x[0]]).length;
   $('mcH').textContent = m('mcH'); $('mcN').textContent = m('mcN').replace('{n}', n);
   $('mcFill').style.width = (n / 4 * 100) + '%'; $('mcAdd').textContent = m('mcAdd');
+  /* the name and message are typed right here, kept with the goodbye draft (11 Dec 2026) */
+  const d = draft(), nm = $('mcName'), mg = $('mcMsg');
+  if (document.activeElement !== nm) nm.value = $('byeName').value || d.name || '';
+  if (document.activeElement !== mg) mg.value = $('byeMsgIn').value || d.msg || '';
+  nm.placeholder = m('namePh'); mg.placeholder = m('msgPhD');
+  $('mcSaved').textContent = (w.name || w.msg) ? m('savedD') : '';
+  $('mcAdd').textContent = m('addPics');
   const box = $('mcTiles'); box.textContent = '';
   tiles.forEach(([k, lab], i) => {
     const s = document.createElement('span'); s.className = 'mct' + (w[k] ? ' on' : '') + (k === 'photo' && w.photo ? ' pic' : '');
@@ -194,7 +201,18 @@ function paintDone(){
     s.appendChild(b); s.appendChild(l); box.appendChild(s);
   });
 }
-$('memCard').onclick = () => toGoodbye();
+$('mcAdd').onclick = () => toGoodbye('byeCamBtn');
+['mcName','mcMsg'].forEach(id => $(id).addEventListener('input', () => {
+  $(id === 'mcName' ? 'byeName' : 'byeMsgIn').value = $(id).value; saveDraft(); paintDone();
+}));
+/* after the first dare together: the 1-2-3 goes, and a pill keeps the goodbye one tap away */
+window.sdDidDare = () => enc().dares.length > 0;
+window.sdPaintPill = () => {
+  const p = $('memPill'); if (!p) return;
+  p.hidden = !(enc().dares.length > 0);
+  $('mpH').textContent = m('pillH'); $('mpS').textContent = m('pillS');
+};
+$('memPill').onclick = () => toGoodbye();
 
 /* previewing your own shirt: your own Instagram stands in for the wearer's */
 async function ownIgForPreview(){
@@ -431,21 +449,21 @@ const ST = {
        h2:'Every story, in one place.', p2:'The pictures, dares and messages from every night out, all collected in your own sky.',
        k3:'THE MORNING AFTER', h3:'Wake up to what happened.', mFrom:'From STREETDARE · 12:00', mSub:'Last night: 14 scans, 5 dares', mScans:'scans', mDares:'dares done', mPeople:'new people', mMsgs:'3 messages waiting for you', m1:'Same time next Friday? You owe me a rematch.', m2:'Best conga line of my life 😂', m3:'Thanks for making my first week in Madrid',
        h4:'Your shirt. Your dares.', p4:'Pick a deck for the night, or write dares only you’d come up with.', p4b:'One shirt, every deck: switch whenever you want.', dParty:'+ Wild mode', dStreet:'for daytime', dFest:'for the weekend', dOwnK:'DARE BY YOU', dOwn:'Get me to dance on top of the bar.',
-       tag:'DROP ALERT', h5:'Be first when the shirts drop.', p5:'Everyone on the list gets the Founders’ price.', pass:'Out with friends tonight? Try the Shirtless Pass', save:'Save my memories', again:'Watch again', tap:'Tap to continue' },
+       tag:'FOUNDERS’ PRICE', h5:'Be first when the shirts are ready.', p5:'Everyone on the list gets the Founders’ price.', pass:'Out with friends tonight? Try the Shirtless Pass', save:'Save my memories', again:'Watch again', tap:'Tap to continue' },
   es:{ k0:'¿Y SI FUERAS TÚ?', h0:'Esta noche te has acercado tú a {name}.', p0:'Con tu propia camiseta y tu código QR, la gente se acerca a TI.',
        h1:'Entérate cuando alguien se fije en ti.',
        n:[['Alguien acaba de escanear tu camiseta','Está girando un reto para ti','ahora'],['Alguien viene hacia ti','Con ganas de un reto contigo','1 min'],['Reto hecho ✓','Ha escrito tu código. +1 persona','4 min'],['Nuevo recuerdo en tu cielo','Una foto y un mensaje para ti','6 min'],['Otro escaneo','Allá vamos otra vez','9 min']],
        h2:'Todas tus historias, en un solo sitio.', p2:'Las fotos, los retos y los mensajes de cada noche, todo guardado en tu propio cielo.',
        k3:'LA MAÑANA SIGUIENTE', h3:'Despiértate con lo que pasó.', mFrom:'De STREETDARE · 12:00', mSub:'Anoche: 14 escaneos, 5 retos', mScans:'escaneos', mDares:'retos hechos', mPeople:'personas nuevas', mMsgs:'3 mensajes te esperan', m1:'¿Repetimos el viernes que viene? Me debes la revancha.', m2:'La mejor conga de mi vida 😂', m3:'Gracias por hacer genial mi primera semana en Madrid',
        h4:'Tu camiseta. Tus retos.', p4:'Elige una baraja para la noche o escribe retos que solo se te ocurrirían a ti.', p4b:'Una camiseta, todas las barajas: cambia cuando quieras.', dParty:'+ Modo Salvaje', dStreet:'para el día', dFest:'para el finde', dOwnK:'RETO TUYO', dOwn:'Consigue que baile encima de la barra.',
-       tag:'AVISO DE LANZAMIENTO', h5:'Sé de los primeros cuando salgan las camisetas.', p5:'Todos los de la lista tienen el Founders’ price.', pass:'¿Sales con amigos esta noche? Prueba el Shirtless Pass', save:'Guardar mis recuerdos', again:'Ver otra vez', tap:'Toca para seguir' },
+       tag:'FOUNDERS’ PRICE', h5:'Sé de los primeros cuando salgan las camisetas.', p5:'Todos los de la lista tienen el Founders’ price.', pass:'¿Sales con amigos esta noche? Prueba el Shirtless Pass', save:'Guardar mis recuerdos', again:'Ver otra vez', tap:'Toca para seguir' },
   hu:{ k0:'MI LENNE, HA TE LENNÉL?', h0:'Ma este te mentél oda hozzá: {name}.', p0:'Saját pólóval és QR-kóddal HOZZÁD jönnek oda az emberek.',
        h1:'Kapj értesítést, amikor valaki felfigyel rád.',
        n:[['Valaki most szkennelte be a pólódat','Épp kihívást pörget neked','most'],['Valaki jön feléd','Kész egy kihívásra veled','1 perce'],['Kihívás teljesítve ✓','Beírta a kódodat. +1 új ismerős','4 perce'],['Új emlék az égboltodon','Egy fotó és egy üzenet neked','6 perce'],['Újabb szkennelés','Kezdődik újra','9 perce']],
        h2:'Minden sztorid egy helyen.', p2:'Minden este fotói, kihívásai és üzenetei, összegyűjtve a saját égboltodon.',
        k3:'MÁSNAP REGGEL', h3:'Ébredj arra, ami történt.', mFrom:'A STREETDARE-től · 12:00', mSub:'Tegnap este: 14 szkennelés, 5 kihívás', mScans:'szkennelés', mDares:'kihívás', mPeople:'új ismerős', mMsgs:'3 üzenet vár rád', m1:'Jövő péntek, ugyanitt? Tartozol egy visszavágóval.', m2:'Életem legjobb kongasora 😂', m3:'Köszi, hogy szuper lett az első hetem Madridban',
        h4:'A te pólód. A te kihívásaid.', p4:'Válassz paklit az estére, vagy írj olyan kihívásokat, amik csak neked jutnának eszedbe.', p4b:'Egy póló, az összes pakli: válts, amikor csak akarsz.', dParty:'+ Vad mód', dStreet:'nappalra', dFest:'hétvégére', dOwnK:'A TE KIHÍVÁSOD', dOwn:'Érd el, hogy táncoljak a pult tetején.',
-       tag:'ÉRTESÍTŐ', h5:'Legyél az elsők között, amikor kijönnek a pólók.', p5:'Mindenki, aki fent van a listán, Founders’ price-t kap.', pass:'Ma este a barátaiddal vagy? Próbáld ki a Shirtless Passt', save:'Elmentem az emlékeimet', again:'Újra megnézem', tap:'Koppints a folytatáshoz' }
+       tag:'FOUNDERS’ PRICE', h5:'Legyél az elsők között, amikor kijönnek a pólók.', p5:'Mindenki, aki fent van a listán, Founders’ price-t kap.', pass:'Ma este a barátaiddal vagy? Próbáld ki a Shirtless Passt', save:'Elmentem az emlékeimet', again:'Újra megnézem', tap:'Koppints a folytatáshoz' }
 };
 const sx = k => { const v = (ST[LANG] || ST.en)[k]; return typeof v === 'string' ? v.replace(/\{name\}/g, who()) : v; };
 const SN = 6;
@@ -456,7 +474,7 @@ function paintStory(){
   const box = $('sNotis'); box.textContent = '';
   (sx('n') || []).forEach((n, i) => {
     const d = document.createElement('div'); d.className = 'snoti pop'; d.style.setProperty('--d', (.4 + i * .7) + 's');
-    d.innerHTML = '<span class="sicon" aria-hidden="true"><i class="sdstar"></i></span><span><b></b><small></small></span><em></em>';
+    d.innerHTML = '<span class="sicon" aria-hidden="true"><img src="/img/icon-192.png" alt=""></span><span><b></b><small></small></span><em></em>';
     d.querySelector('b').textContent = n[0]; d.querySelector('small').textContent = n[1]; d.querySelector('em').textContent = n[2];
     box.appendChild(d);
   });
@@ -489,6 +507,7 @@ $('thxSave').addEventListener('click', ev => { if (!loggedIn()){ ev.preventDefau
 document.querySelectorAll('[data-story]').forEach(b => b.addEventListener('click', () => openStory()));
 
 document.addEventListener('langchange', () => {
+  if (window.sdPaintPill) window.sdPaintPill();
   if (!$('v-accept').hidden) paintExtras();
   if (!$('v-done').hidden) paintDone();
   if (!$('v-bye').hidden) paintBye();

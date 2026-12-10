@@ -248,11 +248,30 @@ const hasLang = (q, l) => {
   return !!(v && String(v).trim());
 };
 const deckFor = () => { const d = deck().filter(q => hasLang(q, LANG)); return d.length ? d : deck(); };
+/* the card says which deck the dare is from and its number in that deck, like the Instagram dare card (11 Dec 2026) */
+function dareLabel(q){
+  if (q && q.deck === 'shirt') return { deck: '', num: '' };
+  const wild = !!(q && (q.deck === 'spicy' || DECKS.spicy.includes(q)));
+  const list = wild ? DECKS.spicy : DECKS.classic;
+  let i = q ? list.indexOf(q) : -1;
+  if (q && i < 0) i = list.findIndex(x => (q.id && x.id === q.id) || x[0] === q[0]);
+  const deckName = wild ? t('devil') : t('deckParty');
+  return { deck: deckName, num: t('dareNo') + ' ' + (i >= 0 ? String(i + 1).padStart(2, '0') : '??') };
+}
+function paintNum(){
+  const l = dareLabel(current);
+  $('dDeck').textContent = current ? l.deck : t('deckParty'); $('dNum').textContent = current ? l.num : t('dareNo') + ' ??';
+  $('shNum').textContent = [l.deck, l.num].filter(Boolean).join(' · '); $('shNum').hidden = !l.num;
+  $('accNum').textContent = l.num || 'Dare';
+}
+/* after the first dare together they know how it works: the 1-2-3 goes, the memories pill comes */
+const didDare = () => !!(window.sdDidDare && window.sdDidDare());
 function paintDare(){
   const a = isAdult(current);
   $('adultTag').hidden = !a; $('accAdult').hidden = !a;
-  /* the 3 steps stay on screen the whole time; they replaced the old "Next:" box */
-  $('howRow').hidden = false;
+  $('howRow').hidden = didDare();
+  if (window.sdPaintPill) window.sdPaintPill();
+  paintNum();
   paintBy();
 }
 /* dares the wearer wrote themselves carry their name */
@@ -281,7 +300,7 @@ function setReel(text, cls){ const r = $('reel'); r.className = 'reel'; void r.o
 function spin(){
   if (spinning) return; spinning = true;
   $('preSpin').hidden = false; $('postSpin').hidden = true; $('spinBtn').disabled = true;
-  deckReset(); setReel('? ? ?', 'q'); $('howRow').hidden = false; $('adultTag').hidden = true;
+  deckReset(); setReel('? ? ?', 'q'); $('howRow').hidden = didDare(); $('adultTag').hidden = true; $('dNum').textContent = '· · ·';
   const final = pick();
   /* other dares flick past first, so people see how deep the deck is */
   const others = deckFor().filter(q => q !== final).sort(() => Math.random() - .5);
@@ -578,12 +597,14 @@ document.addEventListener('langchange', () => {
   $('spinSub').innerHTML = (owner && owner.name) ? t('spinSub').replace('{name}', safeName) : t('spinSubAnon');
   $('how2').textContent = (owner && owner.name) ? fill('how2') : t('how2Anon');
   $('devNote').textContent = fill('devilNote');
+  $('cfTitleH').textContent = (owner && owner.name) ? fill('cfTitleN') : t('cfTitle');
+  paintNum();
   if ($('refLine') && typeof refText === 'function'){ $('refLine').textContent = refText(); $('refLine').hidden = !refText(); }
   $('accNote').textContent = fill('accNote');
   $('showBtn').textContent = (owner && owner.name) ? fill('showBtn') : t('showBtnAnon');
   $('shNote').textContent = (owner && owner.name) ? fill('shNote') : t('shNoteAnon');
   if (current && !$('v-show').hidden) paintShow();
-  $('cfSub').textContent = fill('cfSub'); $('codeDemo').hidden = !(demo || window.STAGE);
+  $('cfSub').textContent = fill('cfSub'); $('cfTitleH').textContent = (owner && owner.name) ? fill('cfTitleN') : t('cfTitle'); $('codeDemo').hidden = !(demo || window.STAGE);
   if (current && !spinning){ $('reel').textContent = txt(current); $('accText').textContent = txtIn(current, shLang); }
   paintDare();
 });
