@@ -211,3 +211,14 @@ html.night #v-home .hdares{background:#0d0d0d}
 }
 /* the narrowest phones: burger, wordmark, language and Log in still on one line */
 @media (max-width:360px){body.homev{--gut:12px}.homev .top .lang .globe,.homev .top .lang .caret{display:none}#v-home .formcard input{font-size:15px;padding:0 16px}}
+
+/* Caprasimo is back for the headings (Aron, 10 Dec: DM Sans alone felt too corporate, not fun) */
+#v-home h1.hh,#v-home h2.hh,#v-home .slide .num,#v-home .hstate .big,#v-home .dare.cta p,#v-home .formcard h3,#v-home .spec .row:first-child b{font-family:"Caprasimo","Bookman Old Style",Georgia,serif;font-weight:400;letter-spacing:-.005em}
+#v-home h1.hh{font-size:clamp(40px,4.9vw,74px);line-height:1.04}
+#v-home h2.hh{font-size:clamp(30px,3.8vw,52px);line-height:1.06}
+#v-home .slide .num{font-size:clamp(52px,5.4vw,76px);line-height:1}
+#v-home .hstate .big{font-size:clamp(36px,5.4vw,78px);line-height:1.08;max-width:17ch}
+#v-home .dare.cta p{font-size:24px;line-height:1.12}
+#v-home .formcard h3{font-size:25px;letter-spacing:0}
+#v-home .spec .row:first-child b{font-size:20px}
+@media (max-width:600px){#v-home .hhero h1.hh{font-size:clamp(31px,9.4vw,40px)}}
