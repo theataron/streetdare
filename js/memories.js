@@ -12,7 +12,7 @@ const MEM = {
        hello:'HELLO my name is', wore:'wore the shirt', wentUp:'came over to say hi', namePh:'+ your name', dareDone:'Dare done ✓',
        tMsg:'Leave {name} a message', tMsgS:'They’ll see it tomorrow morning', msgPh:'You were the best part of my night…',
        addPhoto:'Add pictures', changePhoto:'+ Add more', upErr:'Some pictures didn’t upload. Try again.', sending:'Sending…', launch:'The STREETDARE team can see this while we’re launching.',
-       igL:'Your Instagram', igNote:'Get {name}’s Instagram by giving them yours.', pillH:'Memories with {name} saved', pillS:'Say goodbye and swap Instagrams whenever you want', msgPhD:'A message {name} reads tomorrow', savedD:'Saved ✓ It reaches {name} when you say goodbye, even later tonight.', addPics:'+ Pictures', igNoteNone:'{name} wakes up to it tomorrow.', waL:'Or leave your WhatsApp',
+       igL:'Your Instagram', igNote:'Get {name}’s Instagram by giving them yours.', pillH:'Memories with {name} saved', pillS:'Say goodbye and swap Instagrams whenever you want', msgPhD:'A message {name} reads tomorrow', savedD:'Saved ✓ {name} gets it tomorrow morning, even if you lose each other.', addPics:'+ Pictures', igNoteNone:'{name} wakes up to it tomorrow.', waL:'Or leave your WhatsApp',
        send:'Swap Instagrams', sendS:'and say goodbye', sendBye:'Say goodbye', sendByeS:'and send it', another:'One more dare with {name}', skip:'Skip, back to my friends',
        errContact:'That Instagram or number doesn’t look right.', errHurt:'Let’s keep it kind 🙏', errNet:'Couldn’t send it. Try again.',
        sentH:'Sent. Nice one.', sentP:'{name} gets it all tomorrow morning.', skipH:'That was a good one', skipP:'Your dare with {name} counts for their shirt.',
@@ -26,7 +26,7 @@ const MEM = {
        hello:'HOLA, me llamo', wore:'llevaba la camiseta', wentUp:'se acercó a saludar', namePh:'+ tu nombre', dareDone:'Reto hecho ✓',
        tMsg:'Déjale un mensaje a {name}', tMsgS:'Lo verá mañana por la mañana', msgPh:'Has sido lo mejor de mi noche…',
        addPhoto:'Añadir fotos', changePhoto:'+ Añadir más', upErr:'Algunas fotos no se han subido. Inténtalo otra vez.', sending:'Enviando…', launch:'El equipo de STREETDARE puede ver esto mientras lanzamos.',
-       igL:'Tu Instagram', igNote:'Consigue el Instagram de {name} dándole el tuyo.', pillH:'Recuerdos con {name} guardados', pillS:'Despídete e intercambiad Instagram cuando queráis', msgPhD:'Un mensaje que {name} leerá mañana', savedD:'Guardado ✓ Le llega a {name} cuando te despidas, aunque sea más tarde.', addPics:'+ Fotos', igNoteNone:'{name} se despierta mañana con esto.', waL:'O deja tu WhatsApp',
+       igL:'Tu Instagram', igNote:'Consigue el Instagram de {name} dándole el tuyo.', pillH:'Recuerdos con {name} guardados', pillS:'Despídete e intercambiad Instagram cuando queráis', msgPhD:'Un mensaje que {name} leerá mañana', savedD:'Guardado ✓ {name} lo recibe mañana por la mañana, aunque os perdáis.', addPics:'+ Fotos', igNoteNone:'{name} se despierta mañana con esto.', waL:'O deja tu WhatsApp',
        send:'Intercambiad Instagram', sendS:'y despídete', sendBye:'Despídete', sendByeS:'y envíalo', another:'Un reto más con {name}', skip:'Saltar, vuelvo con mis amigos',
        errContact:'Ese Instagram o número no parece correcto.', errHurt:'Mejor algo bonito 🙏', errNet:'No se pudo enviar. Inténtalo otra vez.',
        sentH:'Enviado. Bien hecho.', sentP:'{name} lo recibe todo mañana por la mañana.', skipH:'Ha estado genial', skipP:'Vuestro reto cuenta para la camiseta de {name}.',
@@ -40,7 +40,7 @@ const MEM = {
        hello:'SZIA, a nevem', wore:'viselte a pólót', wentUp:'odajött köszönni', namePh:'+ a neved', dareDone:'Kihívás teljesítve ✓',
        tMsg:'Hagyj üzenetet neki: {name}', tMsgS:'Holnap reggel látja meg', msgPh:'Te voltál az estém legjobb része…',
        addPhoto:'Fotók hozzáadása', changePhoto:'+ Még több', upErr:'Néhány fotó nem töltődött fel. Próbáld újra.', sending:'Küldés…', launch:'A STREETDARE csapata az indulás alatt ezt is láthatja.',
-       igL:'Az Instagramod', igNote:'Add meg a tiédet, és megkapod {name} Instagramját.', pillH:'Elmentve: emlékek vele: {name}', pillS:'Búcsúzz el és cseréljetek Instagramot, amikor csak akarjátok', msgPhD:'Üzenet, amit {name} holnap olvas', savedD:'Elmentve ✓ Akkor kapja meg {name}, amikor elbúcsúzol, akár később is.', addPics:'+ Fotók', igNoteNone:'{name} holnap erre ébred.', waL:'Vagy add meg a WhatsAppodat',
+       igL:'Az Instagramod', igNote:'Add meg a tiédet, és megkapod {name} Instagramját.', pillH:'Elmentve: emlékek vele: {name}', pillS:'Búcsúzz el és cseréljetek Instagramot, amikor csak akarjátok', msgPhD:'Üzenet, amit {name} holnap olvas', savedD:'Elmentve ✓ {name} holnap reggel megkapja, akkor is, ha elveszítitek egymást.', addPics:'+ Fotók', igNoteNone:'{name} holnap erre ébred.', waL:'Vagy add meg a WhatsAppodat',
        send:'Cseréljetek Instagramot', sendS:'és köszönj el', sendBye:'Köszönj el', sendByeS:'és küldd el', another:'Még egy kihívás vele: {name}', skip:'Kihagyom, vissza a barátaimhoz',
        errContact:'Ez az Instagram vagy szám nem tűnik jónak.', errHurt:'Legyen inkább kedves 🙏', errNet:'Nem sikerült elküldeni. Próbáld újra.',
        sentH:'Elküldve. Szép volt.', sentP:'{name} holnap reggel mindent megkap.', skipH:'Ez jó volt', skipP:'A közös kihívásotok beszámít {name} pólójába.',
@@ -203,8 +203,25 @@ function paintDone(){
 }
 $('mcAdd').onclick = () => toGoodbye('byeCamBtn');
 ['mcName','mcMsg'].forEach(id => $(id).addEventListener('input', () => {
-  $(id === 'mcName' ? 'byeName' : 'byeMsgIn').value = $(id).value; saveDraft(); paintDone();
+  $(id === 'mcName' ? 'byeName' : 'byeMsgIn').value = $(id).value; saveDraft(); paintDone(); saveSoon();
 }));
+/* the name and message also go to the server as they're typed (encounter_save_draft, 11 Dec 2026),
+   so the wearer gets them even if the two lose each other before saying goodbye. Only after a
+   real, code-confirmed dare (otherwise there is no encounter and the server says 'no'). */
+let saveT = null;
+function saveSoon(){
+  if (practice()) return;
+  clearTimeout(saveT);
+  saveT = setTimeout(async () => {
+    const name = $('byeName').value.trim(), msg = $('byeMsgIn').value.trim();
+    const hurt = window.sdHurtful || (() => false);
+    if (hurt(name) || hurt(msg)) return;
+    try{
+      await fetch(SB.url + '/rest/v1/rpc/encounter_save_draft', { method:'POST', headers:{ apikey: SB.key, 'Content-Type':'application/json' },
+        body: JSON.stringify({ p_shirt: sh(), p_device: deviceId(), p_name: name || null, p_message: msg || null }) });
+    }catch(x){}
+  }, 1200);
+}
 /* after the first dare together: the 1-2-3 goes, and a pill keeps the goodbye one tap away */
 window.sdDidDare = () => enc().dares.length > 0;
 window.sdPaintPill = () => {
@@ -286,7 +303,7 @@ function paintBye(){
 }
 const hasIgOwner = () => typeof hasIg !== 'undefined' && hasIg;
 const filled = () => { const w = wallState(); return (w.name ? 1 : 0) + (w.msg ? 1 : 0) + (bye.list.length ? 1 : 0) + ($('byeIg').value.trim() || $('byeWa').value.trim() ? 1 : 0); };
-['byeName','byeMsgIn','byeWa'].forEach(id => $(id).addEventListener('input', () => { saveDraft(); paintBye(); }));
+['byeName','byeMsgIn','byeWa'].forEach(id => $(id).addEventListener('input', () => { saveDraft(); paintBye(); if (id !== 'byeWa') saveSoon(); }));
 $('byeIg').oninput = () => { const v = $('byeIg').value, c = v.replace(/^@+/, '').replace(/\s/g, ''); if (c !== v) $('byeIg').value = c; saveDraft(); paintBye(); };
 $('byePhotoIn').onchange = async ev => {
   const files = [...(ev.target.files || [])]; ev.target.value = '';
