@@ -26,7 +26,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="STREETDARE">
 <link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/shirt-back-cut.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="css/style.css?v=20261209c">
+<link rel="stylesheet" href="css/home.css?v=20261210a">
 <script src="/js/night.js"></script>
 <script src="/js/zoom.js?v=20261209b"></script>
 <script type="application/ld+json">
@@ -56,106 +58,121 @@
   </nav>
 
   <main>
-    <!-- ===== HOME ===== -->
+    <!-- ===== HOME (redesigned 10 Dec 2026; styles in css/home.css) ===== -->
     <section id="v-home" hidden style="padding:0">
-      <div class="hero">
-        <div class="kicker" data-i18n="hKicker">Coming soon · Madrid & Budapest</div>
-        <h1 class="display herowm" aria-label="STREETDARE"><i class="sdwm" aria-hidden="true"></i></h1>
-        <p class="lede" data-i18n="hLede">The shirt that <b>makes the first step</b>.</p>
-        <p class="hsub" data-i18n="hSub">Want to meet new people but don’t know how to start? <b>STREETDARE is a tee with a QR on the back</b>: someone scans it, gets a dare, and you do it together, so <b>breaking the ice feels easy</b>.</p>
-        <div class="heroart" aria-hidden="true"><svg viewBox="0 0 300 140" class="a-shirt">
-          <path class="tee" d="M70 30L95 18Q110 28 125 18L150 30 170 55 152 66 146 58V128H74V58L68 66 50 55Z"/>
-          <g class="qr"><rect x="92" y="62" width="36" height="36" rx="2" class="qbg"/>
-            <path d="M95 65h9v9h-9zM116 65h9v9h-9zM95 86h9v9h-9z" class="qd"/>
-            <path d="M107 66h3v3h-3zM107 72h6v3h-6zM98 77h3v6h-3zM104 78h6v3h-6zM113 77h3v3h-3zM119 78h6v3h-6zM110 84h3v6h-3zM116 86h3v3h-3zM122 85h3v9h-3zM107 91h3v4h-3zM116 92h4v3h-4z" class="qd"/></g>
-          <rect class="beam" x="88" y="60" width="44" height="3" rx="1.5"/>
-          <g class="phone"><rect x="205" y="34" width="56" height="98" rx="10"/><rect x="211" y="46" width="44" height="74" rx="4" class="scr"/>
-            <path class="pstar" d="M233 66l3.6 7.3 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2z"/>
-            <rect class="pl" x="218" y="96" width="30" height="4" rx="2"/><rect class="pl" x="222" y="104" width="22" height="4" rx="2"/></g>
-        </svg></div>
-        <p class="ctaq" data-i18n="ctaQ">Want your own shirt and dares?</p>
-        <div class="stack">
-          <a class="btn red" href="#join" data-i18n="ctaList">Join the waitlist →</a>
-          <a class="btn red" href="p/?s=demo" data-i18n="ctaTry">Try a dare now</a>
-        </div>
-      </div>
-
-      <section>
-        <h2 class="display" data-i18n="howH">How STREETDARE works</h2>
-        <div class="steps">
-          <div class="step"><h3 data-i18n="s1h">Wear the shirt</h3><p data-i18n="s1p">There’s a big QR code on the back, letting everyone know you’re friendly and down to meet new people.</p></div>
-          <div class="step"><h3 data-i18n="s2h">Someone scans you</h3><p data-i18n="s2p">It shows them your profile (name and picture), and they can spin for a random dare.</p></div>
-          <div class="step"><h3 data-i18n="s3h">You do it together</h3><p data-i18n="s3p">You knock out the dare right there, laugh about it, and suddenly you’ve made a new friend.</p></div>
+      <section class="hs hhero" style="padding-top:16px" aria-labelledby="heroH">
+        <div class="hw">
+          <div class="htext">
+            <p class="hl hkick fu" data-i18n="hKick2">Madrid &amp; Budapest · Founders’ edition</p>
+            <h1 class="hh fu d1" id="heroH" data-i18n="hH1">The shirt that makes the <em>first step.</em></h1>
+            <p class="hlead fu d2" data-i18n="hSub">Want to meet new people but don’t know how to start? <b>STREETDARE is a tee with a QR on the back</b>: someone scans it, gets a dare, and you do it together, so <b>breaking the ice feels easy</b>.</p>
+            <p class="hfact fu d3" data-i18n="hFact"><b>First 100</b> on the waitlist get the Founders’ price</p>
+            <div class="hacts fu d4">
+              <a class="hb red" href="#join"><span data-i18n="hJoin">Join the waitlist</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+              <a class="hb" href="p/?s=demo" data-i18n="mTry">Try a dare</a>
+            </div>
+            <a class="hscan fu d5" href="p/?s=demo"><img src="img/qr-demo.png" alt="" width="496" height="496"><span><b data-i18n="hLap">On a laptop?</b><span data-i18n="hLapP">Scan it with your phone and try a dare.</span></span></a>
+          </div>
+          <div class="hart">
+            <i class="corner tl" aria-hidden="true"></i><i class="corner tr" aria-hidden="true"></i><i class="corner bl" aria-hidden="true"></i>
+            <div class="shirt"><img src="img/shirt-back-cut.webp" alt="" data-i18n-alt="hShirtAlt" width="820" height="763" fetchpriority="high"></div>
+          </div>
         </div>
       </section>
 
-      <section>
-        <h2 class="display" data-i18n="forH">Made for moments like:</h2>
-        <div class="tiles">
-          <div class="tile"><em>🪩</em><b data-i18n="f1h">Nights out</b><span data-i18n="f1p">Clubs, bars and house parties where nobody wants to be the first to say hi.</span></div>
-          <div class="tile"><em>🌍</em><b data-i18n="f2h">Out in the daytime</b><span data-i18n="f2p">Parks, cafés, terraces and campus: anywhere a smile could turn into a conversation.</span></div>
-          <div class="tile"><em>🧭</em><b data-i18n="f3h">New in town</b><span data-i18n="f3p">Erasmus students, expats and anyone looking to build a circle in a new city.</span></div>
-          <div class="tile"><em>🎪</em><b data-i18n="f4h">Festivals</b><span data-i18n="f4p">Bolder, more unusual dares, because people at a festival are far more open to this kind of adventure.</span></div>
-          <div class="tile"><em>🎒</em><b data-i18n="f5h">Group trips</b><span data-i18n="f5p">Group travel, a bachelor party or a bachelorette party: squad packs with a shared scoreboard.</span></div>
+      <section class="hs" id="how" aria-labelledby="howH2">
+        <div class="hw">
+          <div class="hhead">
+            <div><p class="hl" data-i18n="howK">How it works</p><h2 class="hh" id="howH2" data-i18n="howH2">Three steps from stranger to friend</h2></div>
+            <p class="hlead" data-i18n="howLead">You wear it, someone curious scans it, and the shirt hands you both something to do.</p>
+          </div>
+          <div class="slides">
+            <article class="slide s1"><span class="num">01</span><h3 data-i18n="s1h">Wear the shirt</h3><p data-i18n="s1p">There’s a big QR code on the back, letting everyone know you’re friendly and down to meet new people.</p><figure><img src="img/shirt-back-cut.webp" alt="" width="820" height="763" loading="lazy"></figure></article>
+            <article class="slide s2"><span class="num">02</span><h3 data-i18n="s2h">Someone scans you</h3><p data-i18n="s2p">It shows them your profile (name and picture), and they can spin for a random dare.</p>
+              <figure><div class="phone" aria-hidden="true"><small data-i18n="phScanned">You just scanned</small><span class="av">A</span><span class="nm" data-i18n="phShirt">Aron’s shirt</span><div class="card"><i><span data-i18n="dareNo">Dare No.</span> 01</i><span data-i18n="d1">Swap an item of clothing with each other and take a picture</span></div><span class="pb" data-i18n="phShow">I’m in, show Aron</span><span class="pg" data-i18n="phAgain">Spin again</span></div></figure></article>
+            <article class="slide s3"><span class="num">03</span><h3 data-i18n="s3h">You do it together</h3><p data-i18n="s3p">You knock out the dare right there, laugh about it, and suddenly you’ve made a new friend.</p><figure><img src="img/aron-crew.jpg" alt="" data-i18n-alt="crewAlt" width="1400" height="801" loading="lazy"></figure></article>
+          </div>
+        </div>
+      </section>
+      <div class="hq qrline" aria-hidden="true"></div>
+
+      <section class="hs hdares" aria-labelledby="daresH">
+        <span class="qrbg" aria-hidden="true"></span>
+        <div class="hw">
+          <div class="hhead">
+            <div><p class="hl" data-i18n="daresK">From the Party Deck</p><h2 class="hh" id="daresH" data-i18n="daresH">A few of the dares in the deck</h2></div>
+            <p class="hlead" data-i18n="daresP">Every scan spins one. If it’s not for you, either of you can say no and spin again.</p>
+          </div>
+          <div class="dares" id="chips">
+            <article class="dare"><div class="dtop"><span data-i18n="deckParty">Party Deck</span><span><span data-i18n="dareNo">Dare No.</span> 01</span></div><p data-i18n="d1">Swap an item of clothing with each other and take a picture</p><div class="dfoot"><span data-i18n="dareFoot">A dare for the two of you</span><i class="mini" aria-hidden="true"></i></div></article>
+            <article class="dare"><div class="dtop"><span data-i18n="deckParty">Party Deck</span><span><span data-i18n="dareNo">Dare No.</span> 02</span></div><p data-i18n="d2">Find someone from a country neither of you has been to and take a picture with them</p><div class="dfoot"><span data-i18n="dareFoot">A dare for the two of you</span><i class="mini" aria-hidden="true"></i></div></article>
+            <article class="dare"><div class="dtop"><span data-i18n="deckParty">Party Deck</span><span><span data-i18n="dareNo">Dare No.</span> 04</span></div><p data-i18n="d4">Be each other’s wingman: each of you introduces the other to someone new within 5 minutes</p><div class="dfoot"><span data-i18n="dareFoot">A dare for the two of you</span><i class="mini" aria-hidden="true"></i></div></article>
+            <a class="dare cta" href="p/?s=demo"><div class="dtop"><span data-i18n="ctaCardK">Your turn</span></div><p data-i18n="ctaCardP">Spin one now and see what a scan looks like.</p><span class="go"><span data-i18n="mTry">Try a dare</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></a>
+          </div>
         </div>
       </section>
 
-      <section>
-        <h2 class="display" data-i18n="questsH">Dares like:</h2>
-        <p class="sub" data-i18n="questsP">A few of the dares waiting in the deck.</p>
-        <div class="chips" id="chips"></div>
-        <a class="btn red" href="p/?s=demo" data-i18n="ctaTry" style="margin-top:18px">Try a dare now</a>
-      </section>
-
-      <section>
-        <h2 class="display" data-i18n="getH">What you get besides the shirt</h2>
-        <div class="gets">
-          <div><b data-i18n="g1h">Your own personal QR code</b><span data-i18n="g1p">People who scan you come over to do a dare with you.</span></div>
-          <div><b data-i18n="g2h">You get to add your own dares</b><span data-i18n="g2p">Choose the pack you want to use, and switch packs whenever you want.</span></div>
-          <div><b data-i18n="g3h">Track the results of the night</b><span data-i18n="g3p">See how many people scanned your back and which dares you completed together.</span></div>
-          <div><b data-i18n="g4h">Founders’ price</b><span data-i18n="g4p">Join the waitlist now and you’ll get the Founders’ price on the first shirts.</span></div>
-        </div>
-        <a class="more" href="#club" data-i18n="seePlan">See everything that’s coming →</a>
-      </section>
-
-      <section>
-        <h2 class="display" data-i18n="faqH">Questions</h2>
-        <div class="faq">
-          <details><summary data-i18n="q1">Do people need an app to scan me?</summary><p data-i18n="a1">No. Just their phone camera. No app, no login.</p></details>
-          <details><summary data-i18n="q2">What if nobody scans me?</summary><p data-i18n="a2">The back of the shirt says what it’s for, so curious people come to you. (Or you can always ask someone to scan it - that’s already the opener.)</p></details>
-          <details><summary data-i18n="q3">Are the dares safe?</summary><p data-i18n="a3">Dares are done together, never at someone’s expense, and anyone can say no or spin again. Wild mode is optional, and 18+ dares are marked.</p></details>
-          <details><summary data-i18n="q4">Can I play without the shirt?</summary><p data-i18n="a4">Yes. With the Shirtless Pass you and your friends play from your phones for 24 hours. It’s live now: message Aron from the shop and he’ll set your group up.</p></details>
-          <details><summary data-i18n="q5">How much will it cost, and when?</summary><p data-i18n="a5">The game and some of the features are still being tested. What we do know: we want to bring our members quality products, and we’ll keep adding new dares, decks and features you’ll be able to use with the shirt you ordered. Don’t forget to join the community below, so you hear about new things first and get your STREETDARE shirt at the Founders’ price.</p></details>
-          <details><summary data-i18n="q6">Is every shirt the same?</summary><p data-i18n="a6">No. Every shirt is made to order and printed one at a time with your own QR code. You choose which dares people get when they scan you, including ones you write yourself.</p></details>
+      <section class="hs hstate" aria-labelledby="stmtP">
+        <div class="hw">
+          <p class="big" id="stmtP" data-i18n="stmt">We didn’t know each other at 23:00. By 01:00 we had a secret handshake.</p>
+          <p class="hlead" data-i18n="stmtSub">Nobody wants to be the first to say hi. The shirt says it for you, so the only thing left is the fun part.</p>
         </div>
       </section>
 
-      <section id="join">
-        <div class="wlbox">
-          <p class="ctaq light-q" data-i18n="ctaQ">Want your own shirt and dares?</p>
-          <h2 class="display" data-i18n="listH">Join the STREETDARE Community</h2>
-          <p class="sub" data-i18n="listP">Our first made-to-order shirts are almost ready. Leave your email so that you <b>hear about it first</b>, including the <b>Founders’ price</b> for being here early.</p>
-          <div class="coupon"><span class="sc" aria-hidden="true">✂</span><b data-i18n="coupon">Founders’ price</b><small data-i18n="couponS">for everyone on the waitlist</small></div>
-          <form class="wl" data-source="home" novalidate>
-            <input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" maxlength="120" aria-label="Email">
-            <p class="wlerr" hidden></p>
-            <button class="btn red" type="submit"></button>
-          </form>
-          <p class="demo" hidden></p>
-        </div>
-        <div class="darebox">
-          <h2 class="display" data-i18n="dareH">Got a better dare?</h2>
-          <p class="sub" data-i18n="dareP">Write one you’d love to see strangers do. The best ones go into the real decks.</p>
-          <form class="dareform">
-            <textarea rows="2" maxlength="170" required data-i18n-ph="darePh"></textarea>
-            <input type="text" maxlength="31" autocapitalize="off" autocorrect="off" autocomplete="off" data-i18n-ph="igPh">
-            <button class="btn red" type="submit" data-i18n="dareSend">Add it to the deck</button>
-            <p class="daremsg" hidden></p>
-          </form>
+      <section class="hs" aria-labelledby="getH2">
+        <div class="hw spec-grid">
+          <div>
+            <p class="hl" data-i18n="getK">What you get</p>
+            <h2 class="hh" id="getH2" data-i18n="getH2">One shirt, made for you, that keeps getting better</h2>
+            <div class="places"><span data-i18n="pl1">Clubs</span><span data-i18n="pl2">Bars</span><span data-i18n="pl3">Terraces</span><span data-i18n="pl4">Campus</span><span data-i18n="pl5">Festivals</span><span data-i18n="pl6">Erasmus</span><span data-i18n="pl7">Group trips</span></div>
+            <div class="pair"><img class="front" src="img/shirt-front-cut.webp" alt="" data-i18n-alt="frontAlt" width="580" height="544" loading="lazy"><img class="back" src="img/shirt-back-cut.webp" alt="" data-i18n-alt="hShirtAlt" width="820" height="763" loading="lazy"></div>
+          </div>
+          <div class="spec">
+            <div class="row"><span class="k" data-i18n="spItem">Item</span><b data-i18n="spItemV">STREETDARE shirt, Founders’ ed.</b></div>
+            <div class="row"><span class="k" data-i18n="spFunc">Function</span><span class="v"><strong data-i18n="spFuncH">Takes the first step</strong><span data-i18n="spFuncP">Your own QR code, linked to your profile. Nobody else has it.</span></span></div>
+            <div class="row"><span class="k" data-i18n="spCont">Contents</span><span class="v"><strong data-i18n="spContH">The Party Deck, plus Wild mode</strong><span data-i18n="spContP">Add your own dares and pick which ones people get when they scan you.</span></span></div>
+            <div class="row"><span class="k" data-i18n="spMem">Memory</span><span class="v"><strong data-i18n="spMemH">Every night, saved</strong><span data-i18n="spMemP">See who scanned you, which dares you did, and the pictures you took.</span></span></div>
+            <div class="row"><span class="k" data-i18n="spMade">Made</span><span class="v"><strong data-i18n="spMadeH">To order, one at a time</strong><span data-i18n="spMadeP">Printed just for you. New decks and features keep coming for the same shirt.</span></span></div>
+          </div>
         </div>
       </section>
 
-      <nav class="footlinks"><a href="#shop" data-i18n="mShop">Shop</a><a href="#about" data-i18n="mAbout">What is STREETDARE?</a><a href="#wall" data-i18n="mWall">The Wall</a><a href="#club" data-i18n="fComing">What’s coming</a></nav>
+      <section class="hs hjoin" id="join" aria-labelledby="joinH">
+        <span class="qrbg" aria-hidden="true"></span>
+        <div class="hw">
+          <div>
+            <p class="hl" data-i18n="joinK">The waitlist</p>
+            <h2 class="hh" id="joinH" data-i18n="joinH">Be one of the first 100</h2>
+            <p class="hlead" data-i18n="joinP">Our first made-to-order shirts are almost ready. The first 100 people on the waitlist get the Founders’ price and early access.</p>
+          </div>
+          <div class="formcard">
+            <i class="corner tl" aria-hidden="true"></i>
+            <h3 data-i18n="hJoin">Join the waitlist</h3>
+            <form class="wl" data-source="home" data-send="hJoin" novalidate>
+              <input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" maxlength="120" aria-label="Email">
+              <p class="wlerr" hidden></p>
+              <button class="btn red" type="submit"></button>
+            </form>
+            <p class="demo" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="hs" aria-labelledby="faqH2">
+        <div class="hw">
+          <h2 class="hh" id="faqH2" data-i18n="faqH2">Questions people ask</h2>
+          <div class="hfaq">
+            <div><h3 data-i18n="q1">Do people need an app to scan me?</h3><p data-i18n="a1">No. Just their phone camera. No app, no login.</p></div>
+            <div><h3 data-i18n="q2">What if nobody scans me?</h3><p data-i18n="a2">The back of the shirt says what it’s for, so curious people come to you. (Or you can always ask someone to scan it - that’s already the opener.)</p></div>
+            <div><h3 data-i18n="q3">Are the dares safe?</h3><p data-i18n="a3">Dares are done together, never at someone’s expense, and anyone can say no or spin again. Wild mode is optional, and 18+ dares are marked.</p></div>
+            <div><h3 data-i18n="q4">Can I play without the shirt?</h3><p data-i18n="a4">Yes. With the Shirtless Pass you and your friends play from your phones for 24 hours. It’s live now: message Aron from the shop and he’ll set your group up.</p><a class="hb" href="pass/"><span data-i18n="passBtn">See the Shirtless Pass</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
+            <div><h3 data-i18n="q5">How much will it cost, and when?</h3><p data-i18n="a5">The game and some of the features are still being tested. What we do know: we want to bring our members quality products, and we’ll keep adding new dares, decks and features you’ll be able to use with the shirt you ordered. Don’t forget to join the community below, so you hear about new things first and get your STREETDARE shirt at the Founders’ price.</p></div>
+            <div><h3 data-i18n="q6">Is every shirt the same?</h3><p data-i18n="a6">No. Every shirt is made to order and printed one at a time with your own QR code. You choose which dares people get when they scan you, including ones you write yourself.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="footlinks"><a href="#shop" data-i18n="mShop">Shop</a><a href="#about" data-i18n="mAbout">What is STREETDARE?</a><a href="#wall" data-i18n="mWall">The Wall</a><a href="#club" data-i18n="fComing">What’s coming</a><a href="#wall" data-i18n="dareH">Got a better dare?</a></nav>
     </section>
 
     <!-- ===== WALL ===== -->
@@ -170,6 +187,16 @@
       </form>
       <div class="wallbg"><div class="msgs" id="msgs"></div></div>
       <p class="smallnote" id="wallDemo" hidden data-i18n="wallDemo">Demo mode - messages are only saved on this phone for now.</p>
+      <div class="darebox" style="margin-top:34px">
+        <h2 class="display" data-i18n="dareH">Got a better dare?</h2>
+        <p class="sub" data-i18n="dareP">Write one you’d love to see strangers do. The best ones go into the real decks.</p>
+        <form class="dareform">
+          <textarea rows="2" maxlength="170" required data-i18n-ph="darePh"></textarea>
+          <input type="text" maxlength="31" autocapitalize="off" autocorrect="off" autocomplete="off" data-i18n-ph="igPh">
+          <button class="btn red" type="submit" data-i18n="dareSend">Add it to the deck</button>
+          <p class="daremsg" hidden></p>
+        </form>
+      </div>
     </section>
 
     <!-- ===== ABOUT ===== -->

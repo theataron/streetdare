@@ -3,6 +3,8 @@ const VIEWS = ['home','wall','about','club','shop'];
 function show(v){
   if (!VIEWS.includes(v)) v = 'home';
   VIEWS.forEach(n => $('v-'+n).hidden = n !== v);
+  /* the redesigned home page has its own wide layout (css/home.css); the other views keep theirs */
+  document.body.classList.toggle('homev', v === 'home');
   if (window.sdMenu) window.sdMenu.close(); else $('menu').hidden = true;
   if (v === 'wall') loadWall();
   window.scrollTo(0,0);
@@ -25,13 +27,44 @@ document.querySelectorAll('#v-shop [data-art]').forEach(box => {
   box.replaceWith(c);
 });
 
-function chips(){
-  const pickText = q => LANG === 'hu' ? (q[3] || q[0]) : LANG === 'es' ? q[1] : q[0];
-  /* The examples on the home page are hand-picked rather than just the first five in the
-     deck, so the showcase can change without reordering the deck itself. */
-  const SHOWCASE = [0, 1, 2, 3, 5];
-  const picked = SHOWCASE.map(i => QUESTS.classic[i]).filter(Boolean);
-  $('chips').innerHTML = picked.map(q => '<span class="chip">'+pickText(q)+'</span>').join('');
+/* ----- home page: the statement turns to ink word by word as it passes (10 Dec 2026) ----- */
+const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+let stmtWords = [];
+function splitStatement(){
+  const p = $('stmtP'); if (!p) return;
+  const words = p.textContent.split(/\s+/).filter(Boolean);
+  p.textContent = '';
+  words.forEach((w, i) => {
+    const s = document.createElement('span'); s.className = 'w' + (/\d\d:\d\d/.test(w) ? ' hot' : ''); s.textContent = w;
+    p.appendChild(s); if (i < words.length - 1) p.appendChild(document.createTextNode(' '));
+  });
+  stmtWords = [...p.querySelectorAll('.w')];
+  paintStatement();
+}
+function paintStatement(){
+  const p = $('stmtP'); if (!p || $('v-home').hidden) return;
+  if (REDUCE){ stmtWords.forEach(w => w.classList.add('on')); return; }
+  const r = p.getBoundingClientRect(), mid = innerHeight * .62;
+  const k = Math.min(1, Math.max(0, (mid - r.top) / (r.height + innerHeight * .15)));
+  const n = Math.round(k * stmtWords.length);
+  stmtWords.forEach((w, i) => w.classList.toggle('on', i < n));
+}
+let stmtTick = false;
+addEventListener('scroll', () => { if (stmtTick) return; stmtTick = true; requestAnimationFrame(() => { stmtTick = false; paintStatement(); }); }, { passive:true });
+addEventListener('resize', paintStatement);
+
+/* ----- home page: Spain / Hungary shortcuts under the waitlist's country box ----- */
+function countryChips(){
+  const form = document.querySelector('#join form.wl'); if (!form) return;
+  const sel = form.querySelector('.wlc select'); if (!sel || form.querySelector('.hchips')) return;
+  const box = document.createElement('div'); box.className = 'hchips';
+  [['ES','chipES'],['HU','chipHU']].forEach(([code, key]) => {
+    if (![...sel.options].some(o => o.value === code)) return;
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.i18n = key; b.textContent = t(key);
+    b.onclick = () => { sel.value = code; sel.dispatchEvent(new Event('change', { bubbles:true })); if (sel._sdCombo) sel._sdCombo.sync(); };
+    box.appendChild(b);
+  });
+  if (box.children.length) sel.closest('.sdcc').after(box);
 }
 
 /* ----- wall ----- */
@@ -86,13 +119,17 @@ $('wallForm').addEventListener('submit', async e => {
   b.disabled = false; b.textContent = t('wallSend');
 });
 
-document.addEventListener('langchange', () => { chips(); paintWall(); });
+document.addEventListener('langchange', () => { splitStatement(); paintWall(); });
 initLang(T);
 initWaitlist();
+countryChips();
 initDareForms();
 { const h = location.hash.slice(1);
   if (h && !VIEWS.includes(h) && $(h)){ show('home'); setTimeout(() => $(h).scrollIntoView(), 50); } else show(h); }
 consentInit();
+paintStatement();
+/* the hero comes in once, on the first load only */
+if (!$('v-home').hidden && !REDUCE){ document.body.classList.add('hin'); setTimeout(() => document.body.classList.remove('hin'), 1600); }
 /* founder photo: always the current profile picture of Aron's account */
 fetch(SB.url + '/rest/v1/rpc/shirt_card?p_id=aron', { headers:{ apikey: SB.key } })
   .then(r => r.ok ? r.json() : []).then(d => { const u = d[0] && d[0].photo; if (u && /^https:\/\/[a-z0-9.-]+\.supabase\.co\//.test(u)){ const i = $('founderPic'); if (i){ i.src = u; i.hidden = false; } } }).catch(() => {});
