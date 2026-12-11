@@ -61,7 +61,8 @@ type Row = { id: string; name: string; points: number; dares: number };
 function passHtml(night: { id: string; name: string }, me: Row, board: Row[], dares: { text: string; who: string }[], groupDares: number, listed: boolean) {
   const winner = board[0], iWon = !!winner && winner.id === me.id && winner.points > 0;
   const first = (n: string) => esc((n || "").trim().split(/\s+/)[0] || "Someone");
-  const title = !winner || winner.points === 0 ? "Your 24 hours are over" : iWon ? `You won the night, ${first(me.name)} 🏆` : `${first(winner.name)} won the night 🏆`;
+  const none = !winner || winner.points === 0;
+  const title = none ? "Your 24 hours are over" : iWon ? `You won the night, ${first(me.name)}` : `${first(winner.name)} won the night`;
   const medal = (i: number) => ["🥇", "🥈", "🥉"][i] ?? `${i + 1}.`;
   const rows = board.slice(0, 6).map((r, i) =>
     `<tr><td style="padding:9px 4px;border-top:${i ? "1px solid #eadfd4" : "0"};font:700 15px Arial,sans-serif;color:${INK};width:34px">${medal(i)}</td>` +
@@ -71,7 +72,7 @@ function passHtml(night: { id: string; name: string }, me: Row, board: Row[], da
     `<tr><td valign="top" style="width:30px;padding:2px 0 10px"><img src="https://streetdare.com/img/email-star.png" width="18" height="18" alt="★" style="display:block"></td>` +
     `<td style="padding:0 0 10px;font:15px/1.45 Arial,sans-serif;color:${INK}">${esc(d.text)} <span style="color:${MUTE}">· ${esc(d.who)}</span></td></tr>`).join("");
   const card = kicker("Shirtless Pass · " + esc(night.name)) + h1(title) +
-    p("Your group’s 24 hours of dares are over. Here’s how it went.", MUTE, 15) +
+    p(none ? "Here’s how it went." : "Your group’s 24 hours of dares are over. Here’s how it went.", MUTE, 15) +
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 10px"><tr>` +
     tile(me.points, "your points", "red") + tile(me.dares, me.dares === 1 ? "dare you did" : "dares you did", "yellow") + tile(groupDares, groupDares === 1 ? "dare by the whole group" : "dares by the whole group", "blue") + `</tr></table>` +
     (rows ? box(`<p style="margin:0 0 4px;font:700 12px/1 Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#e20000">Final scores</p>` +
@@ -80,11 +81,11 @@ function passHtml(night: { id: string; name: string }, me: Row, board: Row[], da
     button(`https://streetdare.com/pass/?n=${night.id}`, "Open your night") +
     p("The chat stays open. Pictures disappear 7 days after they were taken, so save the ones you love.", MUTE, 13, 10, 0, 400, "center") +
     box(`<p style="margin:0 0 4px;font:400 20px/1.2 'Caprasimo','Arial Black',Arial,sans-serif;color:${INK}">Next time, let strangers come to you</p>` +
-      p("With your own STREETDARE shirt, people scan the QR on your back and come over for a dare. No first move needed, every night out.", INK, 14, 6, 0) +
-      (listed ? p("<b>You’re already on the list ✓</b> You’ll hear first when the shirts drop, with the Founders’ price.", INK, 14, 10, 0)
-        : p("The first shirts are being made. Join the list and you’ll get the <b>Founders’ price</b>.", INK, 14, 10, 0) +
-          button("https://streetdare.com/?home=1#join", "Join the list")), YEL) + sign();
-  const subject = !winner || winner.points === 0 ? `${night.name}: your 24 hours are over` : iWon ? `You won ${night.name} 🏆` : `${first(winner.name)} won ${night.name} 🏆`;
+      p("With your own STREETDARE shirt, people scan the QR on your back and come over for a dare. The shirt makes the first step for you, every night out.", INK, 14, 6, 0) +
+      (listed ? p("<b>You’re already on the waitlist ✓</b> You’ll hear first when the shirts drop, with the Founders’ price.", INK, 14, 10, 0)
+        : p("The first shirts are being made. Join the waitlist and you’ll get the <b>Founders’ price</b>.", INK, 14, 10, 0) +
+          button("https://streetdare.com/?home=1#join", "Join the waitlist")), YEL) + sign();
+  const subject = !winner || winner.points === 0 ? `${night.name}: your 24 hours are over` : iWon ? `You won ${night.name}` : `${first(winner.name)} won ${night.name}`;
   return { subject, html: page(card, "You’re getting this because you played a STREETDARE Shirtless Pass. Questions? Just reply.", `${me.points} points, ${me.dares} dares.`) };
 }
 const SAMPLE = () => passHtml({ id: "00000000-0000-4000-8000-000000000000", name: "Chaos Night" },
