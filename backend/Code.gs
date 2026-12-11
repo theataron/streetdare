@@ -106,7 +106,7 @@ const MAIL = {
 };
 /* every email ends with a one-step way out */
 const UNSUB = {
-  en: 'Don\'t want these emails any more? Just reply "unsubscribe" and we\'ll take you off the list.',
+  en: 'Don\'t want these emails anymore? Just reply "unsubscribe" and we\'ll take you off the list.',
   es: '¿No quieres recibir más emails? Responde «baja» y te quitamos de la lista.',
   hu: 'Nem szeretnél több e-mailt? Válaszolj erre a levélre azzal, hogy „leiratkozom”, és levesszük a listáról.'
 };

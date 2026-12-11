@@ -80,7 +80,7 @@ const T = {
     "day": " d ago",
     "abKicker": "What is STREETDARE?",
     "abTitle": "STREETDARE helps you break the ice with strangers",
-    "abVision": "A shirt with a QR on the back. <b>Someone scans it, you do a dare together</b>, and you’re not strangers any more.",
+    "abVision": "A shirt with a QR on the back. <b>Someone scans it, you do a dare together</b>, and you’re not strangers anymore.",
     "abMissionH": "Why STREETDARE exists",
     "abMission": "Most of us <b>want to meet new people</b>, on a night out, in a park or in a new city, but the first ten seconds are the hardest. So we give you the opener: <b>a small dare to do together</b>.",
     "abWhoH": "Who’s behind STREETDARE",
