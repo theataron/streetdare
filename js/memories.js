@@ -7,7 +7,7 @@
 const MEM = {
   en:{ photoL:'Take the picture for this dare', photoBtn:'Open camera', retake:'Take another', winL:'Who won?', you:'You', hintPhoto:'Take the picture to finish.', hintWin:'Tap who won to finish.', hintAns:'Fill this in to finish.', ansYou:'You',
        sayBye:'Say goodbye', sayByeS:'and swap Instagrams', doneSub:'You two officially know each other now. Don’t leave without saving it.',
-       mcH:'Your memories with {name}', mcN:'{n} of 4', mcAdd:'Add your part', tDare:'Dare', tPhoto:'Photo', tName:'Name', tMsgT:'Message', shirtLink:'Get my own shirt',
+       mcH:'Your memories with {name}', mcN:'{n} of 4', mcAdd:'Add your part', tDare:'Dare', tPhoto:'Picture', tName:'Name', tMsgT:'Message', shirtLink:'Get my own shirt',
        byeH:'Your memories with {name}', byeP:'Fill in the gaps. {name} wakes up to this tomorrow.',
        hello:'HELLO my name is', wore:'wore the shirt', wentUp:'came over to say hi', namePh:'+ your name', dareDone:'Dare done ✓',
        tMsg:'Leave {name} a message', tMsgS:'They’ll see it tomorrow morning', msgPh:'You were the best part of my night…',
