@@ -223,7 +223,15 @@ html.night .board li,html.night .nights li{border-color:#2f2826}
 .lboath::after{content:"";display:inline-block;width:.085em;height:.92em;margin-left:.06em;vertical-align:-.1em;background:#fff;animation:lbcaret .7s steps(1) infinite}
 .lboath.done::after{animation:none;opacity:0}
 @keyframes lbcaret{0%,49%{opacity:1}50%,100%{opacity:0}}
-.lobby.oath .lbhi,.lobby.oath .lbgroup,.lobby.oath .lbnames,.lobby.oath .lbrules,.lobby.oath .lbinvite,.lobby.oath .lbhost{display:none}
+.lobby.oath .lbhi,.lobby.oath .lbgroup,.lobby.oath .lbnames,.lobby.oath .lbrules,.lobby.oath .lbinvite,.lobby.oath .lbhost,.lobby.oath .lbqr{display:none}
+/* the group's join QR in the waiting room (11 Dec): friends scan it straight off the screen */
+.lbqr{align-self:center;display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;color:#1b1412;border:3px solid #1b1412;border-radius:22px;box-shadow:4px 4px 0 #1b1412;padding:14px 14px 12px;margin:0 0 18px;text-align:center}
+.lbqr[hidden]{display:none}
+.lbqrimg{width:min(46vw,190px);aspect-ratio:1}
+.lbqrimg svg{display:block;width:100%;height:100%}
+.lbqrt{font-weight:800;font-size:.95rem;line-height:1.2}
+.lbqrc{font:700 .8rem "DM Sans",sans-serif;letter-spacing:.14em;color:#6f625c}
+@media (max-height:700px){.lbqrimg{width:min(38vw,150px)}}
 .lobby.oath .lbbottom{margin-top:0}
 @media (prefers-reduced-motion:reduce){.lboath::after{animation:none}}
 .lbhint{font-weight:700;font-size:.92rem;text-align:center;min-height:1.3em}
@@ -531,6 +539,7 @@ html.night .badge{border-color:#211b19}
     <h1 class="lbhi" id="lbHi"></h1>
     <p class="lbgroup" id="lbGroup"></p>
     <ul class="lbnames" id="lbNames"></ul>
+    <div class="lbqr" id="lbQr" hidden><div class="lbqrimg" id="lbQrImg" role="img"></div><p class="lbqrt" id="lbQrT"></p><p class="lbqrc" id="lbQrC"></p></div>
     <ol class="lbrules"><li id="lbR1"></li><li id="lbR2"></li><li id="lbR3"></li></ol>
     <p class="lboath" id="lbOath" hidden aria-live="polite"></p>
   </div>
@@ -759,7 +768,7 @@ const T = {
     needName:'Write your name first.', needUser:'Pick a free username first.',
     waitNameH:'Hang on a sec ⏳', waitNameP:'{name} is naming the group right now. You’ll go straight in as soon as it’s done.', someone:'Someone from your group', fH:'You’re the first one here', fP:'Give your night a name. Everyone in your group will see it.', fPh:'Chaos Night', fBtn:'Right, let’s build the group', fSmall:'The 24 hours don’t start now: they start when the group takes the oath together.',
     jPLobby:'{names} {are} already in. The 24 hours start when everyone is ready.', lbHi:'Welcome to tonight’s competition!', lbGroup:'{g} · {n} in the group', lbR1:'Your 24 hours start when the group leader taps Start. Friends who arrive later can still jump in.', lbR2:'During the Shirtless Pass, every dare is done with a stranger.', lbR3:'Look after each other, body and mind. Keep away from anything illegal, and from anything that could get someone hurt.',
-    lbFree:'Free seat', lbHint0:'Everyone holds the thumb at the same time to start.', lbHintN:'{a} of {b} holding. Everyone together!', lbHintAll:'Don’t let go…', lbStarting:'Let the games begin!', lbInvite:'Invite: {code} · {l} free', lbShared:'Link copied', lbHostGo:'Start the night 🔥', lbHostSure:'Everyone in? Tap again', lbHostHint:'Tap Start when everyone’s here.', lbWaitHost:'Waiting for {name} to start the night…', leaderName:'the group leader', lobbyTag:'Waiting to start',
+    lbFree:'Free seat', lbHint0:'Everyone holds the thumb at the same time to start.', lbHintN:'{a} of {b} holding. Everyone together!', lbHintAll:'Don’t let go…', lbStarting:'Let the games begin!', lbInvite:'Invite: {code} · {l} free', lbQrT:'Friends scan this to join', lbQrL:'{l} seats left', lbQrL1:'1 seat left', lbShared:'Link copied', lbHostGo:'Start the night 🔥', lbHostSure:'Everyone in? Tap again', lbHostHint:'Tap Start when everyone’s here.', lbWaitHost:'Waiting for {name} to start the night…', leaderName:'the group leader', lobbyTag:'Waiting to start',
     jH:'Welcome to {name}', jP:'{names} {are} already in. You all have {time} left.', jPEmpty:'You all have {time} left.', jBtn:'I’m in', isOne:'is', areMany:'are', and:'and',
     badH:'That code doesn’t work 🤔', badP:'Check the code, or message Aron and he’ll sort it out.',
     blockedH:'You can’t join groups right now', blockedP:'Your account has been paused after reports from other players. If you think this is a mistake, write to us on the contact page.',
@@ -819,7 +828,7 @@ const T = {
     needName:'Escribe primero tu nombre.', needUser:'Elige primero un usuario libre.',
     waitNameH:'Un segundo ⏳', waitNameP:'{name} está poniéndole nombre al grupo ahora mismo. Entrarás en cuanto termine.', someone:'Alguien de tu grupo', fH:'Eres el primero', fP:'Ponle nombre a vuestra noche. Todo tu grupo lo verá.', fPh:'Noche Caos', fBtn:'Venga, montemos el grupo', fSmall:'Las 24 horas no empiezan ahora: empiezan cuando el grupo hace el juramento junto.',
     jPLobby:'{names} ya {are} dentro. Las 24 horas empiezan cuando todos estéis listos.', lbHi:'¡Bienvenidos a la partida de esta noche!', lbGroup:'{g} · {n} en el grupo', lbR1:'Vuestras 24 horas empiezan cuando quien lidera el grupo toca Empezar. Quien llegue más tarde puede unirse igual.', lbR2:'Durante el Shirtless Pass, cada reto se hace con un desconocido.', lbR3:'Cuidaos los unos a los otros, por dentro y por fuera. Nada ilegal, y nada que pueda acabar con alguien herido.',
-    lbFree:'Plaza libre', lbHint0:'Todos mantenéis el pulgar a la vez para empezar.', lbHintN:'{a} de {b} mantienen. ¡Todos juntos!', lbHintAll:'No sueltes…', lbStarting:'¡Que empiece la competición!', lbInvite:'Invita: {code} · {l} libres', lbShared:'Enlace copiado', lbHostGo:'Empezar la noche 🔥', lbHostSure:'¿Estáis todos? Toca otra vez', lbHostHint:'Toca Empezar cuando estéis todos.', lbWaitHost:'Esperando a que {name} empiece la noche…', leaderName:'quien lidera el grupo', lobbyTag:'Esperando para empezar',
+    lbFree:'Plaza libre', lbHint0:'Todos mantenéis el pulgar a la vez para empezar.', lbHintN:'{a} de {b} mantienen. ¡Todos juntos!', lbHintAll:'No sueltes…', lbStarting:'¡Que empiece la competición!', lbInvite:'Invita: {code} · {l} libres', lbQrT:'Tus amigos escanean esto para unirse', lbQrL:'quedan {l} plazas', lbQrL1:'queda 1 plaza', lbShared:'Enlace copiado', lbHostGo:'Empezar la noche 🔥', lbHostSure:'¿Estáis todos? Toca otra vez', lbHostHint:'Toca Empezar cuando estéis todos.', lbWaitHost:'Esperando a que {name} empiece la noche…', leaderName:'quien lidera el grupo', lobbyTag:'Esperando para empezar',
     jH:'Bienvenido a {name}', jP:'{names} ya {are} dentro. Os quedan {time}.', jPEmpty:'Os quedan {time}.', jBtn:'Me apunto', isOne:'está', areMany:'están', and:'y',
     badH:'Ese código no funciona 🤔', badP:'Revisa el código o escríbele a Aron y lo arregla.',
     blockedH:'Ahora mismo no puedes unirte a grupos', blockedP:'Tu cuenta está en pausa después de varios avisos de otros jugadores. Si crees que es un error, escríbenos desde la página de contacto.',
@@ -879,7 +888,7 @@ const T = {
     needName:'Előbb írd be a neved.', needUser:'Előbb válassz egy szabad felhasználónevet.',
     waitNameH:'Egy pillanat ⏳', waitNameP:'{name} épp elnevezi a csapatot. Amint kész, automatikusan bejutsz.', someone:'Valaki a csapatodból', fH:'Te vagy itt az első', fP:'Adj nevet az estének. Az egész csapatod látni fogja.', fPh:'Káosz Este', fBtn:'Mehet, csináljuk meg a csapatot', fSmall:'A 24 óra nem most indul: akkor kezdődik, amikor a csapat együtt leteszi az esküt.',
     jPLobby:'{names} már bent {are}. A 24 óra akkor indul, amikor mindenki kész.', lbHi:'Üdv a ma esti versenyen!', lbGroup:'{g} · {n} fő a csapatban', lbR1:'A 24 órátok akkor indul, amikor a csapat vezetője megnyomja az Indítás gombot. Aki később érkezik, az is be tud még szállni.', lbR2:'A Shirtless Pass során minden kihívást egy idegennel csináltok meg.', lbR3:'Figyeljetek egymás testi és lelki épségére, kerüljétek az illegális tevékenységeket, valamint mindenfajta sérülést.',
-    lbFree:'Szabad hely', lbHint0:'Mindenki egyszerre nyomja az ujját, és indul.', lbHintN:'{a} / {b} nyomja. Mindenki együtt!', lbHintAll:'Ne engedd el…', lbStarting:'Kezdődjék hát a verseny!', lbInvite:'Meghívó: {code} · {l} szabad', lbShared:'Link kimásolva', lbHostGo:'Indulhat az este 🔥', lbHostSure:'Mindenki itt van? Koppints újra', lbHostHint:'Nyomd meg az Indítást, ha mindenki itt van.', lbWaitHost:'Várjuk, hogy {name} elindítsa az estét…', leaderName:'a csapat vezetője', lobbyTag:'Várunk az indulásra',
+    lbFree:'Szabad hely', lbHint0:'Mindenki egyszerre nyomja az ujját, és indul.', lbHintN:'{a} / {b} nyomja. Mindenki együtt!', lbHintAll:'Ne engedd el…', lbStarting:'Kezdődjék hát a verseny!', lbInvite:'Meghívó: {code} · {l} szabad', lbQrT:'A barátaid ezt szkennelik be a csatlakozáshoz', lbQrL:'{l} szabad hely', lbQrL1:'1 szabad hely', lbShared:'Link kimásolva', lbHostGo:'Indulhat az este 🔥', lbHostSure:'Mindenki itt van? Koppints újra', lbHostHint:'Nyomd meg az Indítást, ha mindenki itt van.', lbWaitHost:'Várjuk, hogy {name} elindítsa az estét…', leaderName:'a csapat vezetője', lobbyTag:'Várunk az indulásra',
     jH:'Üdv itt: {name}', jP:'{names} már bent {are}. Még {time} van hátra.', jPEmpty:'Még {time} van hátra.', jBtn:'Benne vagyok', isOne:'van', areMany:'vannak', and:'és',
     badH:'Ez a kód nem működik 🤔', badP:'Nézd meg a kódot, vagy írj Áronnak, és elintézi.',
     blockedH:'Most nem tudsz csoporthoz csatlakozni', blockedP:'A fiókodat más játékosok jelzései után szüneteltettük. Ha szerinted ez tévedés, írj nekünk a kapcsolat oldalon.',
@@ -1311,6 +1320,16 @@ function paintLobby(){
   $('lbHint').textContent = starting ? t('lbStarting') : host ? t('lbHostHint') : t('lbWaitHost', { name: hn || t('leaderName') });
   const left = Math.max(0, free);
   $('lbInvite').hidden = !info.code || !left;
+  $('lbQr').hidden = !info.code || !left;
+  if (info.code && left){
+    if ($('lbQrImg').dataset.code !== info.code){
+      const q = qrcode(0, 'M'); q.addData(location.origin + '/pass/?c=' + info.code); q.make();
+      $('lbQrImg').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+      $('lbQrImg').dataset.code = info.code;
+    }
+    $('lbQrT').textContent = t('lbQrT'); $('lbQrImg').setAttribute('aria-label', t('lbQrT'));
+    $('lbQrC').textContent = fmtCode(info.code) + ' · ' + t(left === 1 ? 'lbQrL1' : 'lbQrL', { l: left });
+  }
   $('lbInvite').textContent = t('lbInvite', { code: info.code ? fmtCode(info.code) : '', l: left });
   $('lbHost').hidden = !host;
   $('lbHost').disabled = starting;
