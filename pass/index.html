@@ -104,6 +104,10 @@
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{border:2px solid var(--ink);border-radius:99px;background:#fff;padding:8px 14px;font:700 .95rem "DM Sans",sans-serif;cursor:pointer;color:var(--ink)}
 .chips button.on{background:var(--ink);color:var(--bg)}
+/* file inputs sit invisibly on top of their button: a hidden input lost the picture on iPhones (same fix as the scan page, 15 Dec 2026) */
+.fileover{position:relative;overflow:hidden}
+.fileover input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0;z-index:2}
+.fileover.busy{opacity:.5;pointer-events:none}
 .photopick{display:flex;align-items:center;gap:12px;background:#fff;border:2.5px dashed var(--ink);border-radius:16px;padding:12px;cursor:pointer}
 .photopick img{width:64px;height:64px;object-fit:cover;border-radius:10px}
 .photopick .ph{width:64px;height:64px;border-radius:10px;background:var(--blush);display:grid;place-items:center;font-size:1.7rem;flex:none}
@@ -436,8 +440,7 @@ html.night .badge{border-color:#211b19}
       <form id="pfForm" novalidate>
         <div class="pfpic">
           <img class="pfav" id="pfAv" alt="" hidden><div class="pfav" id="pfAvEmpty">🙂</div>
-          <div><button class="mini red" type="button" id="pfPhotoBtn"></button><small id="pfPhotoS"></small></div>
-          <input type="file" id="pfPhotoFile" accept="image/*" hidden>
+          <div><label class="mini red fileover" id="pfPhotoBtn"><span id="pfPhotoBtnT"></span><input type="file" id="pfPhotoFile" accept="image/*" aria-labelledby="pfPhotoBtnT"></label><small id="pfPhotoS"></small></div>
         </div>
         <div class="field"><label id="pfNameL" for="pfName"></label><input id="pfName" maxlength="40" autocomplete="given-name" required>
           <small id="pfNameS"></small></div>
@@ -619,8 +622,7 @@ html.night .badge{border-color:#211b19}
         <div class="replying" id="cReply" hidden><span id="cReplyTxt"></span><button class="x" type="button" id="cReplyX">✕</button></div>
         <div class="cpreview" id="cPreview" hidden><img id="cPreviewImg" alt=""><span id="cPreviewTxt"></span><button class="x" type="button" id="cPreviewX">✕</button></div>
         <div class="crow">
-          <label class="cbtn" for="cFile" aria-label="Photo">📷</label>
-          <input type="file" id="cFile" accept="image/*" hidden>
+          <label class="cbtn fileover" aria-label="Picture">📷<input type="file" id="cFile" accept="image/*" aria-label="Picture"></label>
           <textarea id="cText" rows="1" maxlength="500" autocomplete="off" autocorrect="on" autocapitalize="sentences" enterkeyhint="send" name="sd-msg" data-lpignore="true" data-1p-ignore="true"></textarea>
           <button class="csend" type="submit" id="cSend" aria-label="Send">➤</button>
         </div>
@@ -734,8 +736,7 @@ html.night .badge{border-color:#211b19}
     </div>
     <div class="field">
       <label id="sPhotoL"></label>
-      <label class="photopick" for="sFile"><span class="ph" id="sPh">📸</span><img id="sImg" alt="" hidden><span><b id="sPhotoB"></b><small id="sPhotoS"></small></span></label>
-      <input type="file" id="sFile" accept="image/*" hidden>
+      <label class="photopick fileover"><span class="ph" id="sPh">📸</span><img id="sImg" alt="" hidden><span><b id="sPhotoB"></b><small id="sPhotoS"></small></span><input type="file" id="sFile" accept="image/*" aria-labelledby="sPhotoB"></label>
     </div>
     <p class="err" id="sErr" hidden></p>
     <div class="stack">
@@ -1138,7 +1139,7 @@ function askProfile(then){
 function paintPfPhoto(){
   const u = profile && profile.avatar_url;
   $('pfAv').hidden = !u; $('pfAvEmpty').hidden = !!u; if (u) $('pfAv').src = u;
-  $('pfPhotoBtn').textContent = t(u ? 'pfPhotoChange' : 'pfPhotoAdd');
+  $('pfPhotoBtnT').textContent = t(u ? 'pfPhotoChange' : 'pfPhotoAdd');
 }
 /* the sharing tick only means anything once there is a handle to share */
 let pfIgHad = false;
@@ -1149,10 +1150,9 @@ function paintPfIgPub(){
 }
 /* a profile picture: upright whichever way the phone was held, then cropped square (js/photo.js) */
 async function squareJpeg(file){ return sdPhoto.blob(await sdPhoto.square(file, 640), 0.86); }
-$('pfPhotoBtn').onclick = () => $('pfPhotoFile').click();
-$('pfPhotoFile').onchange = async () => {
+onPick('pfPhotoFile', async () => {
   const f = $('pfPhotoFile').files[0]; $('pfPhotoFile').value = ''; if (!f) return;
-  const b = $('pfPhotoBtn'); b.disabled = true; b.textContent = t('pfPhotoUp');
+  const b = $('pfPhotoBtn'); b.classList.add('busy'); $('pfPhotoBtnT').textContent = t('pfPhotoUp');
   try{
     const blob = await squareJpeg(f), path = user.id + '/' + Date.now() + '.jpg';
     const up = await sb.storage.from('avatars').upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000' });
@@ -1163,8 +1163,8 @@ $('pfPhotoFile').onchange = async () => {
     profile.avatar_url = url;
     if (old && old.includes('/avatars/')) sb.storage.from('avatars').remove([old.split('/avatars/')[1]]);
   }catch(e){ toast(t('pfPhotoBad')); }
-  b.disabled = false; paintPfPhoto();
-};
+  b.classList.remove('busy'); paintPfPhoto();
+});
 async function ucCheck(){
   const u = $('pfUser').value.trim().toLowerCase(), m = $('pfUserMsg'); ucOk = false;
   if (profile.username && u === profile.username){ ucOk = true; m.textContent = ''; return; }
@@ -1729,11 +1729,11 @@ function paintPhotoPick(){
   $('sPhotoS').textContent = sheetBlob ? t('sPhotoChange') : dare.needs_photo ? t('sPhotoNeedS') : t('sPhotoOptS');
 }
 $('sWith').onclick = e => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.id; withSel.has(id) ? withSel.delete(id) : withSel.add(id); b.classList.toggle('on', withSel.has(id)); };
-$('sFile').onchange = async () => {
-  const f = $('sFile').files[0]; if (!f) return;
+onPick('sFile', async () => {
+  const f = $('sFile').files[0]; $('sFile').value = ''; if (!f) return;
   try{ sheetBlob = await shrink(f); $('sImg').src = URL.createObjectURL(sheetBlob); $('sImg').hidden = false; $('sPh').hidden = true; }catch(e){ sheetBlob = null; toast(t('err')); }
   paintPhotoPick();
-};
+});
 $('sCancel').onclick = () => { $('sheet').hidden = true; };
 $('sGo').onclick = async () => {
   const err = $('sErr'); err.hidden = true;
@@ -1761,6 +1761,12 @@ $('sGo').onclick = async () => {
 };
 
 /* ---------- photos: upright whichever way the phone was held, then shrunk (js/photo.js) ---------- */
+/* some phones fire 'input' and not 'change' after the picker closes: listen to both, run once per pick */
+function onPick(id, fn){
+  const el = $(id); let busy = false;
+  const go = async () => { if (busy || !el.files || !el.files.length) return; busy = true; try{ await fn(); } finally{ busy = false; } };
+  el.addEventListener('change', go); el.addEventListener('input', go);
+}
 async function shrink(file, max = 1200, q = 0.72){ return sdPhoto.blob(await sdPhoto.canvas(file, max), q); }
 async function upload(blob){
   const path = night + '/' + user.id + '/' + crypto.randomUUID() + '.jpg';
@@ -2101,10 +2107,10 @@ $('cText').addEventListener('focus', () => $('app').classList.add('typing'));
 $('cText').addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== $('cText')) $('app').classList.remove('typing'); }, 150));
 $('cText').addEventListener('input', () => { const x = $('cText'); x.style.height = 'auto'; x.style.height = Math.min(x.scrollHeight, 120) + 'px'; });
 $('cText').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && window.matchMedia('(pointer:fine)').matches){ e.preventDefault(); $('cForm').requestSubmit(); } });
-$('cFile').onchange = async () => {
-  const f = $('cFile').files[0]; if (!f) return;
+onPick('cFile', async () => {
+  const f = $('cFile').files[0]; $('cFile').value = ''; if (!f) return;
   try{ chatBlob = await shrink(f); $('cPreviewImg').src = URL.createObjectURL(chatBlob); $('cPreviewTxt').textContent = t('cPreview'); $('cPreview').hidden = false; }catch(e){ chatBlob = null; toast(t('err')); }
-};
+});
 $('cPreviewX').onclick = () => { chatBlob = null; $('cFile').value = ''; $('cPreview').hidden = true; };
 $('cForm').onsubmit = async e => {
   e.preventDefault();
