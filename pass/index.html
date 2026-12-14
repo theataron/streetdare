@@ -1731,7 +1731,7 @@ function paintPhotoPick(){
 $('sWith').onclick = e => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.id; withSel.has(id) ? withSel.delete(id) : withSel.add(id); b.classList.toggle('on', withSel.has(id)); };
 onPick('sFile', async () => {
   const f = $('sFile').files[0]; $('sFile').value = ''; if (!f) return;
-  try{ sheetBlob = await shrink(f); $('sImg').src = URL.createObjectURL(sheetBlob); $('sImg').hidden = false; $('sPh').hidden = true; }catch(e){ sheetBlob = null; toast(t('err')); }
+  try{ sheetBlob = await shrink(f); $('sImg').src = URL.createObjectURL(sheetBlob); $('sImg').hidden = false; $('sPh').hidden = true; }catch(e){ sheetBlob = null; picFail('pick', e); }
   paintPhotoPick();
 });
 $('sCancel').onclick = () => { $('sheet').hidden = true; };
@@ -1756,7 +1756,7 @@ $('sGo').onclick = async () => {
     }
     $('sheet').hidden = true; toast(t('gotPts', { p: data.points }));
     const finished = dare.id; info.my_dares = [...(info.my_dares || []), finished]; pickDare(finished); refresh();
-  }catch(x){ if (path) sb.storage.from('night-photos').remove([path]); err.textContent = t('err'); err.hidden = false; }
+  }catch(x){ if (path) sb.storage.from('night-photos').remove([path]); err.textContent = t('err'); err.hidden = false; if (sheetBlob) picFail(path ? 'save' : 'upload', x); }
   finally{ b.disabled = false; b.textContent = t('sGo') + ' · ' + t('pts', { p: dare.points }); }
 };
 
@@ -1767,9 +1767,41 @@ function onPick(id, fn){
   const go = async () => { if (busy || !el.files || !el.files.length) return; busy = true; try{ await fn(); } finally{ busy = false; } };
   el.addEventListener('change', go); el.addEventListener('input', go);
 }
-async function shrink(file, max = 1200, q = 0.72){ return sdPhoto.blob(await sdPhoto.canvas(file, max), q); }
+/* three ways to get a small upright JPEG, each a fallback for the one before (15 Dec 2026: a phone
+   said "Something went wrong" before any upload left it); if all fail, the error says why */
+function drawSmall(src, w, h, max){
+  const s = Math.min(1, max / Math.max(w, h)), c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  return c;
+}
+async function shrink(file, max = 1200, q = 0.72){
+  const why = [];
+  try{ return await sdPhoto.blob(await sdPhoto.canvas(file, max), q); }catch(e){ why.push('a:' + errText(e)); }
+  try{                                   /* the browser turns it the right way up by itself */
+    const b = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const c = drawSmall(b, b.width, b.height, max); if (b.close) b.close();
+    return await sdPhoto.blob(c, q);
+  }catch(e){ why.push('b:' + errText(e)); }
+  try{                                   /* plain <img>, smaller, for phones short on memory */
+    const url = URL.createObjectURL(file);
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('decode')); i.src = url; });
+    const c = drawSmall(img, img.naturalWidth, img.naturalHeight, Math.min(max, 1000)); URL.revokeObjectURL(url);
+    return await sdPhoto.blob(c, q);
+  }catch(e){ why.push('c:' + errText(e)); }
+  if (/jpe?g/i.test(file.type) && file.size < 2e6) return file;   /* already small enough: send it as it is */
+  throw new Error((file.type || 'no-type') + ' ' + Math.round(file.size / 1024) + 'KB ' + why.join(' | '));
+}
+const errText = e => String((e && (e.message || e.error || e.statusCode)) || e || '?').slice(0, 160);
+/* tell us what broke: shown small in the toast and logged for the team */
+function picFail(stage, e){
+  const msg = stage + ': ' + errText(e);
+  try{ sb.from('play_events').insert({ event: 'pass_pic_err', shirt_id: 'pass', dare_text: msg.slice(0, 400) + ' · ' + navigator.userAgent.slice(0, 160), lang: L }).then(() => {}); }catch(x){}
+  toast(t('err') + ' (' + msg.slice(0, 90) + ')');
+}
 async function upload(blob){
-  const path = night + '/' + user.id + '/' + crypto.randomUUID() + '.jpg';
+  const id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+  const path = night + '/' + user.id + '/' + id + '.jpg';
   const { error } = await sb.storage.from('night-photos').upload(path, blob, { contentType: 'image/jpeg', cacheControl: '3600' });
   if (error) throw error;
   return path;
@@ -2109,7 +2141,7 @@ $('cText').addEventListener('input', () => { const x = $('cText'); x.style.heigh
 $('cText').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && window.matchMedia('(pointer:fine)').matches){ e.preventDefault(); $('cForm').requestSubmit(); } });
 onPick('cFile', async () => {
   const f = $('cFile').files[0]; $('cFile').value = ''; if (!f) return;
-  try{ chatBlob = await shrink(f); $('cPreviewImg').src = URL.createObjectURL(chatBlob); $('cPreviewTxt').textContent = t('cPreview'); $('cPreview').hidden = false; }catch(e){ chatBlob = null; toast(t('err')); }
+  try{ chatBlob = await shrink(f); $('cPreviewImg').src = URL.createObjectURL(chatBlob); $('cPreviewTxt').textContent = t('cPreview'); $('cPreview').hidden = false; }catch(e){ chatBlob = null; picFail('pick', e); }
 });
 $('cPreviewX').onclick = () => { chatBlob = null; $('cFile').value = ''; $('cPreview').hidden = true; };
 $('cForm').onsubmit = async e => {
@@ -2124,7 +2156,7 @@ $('cForm').onsubmit = async e => {
     if (error){ if (path) sb.storage.from('night-photos').remove([path]); throw error; }
     $('cText').value = ''; $('cText').style.height = 'auto'; replyTo = null; $('cReply').hidden = true; chatBlob = null; $('cFile').value = ''; $('cPreview').hidden = true;
     await refreshNow(); scrollChat(true); markRead();
-  }catch(x){ toast(t('err')); }
+  }catch(x){ if (chatBlob) picFail('send', x); else toast(t('err')); }
   finally{ b.disabled = false; }
 };
 
