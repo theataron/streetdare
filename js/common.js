@@ -147,6 +147,7 @@ let gaReady = false;
 const analyticsOn = () => !!(SD.GTM_ID || SD.GA_ID) && !window.STAGE;
 function gaLoad(){
   if (gaReady || !analyticsOn()) return; gaReady = true;
+  setTimeout(() => { const q = gaPending; gaPending = []; q.forEach(([n, x]) => gaEvent(n, x)); }, 0);
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){ dataLayer.push(arguments); };
   gtag('consent', 'default', { analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied' });
@@ -159,25 +160,36 @@ function gaLoad(){
   gtag('config', SD.GA_ID, { anonymize_ip: true, page_path: location.pathname + location.hash });
   const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(SD.GA_ID); document.head.appendChild(sc);
 }
+/* Events from before the answer wait here, in this page only (nothing stored, nothing sent).
+   If they tap OK they go to Google with the rest of the visit; if not, they're dropped. */
+let gaPending = [];
 function gaEvent(name, extra){
-  if (!gaReady) return;
+  if (!gaReady){ if (analyticsOn() && !consentGet() && gaPending.length < 60) gaPending.push([name, extra]); return; }
   const p = {}; if (typeof SHIRT !== 'undefined' && SHIRT) p.shirt = SHIRT.toLowerCase(); if (extra && 'verified' in extra) p.verified = !!extra.verified;
   if (SD.GTM_ID) dataLayer.push(Object.assign({ event: 'sd_' + name }, p));
   else if (window.gtag) gtag('event', 'sd_' + name, p);
 }
-function consentAsk(){
-  if (!analyticsOn() || consentGet() || $('consent')) return;
+function consentAsk(dim, then){
+  if (!analyticsOn() || consentGet() || $('consent')) return then && then();
   const c = CONSENT_TEXT[LANG] || CONSENT_TEXT.en, base = location.pathname.split('/').length > 2 ? '../' : '';
   const box = document.createElement('div'); box.id = 'consent'; box.className = 'consent'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-live', 'polite');
   box.innerHTML = '<p>' + c.q + ' <a href="' + base + 'privacy/#cookies">' + c.more + '</a></p><div class="cbtns"><button type="button" data-v="denied">' + c.no + '</button><button type="button" data-v="granted">' + c.yes + '</button></div>';
-  box.querySelectorAll('button').forEach(b => b.onclick = () => { consentSet(b.dataset.v); box.remove(); if (b.dataset.v === 'granted') gaLoad(); });
+  box.querySelectorAll('button').forEach(b => b.onclick = () => { consentSet(b.dataset.v); box.remove(); const d = $('consentDim'); if (d) d.remove(); if (b.dataset.v !== 'granted') gaPending = []; if (b.dataset.v === 'granted') gaLoad(); if (then) then(); });
+  if (dim){ const d = document.createElement('div'); d.id = 'consentDim'; d.className = 'consentdim'; document.body.appendChild(d); box.classList.add('raised'); }
   document.body.appendChild(box);
+}
+/* the scan page asks at a moment of its choosing, over a dimmed screen, then carries on */
+function consentGate(then){
+  if (!analyticsOn() || consentGet()) return then();
+  if ($('consent')) $('consent').remove();
+  consentAsk(true, then);
 }
 function consentInit(){
   if (!analyticsOn()) return;
   if (consentGet() === 'granted') return gaLoad();
   if (consentGet() === 'denied') return;
-  setTimeout(consentAsk, 900);
+  if (window.SD_CONSENT_LATER) return;
+  setTimeout(() => consentAsk(), 900);
 }
 window.addEventListener('hashchange', () => { if (gaReady && !SD.GTM_ID && window.gtag) gtag('event', 'page_view', { page_path: location.pathname + location.hash }); });
 function consentReset(){ try{ localStorage.removeItem('sd_consent'); }catch(e){} location.reload(); }

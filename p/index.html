@@ -25,7 +25,7 @@
 <link rel="dns-prefetch" href="https://jlnsqerwiwmbqpzzcskf.supabase.co">
 <link rel="preload" href="../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css?v=20261209c">
-<link rel="stylesheet" href="../css/scan.css?v=20261215a">
+<link rel="stylesheet" href="../css/scan.css?v=20261215c">
 <script src="../js/night.js"></script>
 <script src="/js/zoom.js?v=20261209b" defer></script>
 <script src="/js/photo.js?v=20261201" defer></script>
@@ -144,6 +144,9 @@
       <h1 class="display" id="hiH"></h1>
       <div class="ipic" id="hiPicBox"><img id="hiPic" alt="" hidden><b id="hiInit"></b></div>
       <p class="sub" id="hiP"></p>
+      <!-- pictures from the wearer's dares, right on the first screen (15 Dec 2026) -->
+      <div class="hipics" id="hiPics" hidden></div>
+      <div class="icount" id="hiCount" hidden><b id="hiN"></b><span id="hiNL"></span></div>
       <div class="stack">
         <button class="btn red" type="button" id="hiBtn"></button>
         <button class="btn plain" type="button" id="hiSkip"></button>
@@ -264,6 +267,8 @@
       <h1 class="display" id="cfTitleH"></h1>
       <p class="sub" id="cfSub"></p>
       <form class="codeform" id="codeForm" novalidate>
+        <!-- the star signature: the wearer draws their secret shape (15 Dec 2026) -->
+        <div class="sigbox" id="sigBox" hidden><div id="sigPad"></div><p class="sighint" id="sigHint"></p></div>
         <input id="codeIn" inputmode="none" autocomplete="one-time-code" maxlength="4" pattern="[0-9]*" placeholder="• • • •" aria-label="Code" readonly>
         <p class="wlerr" id="codeErr" hidden></p>
         <!-- the keys are right here: one tap a digit, no keyboard to open first (Aron, 30 Nov) -->
@@ -476,10 +481,11 @@
 <script src="../js/copy.js"></script>
 <script src="../js/langpick.js"></script>
 <script src="../js/geo.js"></script>
-<script src="../js/common.js"></script>
+<script src="../js/common.js?v=20261215a"></script>
 <script src="../js/quests.js"></script>
 <script src="../js/shirts.js"></script>
-<script src="../js/play.js?v=20261215a"></script>
+<script src="../js/starsig.js?v=20261215a"></script>
+<script src="../js/play.js?v=20261215c"></script>
 <script src="../js/wordfilter.js"></script>
 <script src="../js/memories.js?v=20261215a"></script>
 <script src="../js/passbar.js"></script>

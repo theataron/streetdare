@@ -241,7 +241,7 @@ function paintExtras(){
     $('igH').textContent = x.igH;
     const pic = $('igPic'), src = owner.photo; pic.hidden = !(src && /^https:\/\/[a-z0-9.-]+\.supabase\.co\//.test(src)); if (!pic.hidden){ pic.src = src; pic.alt = who(); }
   }
-  $('igLockP').textContent = x.lock.replace('{name}', who()); $('igLockBtn').textContent = x.lockBtn;
+  $('igLockP').textContent = codeKind === 'sig' ? sg('lock') : x.lock.replace('{name}', who()); $('igLockBtn').textContent = codeKind === 'sig' ? sg('lockBtn') : x.lockBtn;
   $('leaveBtn').textContent = x.leave; $('leaveBtn').hidden = false; $('byeMsg').textContent = x.bye;
   paintStars();
   const m = $('mineLink'); if (m){ m.textContent = x.mine; m.hidden = !isMine; }
@@ -402,7 +402,7 @@ $('spinBtn').onclick = spin;
 $('againBtn').onclick = spin;
 /* the wearer's code is typed the moment you both say yes: it seals the dare, and from then on it counts */
 let codeStage = 'accept';
-function askCode(stage){ codeStage = stage; $('codeIn').value = ''; $('codeErr').hidden = true; show('confirm'); saveCur('confirm'); }
+function askCode(stage){ codeStage = stage; $('codeIn').value = ''; $('codeErr').hidden = true; if (sigPad) sigPad.reset(); paintKind(); show('confirm'); saveCur('confirm'); }
 function toAccept(){ $('accText').textContent = txtIn(current, shLang); paintDare(); show('accept'); saveCur('accept'); if (window.sdMem) sdMem.paintExtras(); }
 $('acceptBtn').onclick = () => { track('accept', { quest: (current || [])[0] }); askCode('accept'); };
 $('changeBtn').onclick = () => { clearCur(); verified = false; resetSpin(); show('spin'); };
@@ -471,13 +471,48 @@ document.addEventListener('keydown', e => {
   if (/^[0-9]$/.test(e.key)){ e.preventDefault(); codeDigit(e.key); }
   else if (e.key === 'Backspace'){ e.preventDefault(); codeBack(); }
 });
-$('codeForm').onsubmit = async e => {
+/* ----- the star signature (15 Dec 2026): instead of typing digits, the wearer draws their secret
+   shape through 9 stars. Shirts whose owner hasn't set one yet keep the 4-digit keypad. ----- */
+const SIG = {
+  en:{ t:'{name}’s star signature', tA:'Their star signature', s:'{name}, draw your secret shape.', sA:'Hand the phone over. They draw their secret shape.', hint:'One swipe through at least 4 stars', short:'Connect at least 4 stars', wrong:'Not {name}’s shape. Try again.', demo:'Demo shirt: any shape works.', lock:'Want {name}’s Instagram? Ask them to draw their star signature.', lockBtn:'Draw the signature', skip:'Skip, play without the signature' },
+  es:{ t:'La firma de estrellas de {name}', tA:'Su firma de estrellas', s:'{name}, dibuja tu forma secreta.', sA:'Pásale el móvil. Dibuja su forma secreta.', hint:'Un solo trazo por al menos 4 estrellas', short:'Une al menos 4 estrellas', wrong:'No es la forma de {name}. Prueba otra vez.', demo:'Camiseta demo: vale cualquier forma.', lock:'¿Quieres el Instagram de {name}? Pídele que dibuje su firma de estrellas.', lockBtn:'Dibujar la firma', skip:'Saltar, jugar sin la firma' },
+  hu:{ t:'{name} csillagaláírása', tA:'A csillagaláírása', s:'{name}, rajzold meg a titkos formádat.', sA:'Add oda neki a telefont. Rajzolja meg a titkos formáját.', hint:'Egy húzással legalább 4 csillagon át', short:'Köss össze legalább 4 csillagot', wrong:'Ez nem {name} formája. Próbáld újra.', demo:'Demó póló: bármilyen forma jó.', lock:'Kéne {name} Instagramja? Kérd meg, hogy rajzolja meg a csillagaláírását.', lockBtn:'Aláírás rajzolása', skip:'Kihagyom, játsszunk aláírás nélkül' }
+};
+const sg = k => ((SIG[LANG] || SIG.en)[k] || SIG.en[k]).replace(/\{name\}/g, who());
+let codeKind = demo ? 'sig' : 'pin';
+let sigPad = null;
+function paintKind(){
+  const sig = codeKind === 'sig', named = !!(owner && owner.name);
+  $('sigBox').hidden = !sig; $('codeIn').hidden = sig; $('dialPad').hidden = sig; $('codeBtn').hidden = sig;
+  $('v-confirm').classList.toggle('sigmode', sig);
+  if (sig){
+    if (!sigPad && window.sdStarSig) sigPad = sdStarSig($('sigPad'), { onDone: seq => sendCode('S:' + seq), onShort: () => { $('codeErr').textContent = sg('short'); $('codeErr').hidden = false; } });
+    $('cfTitleH').textContent = named ? sg('t') : sg('tA');
+    $('cfSub').textContent = named ? sg('s') : sg('sA');
+    $('sigHint').textContent = sg('hint');
+    $('codeDemo').textContent = sg('demo');
+    $('codeSkip').textContent = sg('skip');
+  }
+}
+async function loadKind(){
+  if (demo || !SHIRT) return paintKind();
+  try{ const k = await sbGet('rpc/shirt_code_kind?p_id=' + encodeURIComponent(SHIRT.toLowerCase()), 8000); if (k === 'sig' || k === 'pin'){ codeKind = k; } }catch(e){}
+  paintKind(); paintExtras();
+}
+$('codeForm').onsubmit = e => {
   e.preventDefault();
-  const code = $('codeIn').value, err = $('codeErr'), btn = $('codeBtn');
-  if (code.length !== 4){ err.textContent = t('cfShort'); err.hidden = false; return; }
+  const code = $('codeIn').value;
+  if (code.length !== 4){ $('codeErr').textContent = t('cfShort'); $('codeErr').hidden = false; return; }
+  sendCode(code);
+};
+async function sendCode(code){
+  const err = $('codeErr'), btn = $('codeBtn'), sig = code.startsWith('S:');
+  err.hidden = true;
+  const wrong = msg => { err.textContent = msg; err.hidden = false; if (sig && sigPad) sigPad.bad(); };
+  const pass = then => { if (sig && sigPad){ sigPad.good(); setTimeout(then, 450); } else then(); };
   /* nothing is written, so the code only has to look right: 1234 on the demo shirt, and on your
      own shirt any four digits, because you already know your real one */
-  if (practice()){ if (MINE_PREVIEW || code === '1234') return codeStage === 'late' ? finishDare(false) : toAccept(); err.textContent = fill('cfWrong'); err.hidden = false; return; }
+  if (practice()){ if (MINE_PREVIEW || sig || code === '1234') return pass(() => codeStage === 'late' ? finishDare(false) : toAccept()); return wrong(fill('cfWrong')); }
   btn.disabled = true;
   let res = 'error';
   try{
@@ -487,10 +522,10 @@ $('codeForm').onsubmit = async e => {
     res = r.ok ? await r.json() : 'error';
   }catch(x){}
   btn.disabled = false;
-  if (res === 'ok'){ verified = true; return codeStage === 'late' ? finishVerified() : toAccept(); }
+  if (res === 'ok'){ verified = true; return pass(() => codeStage === 'late' ? finishVerified() : toAccept()); }
   if (res === 'error') return codeStage === 'late' ? finishDare(false) : toAccept();
-  err.textContent = res === 'locked' ? t('cfLocked') : fill('cfWrong'); err.hidden = false;
-};
+  wrong(res === 'locked' ? t('cfLocked') : (sig ? sg('wrong') : fill('cfWrong')));
+}
 $('codeSkip').onclick = () => { verified = false; codeStage === 'late' ? show('done') : toAccept(); };
 
 /* ----- tapping the wearer's picture or name: how to get their Instagram ----- */
@@ -537,19 +572,19 @@ if (MINE_PREVIEW){
 }
 /* ----- the three intro screens before the spin (29 Nov 2026): who this is, why the shirt, how it works ----- */
 const INTRO = {
-  en:{ hiH:'You just scanned {name}’s shirt', hiHAnon:'You just scanned a STREETDARE shirt', hiP1:'This is {name}.', hiP2:'Up for meeting new people. Go say hi.',
+  en:{ hiH:'You just scanned {name}’s shirt', hiHAnon:'You just scanned a STREETDARE shirt', hiP1:'This is {name}.', hiP2:'Up for meeting new people by doing dares together, so go up and say hi.',
        hiBtn:'Get a dare', skip:'How does it work?',
        whyH:'{name} wants to do dares with strangers', whyHAnon:'They want to do dares with strangers', whyP:'That’s what the shirt is for. STREETDARE is a shirt with a game inside: you scan it, get a dare and do it together.',
        nL:'dares done with strangers so far', whyBtn:'How does it work?',
        howH:'Here’s how it works', s1:'Spin a dare', s1p:'On your phone.', s2:'Go up to {name}', s2Anon:'Go up to them', s2p:'Show them your screen.',
        s3:'Do the dare together', s3p:'That’s it.', ag:'Don’t like it? Spin again.', agp:'Either of you can say no.', howBtn:'Spin a dare' },
-  es:{ hiH:'Acabas de escanear la camiseta de {name}', hiHAnon:'Acabas de escanear una camiseta STREETDARE', hiP1:'Te presentamos a {name}.', hiP2:'Con ganas de conocer gente nueva. Ve a saludar.',
+  es:{ hiH:'Acabas de escanear la camiseta de {name}', hiHAnon:'Acabas de escanear una camiseta STREETDARE', hiP1:'Te presentamos a {name}.', hiP2:'Con ganas de conocer gente nueva haciendo retos juntos, así que acércate a saludar.',
        hiBtn:'Saca un reto', skip:'¿Cómo funciona?',
        whyH:'{name} quiere hacer retos con desconocidos', whyHAnon:'Quiere hacer retos con desconocidos', whyP:'Para eso es la camiseta. STREETDARE es una camiseta con un juego dentro: la escaneas, te sale un reto y lo hacéis juntos.',
        nL:'retos hechos con desconocidos', whyBtn:'¿Cómo funciona?',
        howH:'Así funciona', s1:'Saca un reto', s1p:'En tu móvil.', s2:'Acércate a {name}', s2Anon:'Acércate', s2p:'Enséñale tu pantalla.',
        s3:'Haced el reto juntos', s3p:'Y ya está.', ag:'¿No te gusta? Gira otra vez.', agp:'Cualquiera puede decir que no.', howBtn:'Saca un reto' },
-  hu:{ hiH:'Most szkennelted be {name} pólóját', hiHAnon:'Most szkenneltél be egy STREETDARE pólót', hiP1:'Ő itt {name}.', hiP2:'Szívesen ismerkedik. Menj, köszönj neki.',
+  hu:{ hiH:'Most szkennelted be {name} pólóját', hiHAnon:'Most szkenneltél be egy STREETDARE pólót', hiP1:'Ő itt {name}.', hiP2:'Kihívásokon keresztül szeretne új embereket megismerni, úgyhogy menj oda, és köszönj.',
        hiBtn:'Kérek egy kihívást', skip:'Hogy működik?',
        whyH:'{name} kihívásokat akar csinálni idegenekkel', whyHAnon:'Kihívásokat akar csinálni idegenekkel', whyP:'Ezért hordja a pólót. A STREETDARE egy póló, benne egy játékkal: beszkenneled, kapsz egy kihívást, és együtt megcsináljátok.',
        nL:'kihívás idegenekkel eddig', whyBtn:'Hogy működik?',
@@ -582,7 +617,22 @@ function paintIntro(){
     w.querySelector('.iname').textContent = named ? nm : '';
   });
   paintPics(x);
+  paintHiPics(x);
   ['hi','why','how'].forEach(v => fitIntro($('v-' + v)));
+}
+/* the first screen: the wearer's picture, then up to 3 pictures from their dares (15 Dec 2026) */
+function paintHiPics(x){
+  const box = $('hiPics'), list = intro.photos.filter(okPic).slice(0, 3);
+  box.hidden = !list.length; $('v-hi').classList.toggle('haspics', !!list.length);
+  $('hiNL').textContent = x.nL; $('hiN').textContent = intro.n; $('hiCount').hidden = !(intro.n > COUNT_MIN);
+  const k = list.join('|');
+  if (box.dataset.k === k) return;
+  box.dataset.k = k; box.textContent = ''; box.className = 'hipics n' + list.length;
+  list.forEach((u, i) => {
+    const d = document.createElement('div'), im = document.createElement('img');
+    d.className = 'ph'; d.style.setProperty('--r', ['-6deg','3deg','-2deg'][i]); d.style.setProperty('--d', (.35 + i * .15) + 's');
+    im.src = u; im.alt = ''; d.appendChild(im); box.appendChild(d);
+  });
 }
 function paintPics(x){
   const box = $('whyPics'), list = intro.photos.filter(okPic).slice(0, 3);
@@ -606,10 +656,13 @@ async function loadIntro(){
 }
 /* 15 Dec 2026: people tapped through everything after the first picture, so the picture screen
    now goes straight to the dares; how it works is one tap away for whoever wants it */
-$('hiBtn').onclick = () => { show('spin'); if (!current) spin(); };
+/* the analytics question comes after "Get a dare", over a dimmed spin screen, and the dare spins
+   once they've answered (15 Dec 2026: on the first screen it covered half the button) */
+const toSpin = () => { show('spin'); if (current) return; (window.consentGate || (f => f()))(spin); };
+$('hiBtn').onclick = toSpin;
 $('hiSkip').onclick = () => show('how');
 $('whyBtn').onclick = () => show('how');
-$('howBtn').onclick = () => { show('spin'); if (!current) spin(); };
+$('howBtn').onclick = toSpin;
 document.querySelectorAll('[data-back]').forEach(b => { b.onclick = () => show(b.dataset.back); });
 document.addEventListener('langchange', paintIntro);
 
@@ -643,6 +696,7 @@ document.addEventListener('langchange', () => {
   $('shNote').textContent = (owner && owner.name) ? fill('shNote') : t('shNoteAnon');
   if (current && !$('v-show').hidden) paintShow();
   $('cfSub').textContent = fill('cfSub'); $('cfTitleH').textContent = (owner && owner.name) ? fill('cfTitleN') : t('cfTitle'); $('codeDemo').hidden = !(demo || window.STAGE);
+  paintKind();
   if (current && !spinning){ $('reel').textContent = txt(current); $('accText').textContent = txtIn(current, shLang); }
   paintDare();
 });
@@ -697,8 +751,10 @@ async function farCheck(){
 if (!restoreCur()) show('hi');
 try{ if (!demo && !sessionStorage.getItem('sd_scan')){ sessionStorage.setItem('sd_scan','1'); track('scan'); sbLog('scan'); } }catch(e){}
 loadCard();
+loadKind();
 loadLiveDecks();
 loadIntro();
 checkMine();
 loadRecent();
+window.SD_CONSENT_LATER = true;  /* asked after Get a dare, see toSpin */
 consentInit();

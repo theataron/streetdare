@@ -105,6 +105,13 @@ html.night .codebox{background:#2a2422}html.night .codebox span{color:var(--ink)
 .guide details[open] summary::after{content:"–"}
 .guide details p{margin:8px 0 0;font-size:.95rem;color:var(--ink)}
 .codeedit{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sigarea{display:grid;gap:12px;justify-items:center;margin:8px 0 6px}
+.sigcur{display:flex;align-items:center;gap:14px;width:100%;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:10px 14px;box-sizing:border-box;font-weight:700}
+.sigcur #sigMini{width:92px;flex:none;margin:0}
+.sigset{display:grid;gap:10px;justify-items:center;width:100%;text-align:center}
+.sigset #sigBig{width:100%;max-width:280px;background:#fffdf7;border:2.5px solid var(--ink);border-radius:24px;padding:12px;box-shadow:4px 4px 0 var(--red);box-sizing:border-box}
+.pinalt{margin-top:14px}.pinalt summary{cursor:pointer;color:var(--mute);font-weight:600;font-size:.9rem;margin-bottom:10px}
+html.night .sigcur,html.night .sigset #sigBig{background:#1b1412;border-color:#fbf8ef}
 .codeedit input{width:120px;font:400 1.6rem "Caprasimo","Bookman Old Style",Georgia,serif;letter-spacing:.25em;text-align:center;padding:8px 6px 4px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
 .code{font:400 2.6rem/1 "Caprasimo","Bookman Old Style",Georgia,serif;letter-spacing:.3em;text-align:center;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:16px 8px 12px;margin:6px 0 12px}
 /* night mode */
@@ -259,12 +266,20 @@ html.night .nudge .btn{background:#fff;color:#1b1412}
         <section class="panel">
           <h2 id="codeH"></h2>
           <p class="sub" id="codeP"></p>
+          <!-- star signature (15 Dec 2026): the shape the wearer draws on the scanner's phone -->
+          <div class="sigarea" id="sigArea">
+            <div class="sigcur" id="sigCur" hidden><div id="sigMini"></div><span id="sigCurT"></span></div>
+            <div class="sigset" id="sigSet" hidden><b id="sigStep"></b><div id="sigBig"></div><button class="mini plain" type="button" id="sigCancel"></button></div>
+            <button class="mini red" type="button" id="sigBtn"></button>
+          </div>
+          <details class="pinalt" id="pinAlt"><summary id="pinSum"></summary>
           <div class="code" id="codeVal">····</div>
           <form class="codeedit" id="codeForm">
             <input id="codeIn" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="1234" aria-label="Code">
             <button class="mini red" type="submit" id="codeSave"></button>
             <button class="mini plain" type="button" id="newCode"></button>
           </form>
+          </details>
         </section>
 
         <!-- stats + live -->
@@ -324,6 +339,7 @@ html.night .nudge .btn{background:#fff;color:#1b1412}
 </div>
 <div class="toast" id="toast" hidden></div>
 
+<script src="/js/starsig.js?v=20261215a"></script>
 <script src="../js/langpick.js"></script>
 <script src="../js/geo.js"></script>
 <script src="/js/copy.js"></script>
@@ -348,7 +364,7 @@ const T = {
        decksH:'Your decks', decksP:'What’s in the deck when someone scans your shirt.', decksOnly:'Right now the Party Deck is the one playing on your shirt, with Wild mode as a free switch on top. The other decks are still being written, and you’ll pick your two as soon as they’re ready.', pickInfo:'Your shirt comes with 2 packs of your choice: {n} of 2 chosen. Pick the ones that fit how you go out.', pickDone:'You’ve chosen your 2 packs ✓ They unlock on your shirt as soon as they’re ready.', pickBtn:'Choose', picked:'Yours ✓', pickQ:'Add “{deck}” to your shirt? Your choice is final.', pickErr:'Couldn’t save your choice. Try again.', included:'Included', soon:'Coming soon', soonNext:'Coming next', want:'I want this', wanted:'You’re on the list ✓',
        setupH:'Get set up', setupP:'Four quick steps and your shirt is ready for its first night out.', addClaim:'Claim another shirt',
        st1:'Add your picture', st1s:'People who scan you see it next to your name, so they know who they’re looking for.', st1b:'Add my picture',
-       st2:'Learn your dare code', st2s:'When you both say yes to a dare, the person who scanned you types it so the dare counts. It’s further down, under your shirt.', st2b:'Show me',
+       st2:'Set your star signature', st2s:'A secret shape you draw on their phone when you both say yes to a dare, so it counts. It’s further down, under your shirt.', st2b:'Show me',
        st3:'Test your shirt', st3s:'Open your own scan page and spin a dare, so you know what people see.', st3b:'Open my scan page',
        st4:'Wear it out', st4s:'This ticks itself the first time someone scans you.',
        profP:'This is what people see when they scan any of your shirts.', shirtsH:'Your shirts',
@@ -357,14 +373,14 @@ const T = {
        setupDone:'{n} of 4 done',
        guideH:'How your shirt works',
        g:[['What happens when someone scans you','They land on your page, see your picture and name, and spin a dare. When they accept it, they show you their phone and you do it together. Every dare is optional: either of you can say no or spin again.'],
-          ['Your dare code','When you both say yes to a dare, they type your 4-digit code to seal it, before you do it. That is what makes the dare count on your profile. If they skip it, they can still enter the code afterwards to unlock your Instagram. Tell the code to the people you actually did a dare with, and change it whenever you like.'],
+          ['Your star signature','When you both say yes to a dare, you draw your secret shape through the stars on their phone to seal it, before you do it. That is what makes the dare count on your profile. If they skip it, you can still draw it afterwards to unlock your Instagram. You can change your shape whenever you like, or use a 4-digit code instead.'],
           ['Wild mode and 18+ dares','On the scan page there’s a Wild mode switch that adds bolder dares. Some dares are about drinks and are marked 18+. Water always counts, nobody has to drink.'],
           ['Your own dares','Add as many dares as you like that only your shirt has. They’re mixed into the deck when someone scans you. Keep them fun and safe for strangers.'],
           ['Picture and Instagram','Your picture shows next to your name so people know who to look for. Your Instagram only shows after a completed dare, and only if you switch it on.'],
           ['What to say when someone asks','“Scan it, you get a dare and we do it together.” That’s all. Smile, point at your back, and let the shirt do the talking.'],
           ['If something feels off','You never have to do a dare. If someone makes you uncomfortable, walk away, and tell us at streetdare.official@gmail.com if it’s serious.']],
        photoAdd:'Add picture', photoChange:'Change picture', photoDel:'Remove', photoUp:'Uploading…', photoSaved:'Picture saved. Scanners see it now.', photoBad:'That image didn’t work. Try a JPG or PNG.',
-       codeH:'Your dare code', codeP:'After a dare, the person who scanned you types this code on their phone, and only then does the dare count on your profile. Tell it to the people you actually did a dare with.', newCode:'Make a new code', codeNew:'New code ready',
+       codeH:'Your star signature', codeP:'When you both say yes to a dare, you draw this secret shape on their phone. That’s what makes the dare count on your profile. Only you should know it.', newCode:'Make a new code', codeNew:'New code ready',
        profH:'Your profile', nameL:'First name', nameS:'This is what someone sees when they scan your shirt.', igL:'Instagram (optional)', igPubL:'Show my Instagram after someone completes a dare with me', igPubN:'Adding your Instagram shows it automatically. Untick this if you don’t want others to see it.', saveProf:'Save', saved:'Saved', badIg:'That Instagram handle doesn’t look right.',
        shownH:'Pictures on your shirt', shownP:'Pick up to 3 pictures from your nights or your phone. Anyone who scans your shirt sees them before they spin a dare.', shownCount:'{n} of 3 chosen', shownNote:'Only pick pictures that everyone in them is happy for strangers to see. While a picture is chosen, anyone who scans your shirt can see it.', shownGalH:'Your pictures', shownEmpty:'No pictures yet. Add one from your phone, or they turn up here once someone scans your shirt and you do a dare with a picture together.', shownAdd:'Add from your phone', shownAdded:'Added to your pictures ✓', shownFull:'Three is the most you can show. Take one off first.', shownWorking:'Saving…', shownSaved:'It’s on your shirt ✓', shownOff:'Taken off your shirt', shownRm:'Take off', shownLeft:'Move earlier', shownRight:'Move later', shownOrder:'Slot 1 is the first picture a scanner sees. Use the arrows to change the order.', shownErr:'Couldn’t save that. Try again.',
        accH:'Account', loggedAs:'Logged in as {e}', logout:'Log out', del2:'Delete my account', delConfirm:'Delete your account? Your own dares are deleted and the shirt is unlinked from you. This can’t be undone.', err:'Something went wrong. Try again.' },
@@ -378,7 +394,7 @@ const T = {
        decksH:'A paklijaid', decksP:'Ezek vannak a pakliban, amikor valaki beszkenneli a pólódat.', decksOnly:'Most a Party pakli van a pólódon, plusz a Vad mód ingyenes kapcsolóként. A többi pakli még készül, és amint elkészülnek, kiválaszthatod a két sajátodat.', pickInfo:'A pólódhoz 2 pakli jár, te választod ki őket: {n}/2 kiválasztva. Válaszd azokat, amelyek illenek hozzád.', pickDone:'Kiválasztottad a 2 paklidat ✓ Amint elkészülnek, megjelennek a pólódon.', pickBtn:'Ezt kérem', picked:'A tiéd ✓', pickQ:'Hozzáadod a(z) „{deck}” paklit a pólódhoz? A választás végleges.', pickErr:'Nem sikerült menteni. Próbáld újra.', included:'Benne van', soon:'Hamarosan', soonNext:'Ö jön legközelebb', want:'Ezt kérem', wanted:'Feliratkoztál ✓',
        setupH:'Állítsd be', setupP:'Négy gyors lépés, és a pólód készen áll az első estére.', addClaim:'Másik póló igénylése',
        st1:'Tölts fel egy fotót', st1s:'Aki beszkennel, a neved mellett látja, így tudja, kit keres.', st1b:'Fotót töltök fel',
-       st2:'Ismerd meg a kihíváskódodat', st2s:'Amikor mindketten igent mondtok egy kihívásra, az, aki beszkennelt, beírja ezt a kódot, és így számít a kihívás. Lentebb találod, a pólódnál.', st2b:'Mutasd',
+       st2:'Állítsd be a csillagaláírásodat', st2s:'Egy titkos forma, amit az ő telefonján rajzolsz meg, amikor mindketten igent mondtok egy kihívásra, hogy számítson. Lentebb találod, a pólódnál.', st2b:'Mutasd',
        st3:'Próbáld ki a pólódat', st3s:'Nyisd meg a saját szkennelési oldaladat, és pörgess egy kihívást, hogy lásd, mit látnak mások.', st3b:'Megnyitom az oldalamat',
        st4:'Vedd fel és menj bulizni', st4s:'Ez magától bepipálódik, amikor először beszkennel valaki.',
        profP:'Ezt látják, akik beszkennelik bármelyik pólódat.', shirtsH:'A pólóid',
@@ -387,14 +403,14 @@ const T = {
        setupDone:'{n}/4 kész',
        guideH:'Így működik a pólód',
        g:[['Mi történik, amikor valaki beszkennel','Megnyílik az oldalad, látja a fotódat és a nevedet, és pörget egy kihívást. Ha elfogadja, megmutatja neked a telefonját, és együtt megcsináljátok. Minden kihívás önkéntes: bármelyikőtök mondhat nemet, vagy pörgethet újat.'],
-          ['A kihíváskódod','Amikor mindketten igent mondtatok a kihívásra, a másik beírja a 4 jegyű kódodat, hogy megpecsételjétek – még mielőtt megcsinálnátok. Ettől kerül fel a kihívás a profilodra. Ha kihagyja, utólag is beírhatja a kódot, hogy láthassa az Instagramodat. Azoknak mondd meg a kódot, akikkel tényleg megcsináltátok, és bármikor megváltoztathatod.'],
+          ['A csillagaláírásod','Amikor mindketten igent mondtatok a kihívásra, a titkos formádat rajzolod meg a csillagokon át az ő telefonján, hogy megpecsételjétek – még mielőtt megcsinálnátok. Ettől kerül fel a kihívás a profilodra. Ha kihagyja, utólag is megrajzolhatod, hogy láthassa az Instagramodat. A formát bármikor megváltoztathatod, vagy használhatsz helyette 4 jegyű kódot.'],
           ['Vad mód és 18+ kihívások','A szkennelési oldalon van egy Vad mód kapcsoló, ami merészebb kihívásokat tesz a pakliba. Néhány kihívás italról szól, ezek 18+ jelölést kapnak. A víz mindig ér, inni senkinek nem kötelező.'],
           ['Saját kihívások','Adj hozzá annyi kihívást, amennyit csak szeretnél, ami csak a te pólódon van. Bekeverjük őket a pakliba, amikor valaki beszkennel. Legyenek viccesek és biztonságosak idegenek számára is.'],
           ['Fotó és Instagram','A fotód a neved mellett jelenik meg, hogy tudják, kit keresnek. Az Instagramod csak egy teljesített kihívás után látszik, és csak ha bekapcsolod.'],
           ['Mit mondj, ha kérdezik','„Szkenneld be, kapsz egy kihívást, és együtt megcsináljuk.” Ennyi. Mosolyogj, mutass a hátadra, és hagyd, hogy a póló beszéljen helyetted.'],
           ['Ha valami nem stimmel','Soha nem kötelező megcsinálni egy kihívást. Ha valaki kellemetlenül viselkedik, menj el, és ha komoly, írj nekünk: streetdare.official@gmail.com.']],
        photoAdd:'Fotó feltöltése', photoChange:'Fotó cseréje', photoDel:'Eltávolítás', photoUp:'Feltöltés…', photoSaved:'Fotó elmentve. Már látják, akik beszkennelnek.', photoBad:'Ez a kép nem működött. Próbáld JPG-vel vagy PNG-vel.',
-       codeH:'A kihíváskódod', codeP:'Egy kihívás után az, aki beszkennelt, beírja ezt a kódot a telefonján, és csak ekkor számít a kihívás a profilodon. Azoknak mondd meg, akikkel tényleg megcsináltatok egy kihívást.', newCode:'Új kódot kérek', codeNew:'Kész az új kód',
+       codeH:'A csillagaláírásod', codeP:'Amikor mindketten igent mondtok egy kihívásra, ezt a titkos formát rajzolod meg az ő telefonján. Ettől számít a kihívás a profilodon. Csak te ismerd.', newCode:'Új kódot kérek', codeNew:'Kész az új kód',
        profH:'A profilod', nameL:'Keresztnév', nameS:'Ezt látja az, aki beszkenneli a pólódat.', igL:'Instagram (nem kötelező)', igPubL:'Mutassa az Instagramomat, miután valaki teljesített velem egy kihívást', igPubN:'Ha megadod az Instagramodat, automatikusan látszik. Vedd ki a pipát, ha nem szeretnéd, hogy mások lássák.', saveProf:'Mentés', saved:'Elmentve', badIg:'Ez az Instagram-név nem tűnik jónak.',
        shownH:'Fotók a pólódon', shownP:'Válassz ki legfeljebb 3 fotót az estéidről vagy a telefonodról. Aki beszkenneli a pólódat, pörgetés előtt ezeket látja.', shownCount:'{n}/3 kiválasztva', shownNote:'Csak olyan fotót válassz, amit mindenki vállal rajta idegenek előtt is. Amíg egy fotó ki van választva, látja mindenki, aki beszkenneli a pólódat.', shownGalH:'A fotóid', shownAdd:'Hozzáadás a telefonodról', shownAdded:'Hozzáadva a fotóidhoz ✓', shownEmpty:'Még nincs fotó. Adj hozzá egyet a telefonodról, vagy akkor jelennek meg itt, ha valaki beszkennel, és csináltok együtt egy fotós kihívást.', shownFull:'Legfeljebb 3 fotót mutathatsz. Előbb vegyél le egyet.', shownWorking:'Mentés…', shownSaved:'Felkerült a pólódra ✓', shownOff:'Lekerült a pólódról', shownRm:'Leveszem', shownLeft:'Előbbre', shownRight:'Hátrébb', shownOrder:'Az 1-es helyen lévő fotót látja először, aki beszkennel. A nyilakkal átrendezheted.', shownErr:'Nem sikerült menteni. Próbáld újra.',
        accH:'Fiók', loggedAs:'Bejelentkezve: {e}', logout:'Kijelentkezés', del2:'Fiók törlése', delConfirm:'Törlöd a fiókodat? A saját kihívásaid törlődnek, és a póló már nem lesz hozzád kötve. Ez nem vonható vissza.', err:'Valami hiba történt. Próbáld újra.' },
@@ -408,7 +424,7 @@ const T = {
        decksH:'Tus barajas', decksP:'Lo que hay en la baraja cuando alguien escanea tu camiseta.', decksOnly:'Ahora mismo la Baraja Party es la que está en tu camiseta, con Modo Salvaje como interruptor gratis. Las demás barajas aún se están escribiendo, y elegirás tus dos en cuanto estén listas.', pickInfo:'Tu camiseta incluye 2 packs a tu elección: {n} de 2 elegidos. Elige los que encajan con tu forma de salir.', pickDone:'Ya has elegido tus 2 packs ✓ Se activan en tu camiseta en cuanto estén listos.', pickBtn:'Elegir', picked:'Tuyo ✓', pickQ:'¿Añadir «{deck}» a tu camiseta? La elección es definitiva.', pickErr:'No se ha podido guardar. Inténtalo otra vez.', included:'Incluida', soon:'Próximamente', soonNext:'La siguiente', want:'La quiero', wanted:'Estás en la lista ✓',
        setupH:'Ponlo a punto', setupP:'Cuatro pasos rápidos y tu camiseta está lista para su primera noche.', addClaim:'Reclamar otra camiseta',
        st1:'Añade tu foto', st1s:'Quien te escanee la ve junto a tu nombre, así sabe a quién buscar.', st1b:'Añadir mi foto',
-       st2:'Conoce tu código de reto', st2s:'Cuando los dos decís que sí, quien te ha escaneado lo escribe para que el reto cuente. Está más abajo, en tu camiseta.', st2b:'Enséñamelo',
+       st2:'Crea tu firma de estrellas', st2s:'Una forma secreta que dibujas en su móvil cuando los dos decís que sí a un reto, para que cuente. Está más abajo, en tu camiseta.', st2b:'Enséñamelo',
        st3:'Prueba tu camiseta', st3s:'Abre tu propia página de escaneo y saca un reto, para ver lo que ve la gente.', st3b:'Abrir mi página',
        st4:'Sal con ella', st4s:'Se marca solo la primera vez que alguien te escanee.',
        profP:'Esto es lo que ve la gente cuando escanea cualquiera de tus camisetas.', shirtsH:'Tus camisetas',
@@ -417,14 +433,14 @@ const T = {
        setupDone:'{n} de 4 hechos',
        guideH:'Cómo funciona tu camiseta',
        g:[['Qué pasa cuando alguien te escanea','Llega a tu página, ve tu foto y tu nombre, y saca un reto. Cuando lo acepta, te enseña el móvil y lo hacéis juntos. Todos los retos son opcionales: cualquiera de los dos puede decir que no o sacar otro.'],
-          ['Tu código de reto','Cuando los dos decís que sí a un reto, la otra persona escribe tu código de 4 cifras para sellarlo, antes de hacerlo. Eso es lo que hace que el reto cuente en tu perfil. Si se lo salta, puede escribir el código después para desbloquear tu Instagram. Díselo a la gente con la que de verdad has hecho un reto, y cámbialo cuando quieras.'],
+          ['Tu firma de estrellas','Cuando los dos decís que sí a un reto, dibujas tu forma secreta entre las estrellas de su móvil para sellarlo, antes de hacerlo. Eso es lo que hace que el reto cuente en tu perfil. Si se lo salta, puedes dibujarla después para desbloquear tu Instagram. Cambia la forma cuando quieras, o usa un código de 4 cifras.'],
           ['Modo Salvaje y retos +18','En la página del escaneo hay un interruptor de Modo Salvaje que añade retos más atrevidos. Algunos retos van de bebidas y están marcados +18. El agua siempre vale, nadie tiene que beber.'],
           ['Tus propios retos','Añade todos los retos que quieras, que solo tiene tu camiseta. Se mezclan en la baraja cuando alguien te escanea. Que sean divertidos y seguros para desconocidos.'],
           ['Foto e Instagram','Tu foto sale junto a tu nombre para que sepan a quién buscar. Tu Instagram solo aparece después de un reto completado, y solo si lo activas.'],
           ['Qué decir cuando te pregunten','“Escanéalo, te toca un reto y lo hacemos juntos.” Y ya está. Sonríe, señala tu espalda y deja que la camiseta hable.'],
           ['Si algo no te cuadra','Nunca tienes que hacer un reto. Si alguien te incomoda, vete, y si es grave escríbenos a streetdare.official@gmail.com.']],
        photoAdd:'Añadir foto', photoChange:'Cambiar foto', photoDel:'Quitar', photoUp:'Subiendo…', photoSaved:'Foto guardada. Ya la ven al escanearte.', photoBad:'Esa imagen no ha funcionado. Prueba con un JPG o PNG.',
-       codeH:'Tu código de reto', codeP:'Después de un reto, quien te ha escaneado escribe este código en su móvil, y solo entonces el reto cuenta en tu perfil. Díselo a la gente con la que de verdad has hecho un reto.', newCode:'Crear un código nuevo', codeNew:'Código nuevo listo',
+       codeH:'Tu firma de estrellas', codeP:'Cuando los dos decís que sí a un reto, dibujas esta forma secreta en su móvil. Eso es lo que hace que el reto cuente en tu perfil. Solo tú deberías conocerla.', newCode:'Crear un código nuevo', codeNew:'Código nuevo listo',
        profH:'Tu perfil', nameL:'Nombre', nameS:'Esto es lo que ve quien escanea tu camiseta.', igL:'Instagram (opcional)', igPubL:'Mostrar mi Instagram cuando alguien complete un reto conmigo', igPubN:'Si añades tu Instagram, se muestra automáticamente. Desmárcalo si no quieres que lo vean los demás.', saveProf:'Guardar', saved:'Guardado', badIg:'Ese usuario de Instagram no parece correcto.',
        shownH:'Fotos en tu camiseta', shownP:'Elige hasta 3 fotos de tus noches o de tu móvil. Quien escanee tu camiseta las ve antes de girar un reto.', shownCount:'{n} de 3 elegidas', shownNote:'Elige solo fotos que todas las personas que salen en ellas acepten mostrar a desconocidos. Mientras una foto esté elegida, la ve cualquiera que escanee tu camiseta.', shownGalH:'Tus fotos', shownAdd:'Añadir desde tu móvil', shownAdded:'Añadida a tus fotos ✓', shownEmpty:'Aún no hay fotos. Añade una desde tu móvil o aparecerán aquí cuando alguien escanea tu camiseta y hacéis juntos un reto con foto.', shownFull:'Puedes mostrar 3 como máximo. Quita una primero.', shownWorking:'Guardando…', shownSaved:'Ya está en tu camiseta ✓', shownOff:'Quitada de tu camiseta', shownRm:'Quitar', shownLeft:'Antes', shownRight:'Después', shownOrder:'La foto del hueco 1 es la primera que ve quien escanea. Cambia el orden con las flechas.', shownErr:'No se ha podido guardar. Inténtalo otra vez.',
        accH:'Cuenta', loggedAs:'Has entrado como {e}', logout:'Salir', del2:'Borrar mi cuenta', delConfirm:'¿Borrar tu cuenta? Se borran tus retos propios y la camiseta deja de estar vinculada a ti. No se puede deshacer.', err:'Algo ha fallado. Inténtalo otra vez.' }
@@ -459,6 +475,7 @@ function paint(){
   $('dareBtn').textContent = t('addDare');
   $('pMktL').textContent = t('mktL'); $('pMktN').innerHTML = t('mktN'); $('pRecapL').textContent = t('recapL'); $('pRecapN').textContent = t('recapN');
   $('guide').innerHTML = t('g').map(x => '<details><summary>' + esc(x[0]) + '</summary><p>' + esc(x[1]) + '</p></details>').join('');
+  try{ if (shirt) paintSig(); }catch(e){ /* not set up yet */ }
   $('pCtryL').textContent = t('ctryL'); $('pUserL').textContent = t('userL'); $('pNameL').textContent = t('nameL'); $('pNameS').textContent = t('nameS'); $('pIgL').textContent = t('igL'); $('pIgPubL').textContent = t('igPubL'); $('pIgPubN').textContent = t('igPubN'); $('profBtn').textContent = t('saveProf');
   $('accEmail').textContent = user ? t('loggedAs').replace('{e}', user.email) : '';
   $('logout').textContent = t('logout'); $('delAcc').textContent = t('del2');
@@ -798,7 +815,7 @@ function paintSetup(){
   $('steps').querySelectorAll('[data-do]').forEach(b => b.onclick = () => {
     const d = b.dataset.do;
     if (d === 'photo') return $('photoFile').click();
-    if (d === 'code'){ mark('code'); $('codeVal').scrollIntoView({ behavior:'smooth', block:'center' }); }
+    if (d === 'code'){ mark('code'); $('sigArea').scrollIntoView({ behavior:'smooth', block:'center' }); }
     if (d === 'test') mark('test');
     setTimeout(paintSetup, 400);
   });
@@ -924,26 +941,59 @@ $('ccForm').onsubmit = async e => {
   profile.country = country; profile.country_confirmed = true; $('pCtry').value = country; toast(t('saved')); paint();
 };
 
-/* ===== dare code ===== */
+/* ===== star signature + dare code (15 Dec 2026) =====
+   shirt_codes.code holds either 4 digits or "S:" + the stars in order. The signature is set by
+   drawing it twice; the 4-digit code is still there, folded away, for anyone who prefers it. */
+const SGT = {
+  en:{ set:'Set up my star signature', change:'Change my shape', cur:'Your shape. Only you should know it.', d1:'Draw your secret shape through at least 4 stars', d2:'Draw it once more to confirm', miss:'They didn’t match. Start again.', short:'Connect at least 4 stars', saved:'Star signature saved', cancel:'Cancel', pin:'Use a 4-digit code instead', pinOn:'You’re using the 4-digit code', pinNow:'Now using your 4-digit code' },
+  hu:{ set:'Beállítom a csillagaláírásomat', change:'Új formát rajzolok', cur:'A formád. Csak te ismerd.', d1:'Rajzold meg a titkos formádat legalább 4 csillagon át', d2:'Rajzold meg még egyszer a megerősítéshez', miss:'Nem egyezett. Kezdd újra.', short:'Köss össze legalább 4 csillagot', saved:'Csillagaláírás elmentve', cancel:'Mégse', pin:'Inkább 4 jegyű kódot használok', pinOn:'A 4 jegyű kódot használod', pinNow:'Mostantól a 4 jegyű kódodat használod' },
+  es:{ set:'Crear mi firma de estrellas', change:'Cambiar mi forma', cur:'Tu forma. Solo tú deberías conocerla.', d1:'Dibuja tu forma secreta por al menos 4 estrellas', d2:'Dibújala otra vez para confirmar', miss:'No coinciden. Empieza otra vez.', short:'Une al menos 4 estrellas', saved:'Firma de estrellas guardada', cancel:'Cancelar', pin:'Usar un código de 4 cifras', pinOn:'Estás usando el código de 4 cifras', pinNow:'Ahora usas tu código de 4 cifras' }
+};
+const sgt = k => ((SGT[L] || SGT.en)[k] || SGT.en[k]);
+let curCode = '', sigMini = null, sigBig = null, sigFirst = null;
+function paintSig(){
+  const isSig = window.sdIsSig && sdIsSig(curCode);
+  $('sigCur').hidden = !isSig || !$('sigSet').hidden; $('sigCurT').textContent = sgt('cur');
+  if (isSig){ if (!sigMini) sigMini = sdStarSig($('sigMini'), { mini: true }); sigMini.show(curCode); }
+  $('sigBtn').hidden = !$('sigSet').hidden; $('sigBtn').textContent = isSig ? sgt('change') : sgt('set');
+  $('sigCancel').textContent = sgt('cancel');
+  $('pinSum').textContent = isSig ? sgt('pin') : sgt('pinOn');
+  $('codeVal').textContent = isSig ? '····' : (curCode || '····');
+}
 async function loadCode(){
   const { data } = await sb.from('shirt_codes').select('code').eq('shirt_id', shirt.id).maybeSingle();
-  $('codeVal').textContent = (data && data.code) || '····';
+  curCode = (data && data.code) || '';
   $('codeIn').value = '';
+  paintSig();
 }
+async function saveCode(code, msg){
+  const { error } = await sb.from('shirt_codes').update({ code, updated_at: new Date().toISOString() }).eq('shirt_id', shirt.id);
+  if (error){ toast(t('err')); return false; }
+  curCode = code; paintSig(); toast(msg); return true;
+}
+function sigStart(){
+  sigFirst = null; $('sigSet').hidden = false; $('sigStep').textContent = sgt('d1');
+  if (!sigBig) sigBig = sdStarSig($('sigBig'), { onShort: () => toast(sgt('short')), onDone: async seq => {
+    if (!sigFirst){ sigFirst = seq; sigBig.good(); setTimeout(() => { sigBig.reset(); $('sigStep').textContent = sgt('d2'); }, 500); return; }
+    if (seq !== sigFirst){ sigBig.bad(); sigFirst = null; $('sigStep').textContent = sgt('miss'); setTimeout(() => { $('sigStep').textContent = sgt('d1'); }, 1400); return; }
+    sigBig.good();
+    if (await saveCode('S:' + seq, sgt('saved'))){ setTimeout(() => { $('sigSet').hidden = true; sigBig.reset(); paintSig(); }, 600); }
+    else { sigBig.reset(); sigFirst = null; $('sigStep').textContent = sgt('d1'); }
+  } });
+  sigBig.reset(); paintSig();
+}
+$('sigBtn').onclick = sigStart;
+$('sigCancel').onclick = () => { $('sigSet').hidden = true; sigFirst = null; paintSig(); };
 $('codeIn').oninput = () => { $('codeIn').value = $('codeIn').value.replace(/\D/g, '').slice(0, 4); };
 $('codeForm').onsubmit = async e => {
   e.preventDefault();
   const code = $('codeIn').value;
   if (!/^[0-9]{4}$/.test(code)) return toast(t('codeBad'));
-  const { error } = await sb.from('shirt_codes').update({ code, updated_at: new Date().toISOString() }).eq('shirt_id', shirt.id);
-  if (error) return toast(t('err'));
-  $('codeVal').textContent = code; $('codeIn').value = ''; toast(t('codeSaved'));
+  if (await saveCode(code, sdIsSig(curCode) ? sgt('pinNow') : t('codeSaved'))) $('codeIn').value = '';
 };
-$('newCode').onclick = async () => {
+$('newCode').onclick = () => {
   const code = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
-  const { error } = await sb.from('shirt_codes').update({ code, updated_at: new Date().toISOString() }).eq('shirt_id', shirt.id);
-  if (error) return toast(t('err'));
-  $('codeVal').textContent = code; toast(t('codeNew'));
+  saveCode(code, t('codeNew'));
 };
 
 /* ===== account ===== */

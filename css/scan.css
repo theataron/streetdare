@@ -101,3 +101,28 @@ html.night .teecard small{color:#c9bdb6}
 .sdig b{display:block;font-size:.95rem;line-height:1.25}
 .sdig em{font-style:normal;font-weight:700;font-size:.85rem;background:#fff;color:#1b1412;border-radius:999px;padding:7px 13px}
 #v-hi .idots,#v-how .idots{visibility:hidden}  /* the intro is one screen now, the dots would promise three */
+
+/* first screen with the wearer's dare pictures (15 Dec 2026): smaller round picture, pictures below */
+#v-hi.haspics .ipic{width:138px;height:138px;margin:4px 0 10px}
+#v-hi.haspics h1{margin-bottom:6px}
+.hipics{display:flex;justify-content:center;gap:0;margin:12px auto 2px;height:clamp(104px,20vh,180px);max-width:100%}
+.hipics .ph{height:100%;aspect-ratio:3/4;max-width:31%;background:var(--card);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:6px 6px 14px;box-sizing:border-box;transform:rotate(var(--r));margin:0 -8px}
+.hipics.n1 .ph{aspect-ratio:4/3.2}
+.hipics .ph img{width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion:no-preference){.hipics .ph{animation:hiPop .6s cubic-bezier(.2,.9,.3,1.2) var(--d) both}}
+@keyframes hiPop{from{opacity:0;transform:translateY(24px) rotate(0) scale(.8)}}
+#v-hi .icount{align-self:center;margin:8px 0 0}
+
+/* the star signature on the code screen (15 Dec 2026) */
+.sigmode #codeIn,.sigmode .dialpad,.sigmode #codeBtn{display:none!important}
+.sigbox{width:100%;max-width:320px;margin:6px auto 0;padding:14px 14px 10px;background:var(--card);border:2.5px solid var(--ink);border-radius:26px;box-shadow:5px 5px 0 var(--red);box-sizing:border-box}
+html.night .sigbox{background:#1b1412;border-color:#fbf8ef}
+.sighint{margin:6px 0 0;text-align:center;font:700 .82rem "DM Sans",sans-serif;color:var(--mute)}
+html.night .sighint{color:#c9bdb6}
+.sigmode .wlerr{text-align:center}
+
+/* the analytics question, asked once after "Get a dare", over a dimmed screen (15 Dec 2026) */
+.consentdim{position:fixed;inset:0;z-index:29;background:rgba(10,6,5,.72);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:cdIn .25s ease-out both}
+.consent.raised{bottom:max(18px,env(safe-area-inset-bottom));padding:18px 16px 16px;font-size:.95rem;border:2.5px solid #fbf8ef;box-shadow:5px 5px 0 var(--red);animation:cdUp .35s cubic-bezier(.2,.9,.3,1.15) both}
+.consent.raised button{padding:12px 14px;font-size:.95rem}
+@keyframes cdIn{from{opacity:0}}@keyframes cdUp{from{opacity:0;transform:translateY(30px)}}
