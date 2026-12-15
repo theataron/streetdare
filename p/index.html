@@ -21,12 +21,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://streetdare.com/img/og.png">
 <meta name="theme-color" content="#fbf8ef">
+<link rel="preconnect" href="https://jlnsqerwiwmbqpzzcskf.supabase.co" crossorigin>
+<link rel="dns-prefetch" href="https://jlnsqerwiwmbqpzzcskf.supabase.co">
 <link rel="preload" href="../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css?v=20261209c">
-<link rel="stylesheet" href="../css/scan.css?v=20261211b">
+<link rel="stylesheet" href="../css/scan.css?v=20261215a">
 <script src="../js/night.js"></script>
-<script src="/js/zoom.js?v=20261209b"></script>
-<script src="/js/photo.js?v=20261201"></script>
+<script src="/js/zoom.js?v=20261209b" defer></script>
+<script src="/js/photo.js?v=20261201" defer></script>
 </head>
 <body class="scanpage">
 <div class="wrap">
@@ -158,7 +160,7 @@
     </section>
     <!-- ===== INTRO 3: how it works, as a path ===== -->
     <section class="play intro" id="v-how" hidden>
-      <div class="ibar"><button class="iback" type="button" data-back="why" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="iwho"><span class="imini"><img alt="" hidden><b></b></span><span class="iname"></span></div><div class="idots" aria-hidden="true"><i></i><i></i><i class="on"></i></div></div>
+      <div class="ibar"><button class="iback" type="button" data-back="hi" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="iwho"><span class="imini"><img alt="" hidden><b></b></span><span class="iname"></span></div><div class="idots" aria-hidden="true"><i></i><i></i><i class="on"></i></div></div>
       <h1 class="display left" id="howH"></h1>
       <div class="ipath">
         <svg class="iline" viewBox="0 0 292 372" aria-hidden="true"><defs><mask id="ipm" maskUnits="userSpaceOnUse" x="0" y="0" width="292" height="372"><path class="idraw" d="M232 118 C232 158 40 128 26 196 C16 282 168 272 190 278" pathLength="1"/></mask></defs><path class="idash" d="M232 118 C232 158 40 128 26 196 C16 282 168 272 190 278" mask="url(#ipm)"/><path class="ihead if3" d="M181 270l9 8-10 4"/><circle class="if2" cx="26" cy="196" r="6"/></svg>
@@ -173,7 +175,7 @@
     </section>
     <!-- ===== SPIN ===== -->
     <section class="play" id="v-spin" hidden>
-      <div class="ibar spinbar"><button class="iback" type="button" data-back="how" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+      <div class="ibar spinbar"><button class="iback" type="button" data-back="hi" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
       <button class="mempill" type="button" id="memPill" hidden><i class="mpstar" aria-hidden="true"></i><span><b id="mpH"></b><small id="mpS"></small></span><em aria-hidden="true">›</em></button>
       <a class="kicker" id="mineLink" href="/me/" hidden style="display:block;margin-bottom:10px;color:var(--ink);text-decoration:underline"></a>
       <div class="who">
@@ -194,6 +196,7 @@
         </div>
         <div class="burst" id="burst" aria-hidden="true"></div>
       </div>
+      <p class="proof" id="spProof" hidden></p>
       <div class="how row" id="howRow">
         <div><b>1</b><span data-i18n="how1"></span></div>
         <div><b>2</b><span id="how2"></span></div>
@@ -214,6 +217,7 @@
       <div class="bigcard" id="bigCard">
         <span class="bno" id="shNum"></span><span class="adult" id="shAdult" hidden>18+</span>
         <div class="bigtxt" id="shText"></div>
+        <p class="proof" id="shProof" hidden></p>
         <div class="byline" id="byShow" hidden></div>
         <button class="flip" type="button" id="shFlip"></button>
       </div>
@@ -235,6 +239,7 @@
           <b class="xl" id="xPhotoL"></b>
           <label class="btn xcam" id="xPhotoBtn"><span id="xPhotoBtnT"></span><!-- invisible on top of the button, like the wall's: a hidden input lost the picture on iPhones (9 Dec 2026) --><input type="file" accept="image/*" id="xPhotoIn" aria-labelledby="xPhotoBtnT"></label>
           <div class="xthumb" id="xThumbWrap" hidden><img id="xThumb" alt=""><button type="button" class="btn plain xretake" id="xRetake"></button></div>
+          <a class="xtag" id="xTag" href="https://instagram.com/street.dare" target="_blank" rel="noopener"></a>
         </div>
         <div class="xbox" id="xWinBox" hidden>
           <b class="xl" id="xWinL"></b>
@@ -307,7 +312,7 @@
       <!-- kept for play.js, not shown: Instagram only comes after the goodbye now -->
       <div class="igcard" id="igCard" hidden><img class="igpic" id="igPic" alt="" hidden><h2 class="display" id="igH"></h2><a class="btn igbtn" id="igReveal" target="_blank" rel="noopener"></a></div>
       <div class="rate" id="rateBox" hidden><span class="ratel" id="rateL"></span><div class="stars" id="stars" role="radiogroup"></div></div>
-      <button class="txtlink" type="button" data-story id="doneShirt"></button>
+      <button class="teecard" type="button" data-story id="doneShirt"><img src="/img/shirt-tee.webp?v=2" alt="" width="800" height="788" loading="lazy" data-nozoom><span><b class="display"></b><small></small></span><em aria-hidden="true">›</em></button>
     </section>
 
     <!-- ===== THE MEMORY WALL: name, pictures, a message for tomorrow, then swap Instagrams and say goodbye ===== -->
@@ -343,7 +348,7 @@
       <div class="stack">
         <button class="btn igbtn2 big2" type="button" id="byeSend"><span class="l1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" class="dotf"/></svg><span id="byeSendT"></span></span><span class="l2" id="byeSendS"></span></button>
         <button class="btn" type="button" id="byeAnother"></button>
-        <button class="txtlink" type="button" data-story id="byeShirt"></button>
+        <button class="teecard" type="button" data-story id="byeShirt"><img src="/img/shirt-tee.webp?v=2" alt="" width="800" height="788" loading="lazy" data-nozoom><span><b class="display"></b><small></small></span><em aria-hidden="true">›</em></button>
         <button class="btn plain" type="button" id="byeSkip"></button>
       </div>
     </section>
@@ -370,6 +375,7 @@
         <a class="btn red" id="saveBtn" href="/login/"></a>
         <small class="smallnote" id="saveNote"></small>
       </div>
+      <a class="sdig" id="sdIg" href="https://instagram.com/street.dare" target="_blank" rel="noopener"><span class="sdigi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" class="dotf"/></svg></span><span><small id="sdIgK"></small><b id="sdIgB"></b></span><em id="sdIgBtn"></em></a>
       <button class="btn plain" type="button" id="notNowBtn"></button>
     </section>
 
@@ -466,16 +472,16 @@
     </section>
   </main>
 </div>
-<script src="../js/text.js?v=20261211a"></script>
+<script src="../js/text.js?v=20261215a"></script>
 <script src="../js/copy.js"></script>
 <script src="../js/langpick.js"></script>
 <script src="../js/geo.js"></script>
 <script src="../js/common.js"></script>
 <script src="../js/quests.js"></script>
 <script src="../js/shirts.js"></script>
-<script src="../js/play.js?v=20261211a"></script>
+<script src="../js/play.js?v=20261215a"></script>
 <script src="../js/wordfilter.js"></script>
-<script src="../js/memories.js?v=20261211c"></script>
+<script src="../js/memories.js?v=20261215a"></script>
 <script src="../js/passbar.js"></script>
 <script src="/js/hello.js" defer></script>
 <script src="../js/header.js" defer></script>

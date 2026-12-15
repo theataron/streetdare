@@ -6,13 +6,13 @@
 (function(){
 const MEM = {
   en:{ photoL:'Take the picture for this dare', photoBtn:'Open camera', retake:'Take another', winL:'Who won?', you:'You', hintPhoto:'Take the picture to finish.', hintWin:'Tap who won to finish.', hintAns:'Fill this in to finish.', ansYou:'You',
-       sayBye:'Say goodbye', sayByeS:'and swap Instagrams', doneSub:'You two officially know each other now. Don’t leave without saving it.',
-       mcH:'Your memories with {name}', mcN:'{n} of 4', mcAdd:'Add your part', tDare:'Dare', tPhoto:'Picture', tName:'Name', tMsgT:'Message', shirtLink:'Get my own shirt',
+       sayBye:'Say goodbye', sayByeS:'and swap Instagrams', doneSub:'Now you know each other. Tap a box to fill it in.',
+       mcH:'Your memories with {name}', mcN:'{n} of 4', mcAdd:'Add your part', tDare:'Dare', tPhoto:'Picture', tName:'Name', tMsgT:'Message', shirtLink:'Get your own shirt', shirtS:'With your own QR, people come up to you.', xTag:'Posting it? Tag @street.dare', igK:'STREETDARE on Instagram', igB:'The best dares end up on our page', igBtn:'Follow', picUp:'…',
        byeH:'Your memories with {name}', byeP:'Fill in the gaps. {name} wakes up to this tomorrow.',
        hello:'HELLO my name is', wore:'wore the shirt', wentUp:'came over to say hi', namePh:'+ your name', dareDone:'Dare done ✓',
        tMsg:'Leave {name} a message', tMsgS:'They’ll see it tomorrow morning', msgPh:'You were the best part of my night…',
        addPhoto:'Add pictures', changePhoto:'+ Add more', upErr:'Some pictures didn’t upload. Try again.', sending:'Sending…', launch:'The STREETDARE team can see this while we’re launching.',
-       igL:'Your Instagram', igNote:'Get {name}’s Instagram by giving them yours.', pillH:'Memories with {name} saved', pillS:'Say goodbye and swap Instagrams whenever you want', msgPhD:'A message {name} reads tomorrow', savedD:'Saved ✓ {name} gets it tomorrow morning, even if you lose each other.', addPics:'+ Pictures', igNoteNone:'{name} wakes up to it tomorrow.', waL:'Or leave your WhatsApp',
+       igL:'Your Instagram', igNote:'Get {name}’s Instagram by giving them yours.', pillH:'Memories with {name} saved', pillS:'Say goodbye and swap Instagrams whenever you want', msgPhD:'A message {name} reads tomorrow', savedD:'Saved ✓ {name} gets it tomorrow.', addPics:'+ Pictures', igNoteNone:'{name} wakes up to it tomorrow.', waL:'Or leave your WhatsApp',
        send:'Swap Instagrams', sendS:'and say goodbye', sendBye:'Say goodbye', sendByeS:'and send it', another:'One more dare with {name}', skip:'Skip, back to my friends',
        errContact:'That Instagram or number doesn’t look right.', errHurt:'Let’s keep it kind 🙏', errNet:'Couldn’t send it. Try again.',
        sentH:'Sent. Nice one.', sentP:'{name} gets it all tomorrow morning.', skipH:'That was a good one', skipP:'Your dare with {name} counts for their shirt.',
@@ -20,13 +20,13 @@ const MEM = {
        noIgK:'{name} GETS YOURS. THEY HAVEN’T ADDED THEIRS YET', connK:'YOU TWO ARE CONNECTED', connBtn:'Follow @{ig}', wantK:'ALMOST THERE', wantBtn:'Add your Instagram', you2:'You',
        saveH:'Keep a copy for yourself', saveP:'Tonight’s pictures and dares, on your own page.', saveBtn:'Save my copy', saveNote:'With Google or email, 20 seconds, no password.', notNow:'Not now' },
   es:{ photoL:'Haz la foto de este reto', photoBtn:'Abrir la cámara', retake:'Hacer otra', winL:'¿Quién ha ganado?', you:'Tú', hintPhoto:'Haz la foto para terminar.', hintWin:'Toca quién ha ganado para terminar.', hintAns:'Rellena esto para terminar.', ansYou:'Tú',
-       sayBye:'Despídete', sayByeS:'e intercambiad Instagram', doneSub:'Oficialmente, ya os conocéis. No te vayas sin guardarlo.',
-       mcH:'Tus recuerdos con {name}', mcN:'{n} de 4', mcAdd:'Añade tu parte', tDare:'Reto', tPhoto:'Foto', tName:'Nombre', tMsgT:'Mensaje', shirtLink:'Quiero mi propia camiseta',
+       sayBye:'Despídete', sayByeS:'e intercambiad Instagram', doneSub:'Ya os conocéis. Toca una casilla para rellenarla.',
+       mcH:'Tus recuerdos con {name}', mcN:'{n} de 4', mcAdd:'Añade tu parte', tDare:'Reto', tPhoto:'Foto', tName:'Nombre', tMsgT:'Mensaje', shirtLink:'Consigue tu propia camiseta', shirtS:'Con tu propio QR, la gente viene a ti.', xTag:'¿La subes? Etiqueta a @street.dare', igK:'STREETDARE en Instagram', igB:'Los mejores retos acaban en nuestra página', igBtn:'Seguir', picUp:'…',
        byeH:'Tus recuerdos con {name}', byeP:'Rellena los huecos. {name} se despierta mañana con esto.',
        hello:'HOLA, me llamo', wore:'llevaba la camiseta', wentUp:'se acercó a saludar', namePh:'+ tu nombre', dareDone:'Reto hecho ✓',
        tMsg:'Déjale un mensaje a {name}', tMsgS:'Lo verá mañana por la mañana', msgPh:'Has sido lo mejor de mi noche…',
        addPhoto:'Añadir fotos', changePhoto:'+ Añadir más', upErr:'Algunas fotos no se han subido. Inténtalo otra vez.', sending:'Enviando…', launch:'El equipo de STREETDARE puede ver esto mientras lanzamos.',
-       igL:'Tu Instagram', igNote:'Consigue el Instagram de {name} dándole el tuyo.', pillH:'Recuerdos con {name} guardados', pillS:'Despídete e intercambiad Instagram cuando queráis', msgPhD:'Un mensaje que {name} leerá mañana', savedD:'Guardado ✓ {name} lo recibe mañana por la mañana, aunque os perdáis.', addPics:'+ Fotos', igNoteNone:'{name} se despierta mañana con esto.', waL:'O deja tu WhatsApp',
+       igL:'Tu Instagram', igNote:'Consigue el Instagram de {name} dándole el tuyo.', pillH:'Recuerdos con {name} guardados', pillS:'Despídete e intercambiad Instagram cuando queráis', msgPhD:'Un mensaje que {name} leerá mañana', savedD:'Guardado ✓ {name} lo recibe mañana.', addPics:'+ Fotos', igNoteNone:'{name} se despierta mañana con esto.', waL:'O deja tu WhatsApp',
        send:'Intercambiad Instagram', sendS:'y despídete', sendBye:'Despídete', sendByeS:'y envíalo', another:'Un reto más con {name}', skip:'Saltar, vuelvo con mis amigos',
        errContact:'Ese Instagram o número no parece correcto.', errHurt:'Mejor algo bonito 🙏', errNet:'No se pudo enviar. Inténtalo otra vez.',
        sentH:'Enviado. Bien hecho.', sentP:'{name} lo recibe todo mañana por la mañana.', skipH:'Ha estado genial', skipP:'Vuestro reto cuenta para la camiseta de {name}.',
@@ -34,13 +34,13 @@ const MEM = {
        noIgK:'{name} RECIBE EL TUYO. AÚN NO HA AÑADIDO EL SUYO', connK:'YA ESTÁIS CONECTADOS', connBtn:'Sigue a @{ig}', wantK:'YA CASI', wantBtn:'Añade tu Instagram', you2:'Tú',
        saveH:'Guárdate una copia', saveP:'Las fotos y los retos de esta noche, en tu propia página.', saveBtn:'Guardar mi copia', saveNote:'Con Google o email, 20 segundos, sin contraseña.', notNow:'Ahora no' },
   hu:{ photoL:'Készítsd el a kihíváshoz a fotót', photoBtn:'Kamera megnyitása', retake:'Új fotó', winL:'Ki nyert?', you:'Te', hintPhoto:'A befejezéshez készítsd el a fotót.', hintWin:'A befejezéshez koppints arra, aki nyert.', hintAns:'A befejezéshez töltsd ki.', ansYou:'Te',
-       sayBye:'Köszönj el', sayByeS:'és cseréljetek Instagramot', doneSub:'Mostantól hivatalosan is ismeritek egymást. Ne menj el úgy, hogy nem mented el.',
-       mcH:'Közös emlékeitek: {name}', mcN:'{n} / 4', mcAdd:'Add hozzá a részed', tDare:'Kihívás', tPhoto:'Fotó', tName:'Név', tMsgT:'Üzenet', shirtLink:'Kérem a saját pólómat',
+       sayBye:'Köszönj el', sayByeS:'és cseréljetek Instagramot', doneSub:'Most már ismeritek egymást. Koppints egy mezőre a kitöltéshez.',
+       mcH:'Közös emlékeitek: {name}', mcN:'{n} / 4', mcAdd:'Add hozzá a részed', tDare:'Kihívás', tPhoto:'Fotó', tName:'Név', tMsgT:'Üzenet', shirtLink:'Legyen saját pólód', shirtS:'A saját QR-kódoddal hozzád jönnek oda.', xTag:'Kiteszed? Jelöld be: @street.dare', igK:'STREETDARE az Instagramon', igB:'A legjobb kihívások felkerülnek az oldalunkra', igBtn:'Követés', picUp:'…',
        byeH:'Közös emlékeitek: {name}', byeP:'Töltsd ki a hiányzó részeket. {name} holnap erre ébred.',
        hello:'SZIA, a nevem', wore:'viselte a pólót', wentUp:'odajött köszönni', namePh:'+ a neved', dareDone:'Kihívás teljesítve ✓',
        tMsg:'Hagyj üzenetet neki: {name}', tMsgS:'Holnap reggel látja meg', msgPh:'Te voltál az estém legjobb része…',
        addPhoto:'Fotók hozzáadása', changePhoto:'+ Még több', upErr:'Néhány fotó nem töltődött fel. Próbáld újra.', sending:'Küldés…', launch:'A STREETDARE csapata az indulás alatt ezt is láthatja.',
-       igL:'Az Instagramod', igNote:'Add meg a tiédet, és megkapod {name} Instagramját.', pillH:'Elmentve: emlékek vele: {name}', pillS:'Búcsúzz el és cseréljetek Instagramot, amikor csak akarjátok', msgPhD:'Üzenet, amit {name} holnap olvas', savedD:'Elmentve ✓ {name} holnap reggel megkapja, akkor is, ha elveszítitek egymást.', addPics:'+ Fotók', igNoteNone:'{name} holnap erre ébred.', waL:'Vagy add meg a WhatsAppodat',
+       igL:'Az Instagramod', igNote:'Add meg a tiédet, és megkapod {name} Instagramját.', pillH:'Elmentve: emlékek vele: {name}', pillS:'Búcsúzz el és cseréljetek Instagramot, amikor csak akarjátok', msgPhD:'Üzenet, amit {name} holnap olvas', savedD:'Elmentve ✓ {name} holnap megkapja.', addPics:'+ Fotók', igNoteNone:'{name} holnap erre ébred.', waL:'Vagy add meg a WhatsAppodat',
        send:'Cseréljetek Instagramot', sendS:'és köszönj el', sendBye:'Köszönj el', sendByeS:'és küldd el', another:'Még egy kihívás vele: {name}', skip:'Kihagyom, vissza a barátaimhoz',
        errContact:'Ez az Instagram vagy szám nem tűnik jónak.', errHurt:'Legyen inkább kedves 🙏', errNet:'Nem sikerült elküldeni. Próbáld újra.',
        sentH:'Elküldve. Szép volt.', sentP:'{name} holnap reggel mindent megkap.', skipH:'Ez jó volt', skipP:'A közös kihívásotok beszámít {name} pólójába.',
@@ -101,7 +101,7 @@ function paintExtras(){
   const w = wants(), x = xOf(), box = $('extras');
   box.hidden = !(w.photo || w.win || w.ans);
   $('xPhotoBox').hidden = !w.photo; $('xWinBox').hidden = !w.win; $('xAnsBox').hidden = !w.ans;
-  $('xPhotoL').textContent = m('photoL'); $('xPhotoBtnT').textContent = m('photoBtn'); $('xRetake').textContent = m('retake');
+  $('xPhotoL').textContent = m('photoL'); $('xTag').textContent = m('xTag'); $('xPhotoBtnT').textContent = m('photoBtn'); $('xRetake').textContent = m('retake');
   $('xThumbWrap').hidden = !ex.thumb; $('xPhotoBtn').hidden = !!ex.thumb; if (ex.thumb) $('xThumb').src = ex.thumb;
   $('xWinL').textContent = m('winL'); $('xWinMe').textContent = m('you'); $('xWinThem').textContent = who();
   $('xWinMe').setAttribute('aria-checked', ex.winner === 'scanner'); $('xWinThem').setAttribute('aria-checked', ex.winner === 'owner');
@@ -160,6 +160,8 @@ function afterDone(counted){
   resetExtras();
   paintDone();
 }
+/* "Get your own shirt": a card with the shirt on it, not a grey text link (15 Dec 2026) */
+function paintTee(id){ const c = $(id); if (!c) return; c.querySelector('b').textContent = m('shirtLink'); c.querySelector('small').textContent = m('shirtS'); }
 const canSayBye = () => practice() || enc().dares.length > 0;
 const draft = () => enc().draft || {};
 function saveDraft(){
@@ -174,7 +176,7 @@ function wallState(){
 function paintDone(){
   const can = canSayBye(), card = $('memCard'), leave = $('leaveBtn');
   $('doneSubT').textContent = can ? m('doneSub') : t('doneSub');
-  $('doneShirt').textContent = m('shirtLink');
+  paintTee('doneShirt');
   card.hidden = !can;
   leave.classList.toggle('igbtn2', can); leave.classList.toggle('big', !can); leave.classList.toggle('big2', can);
   if (!can) return;
@@ -191,15 +193,49 @@ function paintDone(){
   nm.placeholder = m('namePh'); mg.placeholder = m('msgPhD');
   $('mcSaved').textContent = (w.name || w.msg) ? m('savedD') : '';
   $('mcAdd').textContent = m('addPics');
+  /* every box is tappable (15 Dec 2026): Picture opens the camera, Name and Message open the keyboard */
   const box = $('mcTiles'); box.textContent = '';
   tiles.forEach(([k, lab], i) => {
-    const s = document.createElement('span'); s.className = 'mct' + (w[k] ? ' on' : '') + (k === 'photo' && w.photo ? ' pic' : '');
+    const pic = k === 'photo';
+    const s = document.createElement(pic ? 'label' : (k === 'dare' ? 'span' : 'button'));
+    if (k !== 'dare' && !pic) s.type = 'button';
+    s.className = 'mct' + (w[k] ? ' on' : '') + (pic && w.photo ? ' pic' : '') + (k !== 'dare' ? ' tap' : '');
     s.style.setProperty('--r', [-3, 2, -2, 3][i] + 'deg');
-    const b = document.createElement('b'); b.textContent = w[k] ? (k === 'photo' ? '' : '✓') : '?';
-    if (k === 'photo' && w.photo){ const src = shots(enc())[0] || (bye.list[0] || {}).thumb || (byeSent(enc())[0] || {}).thumb; if (src){ const im = document.createElement('img'); im.src = src; im.alt = ''; b.appendChild(im); } }
+    const b = document.createElement('b'); b.textContent = w[k] ? (pic ? '' : '✓') : (picBusy && pic ? m('picUp') : '+');
+    if (pic && w.photo){ const src = lastThumb(); if (src){ const im = document.createElement('img'); im.src = src; im.alt = ''; b.appendChild(im); } }
     const l = document.createElement('small'); l.textContent = m(lab);
-    s.appendChild(b); s.appendChild(l); box.appendChild(s);
+    s.appendChild(b); s.appendChild(l);
+    if (pic){ const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true; inp.className = 'mctin'; inp.setAttribute('aria-label', m(lab));
+      inp.addEventListener('change', ev => { const f = [...(ev.target.files || [])]; ev.target.value = ''; picsNow(f); }); s.appendChild(inp); }
+    if (k === 'name') s.onclick = () => { $('mcName').focus(); };
+    if (k === 'msg') s.onclick = () => { $('mcMsg').focus(); };
+    box.appendChild(s);
   });
+}
+const lastThumb = () => { const e = enc(), a = byeSent(e).map(x => x.thumb).filter(Boolean).concat(bye.list.map(x => x.thumb)); return a[a.length - 1] || shots(e)[0] || ''; };
+/* pictures from the Dare complete screen are uploaded right away and added to the encounter
+   (encounter_add_photos works before the goodbye), so they're not lost if nobody says goodbye.
+   Any that fail wait on the wall and go with the goodbye, like before. */
+let picBusy = false;
+async function picsNow(files){
+  if (!files.length) return;
+  const e0 = enc(), room = MAX_PICS - byeSent(e0).length - bye.list.length; if (room <= 0) return;
+  picBusy = true; paintDone();
+  const done = [];
+  for (const f of files.slice(0, room)){
+    let r = null; try{ r = await shrink(f, 1080, .78); }catch(x){ continue; }
+    const path = practice() ? null : await upload(r.blob);
+    if (path) done.push({ photo: path, thumb: r.thumb }); else bye.list.push(r);
+  }
+  if (done.length && !practice()){
+    let ok = false;
+    try{ const res = await fetch(SB.url + '/rest/v1/rpc/encounter_add_photos', { method:'POST', headers:{ apikey: SB.key, 'Content-Type':'application/json' },
+      body: JSON.stringify({ p_shirt: sh(), p_device: deviceId(), p_photos: done.map(x => x.photo) }) }); ok = res.ok && (await res.json()) === 'ok'; }catch(x){}
+    if (ok){ const e = enc(); const prev = byeSent(e); e.bye = Object.assign({}, e.bye || {}, { photos: prev.concat(done).slice(-MAX_PICS) }); encSave(e); }
+    else done.forEach(x => bye.list.push({ blob: null, thumb: x.thumb, path: x.photo }));
+  }
+  picBusy = false; saveDraft(); paintDone();
+  track('done_pics', { n: files.length });
 }
 $('mcAdd').onclick = () => toGoodbye('byeCamBtn');
 ['mcName','mcMsg'].forEach(id => $(id).addEventListener('input', () => {
@@ -299,7 +335,7 @@ function paintBye(){
   $('byeWaL').textContent = m('waL');
   const ig = !!$('byeIg').value.trim();
   $('byeSendT').textContent = ig ? m('send') : m('sendBye'); $('byeSendS').textContent = ig ? m('sendS') : m('sendByeS');
-  $('byeAnother').textContent = m('another'); $('byeShirt').textContent = m('shirtLink'); $('byeSkip').textContent = m('skip');
+  $('byeAnother').textContent = m('another'); paintTee('byeShirt'); $('byeSkip').textContent = m('skip');
 }
 const hasIgOwner = () => typeof hasIg !== 'undefined' && hasIg;
 const filled = () => { const w = wallState(); return (w.name ? 1 : 0) + (w.msg ? 1 : 0) + (bye.list.length ? 1 : 0) + ($('byeIg').value.trim() || $('byeWa').value.trim() ? 1 : 0); };
@@ -332,7 +368,7 @@ async function sendBye(kind){
   if (kind === 'sent' && bye.list.length){
     $('byeSendT').textContent = m('sending');
     for (const x of bye.list){
-      const path = await upload(x.blob);
+      const path = x.path || (x.blob ? await upload(x.blob) : null);
       if (path || practice()){ paths.push(path || 'practice'); sentPics.push({ photo: path || 'practice', thumb: x.thumb }); } else left.push(x);
     }
   }
@@ -403,8 +439,11 @@ function paintSent(){
   $('saveH').textContent = m('saveH'); $('saveP').textContent = m('saveP');
   $('saveBtn').textContent = m('saveBtn'); $('saveBtn').href = saveHref(); $('saveNote').textContent = loggedIn() ? '' : m('saveNote');
   $('notNowBtn').textContent = m('notNow');
+  $('sdIgK').textContent = m('igK'); $('sdIgB').textContent = m('igB'); $('sdIgBtn').textContent = m('igBtn');
 }
 $('sentMore').onclick = () => toGoodbye();
+$('sdIg').addEventListener('click', () => track('brand_ig', { from: 'sent' }));
+$('xTag').addEventListener('click', () => track('brand_ig', { from: 'dare_pic' }));
 $('saveBtn').addEventListener('click', ev => {
   track('save_encounter');
   if (!loggedIn()){ ev.preventDefault(); openKeep(); }

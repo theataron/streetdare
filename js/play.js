@@ -77,32 +77,47 @@ const DECKS = { classic: QUESTS.classic, spicy: QUESTS.devil, shirt: (owner && o
 /* Wild mode adds the bolder dares on top of the Party deck */
 const deck = () => DECKS.classic.concat(DECKS.shirt, $('devil').checked ? DECKS.spicy : []);
 const isAdult = q => !!(q && (q.adult || q[2]));
+/* Two calls, not one (15 Dec 2026, after the first night out): the wearer's name and picture come
+   from a tiny call that is painted the moment it lands; the dare list is the big download and
+   comes on its own. Before, both waited for each other, and on a slow club connection the 4 s
+   timeout could drop the name and picture with the list. The card is also kept for the session,
+   so a reload shows the wearer straight away. */
+const CARD_KEY = () => 'sd_card_' + SHIRT.toLowerCase();
+function useCard(c){
+  if (!c) return;
+  if (c.status === 'off'){ shirtOff(); return; }
+  if (c.status === 'new'){ shirtNew(); return; }
+  /* A shirt can be printed and handed over before anyone has claimed it, and then it has no
+     name yet: it stays on the anonymous card until its owner claims it. */
+  hasIg = !!c.has_ig;
+  const nm = (c.name || '').trim();
+  if (nm) owner = Object.assign({}, owner, { name: nm, ig: c.ig || (owner && owner.ig) || '', photo: c.photo || '' });
+  if (c.photo && /^https:\/\//.test(c.photo)){ const im = new Image(); im.src = c.photo; }
+  applyLang(); paintPhoto(); paintExtras();
+}
+async function loadCard(){
+  const s = demo ? '' : SHIRT.toLowerCase(); if (!s) return;
+  try{ const c = JSON.parse(sessionStorage.getItem(CARD_KEY()) || 'null'); if (c) useCard(c); }catch(e){}
+  for (const ms of [6000, 12000]){
+    try{
+      const r = await sbGet('rpc/shirt_card?p_id=' + encodeURIComponent(s), ms);
+      if (r[0]){ try{ sessionStorage.setItem(CARD_KEY(), JSON.stringify(Object.assign({}, r[0], { ig: '' }))); }catch(e){} useCard(r[0]); }
+      return;
+    }catch(e){ /* slow or asleep: one more try with more time */ }
+  }
+}
 async function loadLiveDecks(){
   const s = demo ? '' : SHIRT.toLowerCase();
   const where = s ? 'or=(deck_id.in.(classic,spicy),shirt_id.eq.' + encodeURIComponent(s) + ')' : 'deck_id=in.(classic,spicy)';
   try{
-    const [rows, shirts] = await Promise.all([
-      sbGet('dares?select=id,deck_id,shirt_id,text_en,text_es,text_hu,adult,extra,needs_photo,label_en,label_es,label_hu,two_fields,also_winner&active=eq.true&' + where + '&order=sort,id'),
-      s ? sbGet('rpc/shirt_card?p_id=' + encodeURIComponent(s)) : Promise.resolve([])
-    ]);
+    const rows = await sbGet('dares?select=id,deck_id,shirt_id,text_en,text_es,text_hu,adult,extra,needs_photo,label_en,label_es,label_hu,two_fields,also_winner&active=eq.true&' + where + '&order=sort,id', 15000);
     const live = { classic: [], spicy: [], shirt: [] };
     rows.forEach(r => { const q = [r.text_en, r.text_es]; q.id = r.id; q.adult = !!r.adult; q.hu = r.text_hu || ''; q.deck = r.shirt_id ? 'shirt' : r.deck_id;
       /* what the dare saves for the memory: a picture, who won, a short answer */
       q.x = { extra: r.extra || 'none', photo: !!r.needs_photo, lab: { en: r.label_en || '', es: r.label_es || '', hu: r.label_hu || '' }, two: !!r.two_fields, win: !!r.also_winner };
       (live[q.deck] || []).push(q); });
-    if (live.classic.length){ DECKS.classic = live.classic; DECKS.spicy = live.spicy.length ? live.spicy : DECKS.spicy; DECKS.shirt = live.shirt; seen = []; }
-    if (shirts[0] && shirts[0].status === 'off'){ shirtOff(); return; }
-    if (shirts[0] && shirts[0].status === 'new'){ shirtNew(); return; }
-    /* A shirt can be printed and handed over before anyone has claimed it, and then it has no
-       name yet. Taking that empty string as a name gave "You just scanned 's shirt" and a
-       sentence with a hole in it, so a nameless shirt stays on the anonymous card until its
-       owner claims it and their name arrives. */
-    if (shirts[0]){
-      hasIg = !!shirts[0].has_ig;
-      const nm = (shirts[0].name || '').trim();
-      if (nm) owner = Object.assign({}, owner, { name: nm, ig: shirts[0].ig || '', photo: shirts[0].photo || '' });
-      applyLang(); paintPhoto(); paintExtras();
-    }
+    /* only swap decks between spins, never under a dare that is already on screen */
+    if (live.classic.length && !spinning){ DECKS.classic = live.classic; DECKS.spicy = live.spicy.length ? live.spicy : DECKS.spicy; DECKS.shirt = live.shirt; seen = []; }
   }catch(e){ /* offline or database asleep: keep the built-in decks */ }
 }
 /* a shirt switched off after reports (fair play): no dares through it */
@@ -273,6 +288,26 @@ function paintDare(){
   if (window.sdPaintPill) window.sdPaintPill();
   paintNum();
   paintBy();
+  paintProof();
+}
+/* what the dare needs as proof, said BEFORE anyone agrees to it (15 Dec 2026, after the first
+   night: people did the dare and only then found out they needed a picture or an answer) */
+const PROOF = {
+  en:{ k:'Proof', photo:'Take a picture together', win:'Say who won', ans:'Write down your answer', ans2:'Write down both answers' },
+  es:{ k:'Prueba', photo:'Haced una foto juntos', win:'Decid quién ha ganado', ans:'Escribe tu respuesta', ans2:'Escribid las dos respuestas' },
+  hu:{ k:'Bizonyíték', photo:'Készítsetek közös fotót', win:'Mondjátok meg, ki nyert', ans:'Írd le a válaszod', ans2:'Írjátok le mindkét választ' }
+};
+const PICON = { photo:'<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/>', win:'<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>', ans:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>' };
+function paintProof(){
+  const x = (current && current.x) || null, P = PROOF[LANG] || PROOF.en, need = [];
+  if (x){ if (x.photo) need.push(['photo', P.photo]); if (x.extra === 'winner' || x.win) need.push(['win', P.win]); if (x.extra === 'answer') need.push(['ans', x.two ? P.ans2 : P.ans]); }
+  ['spProof','shProof'].forEach(id => {
+    const el = $(id); if (!el) return;
+    el.hidden = !need.length; el.textContent = '';
+    if (!need.length) return;
+    const k = document.createElement('small'); k.textContent = P.k; el.appendChild(k);
+    need.forEach(([ic, tx]) => { const s = document.createElement('span'); s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + PICON[ic] + '</svg>'; s.appendChild(document.createTextNode(tx)); el.appendChild(s); });
+  });
 }
 /* dares the wearer wrote themselves carry their name */
 function paintBy(){
@@ -300,7 +335,7 @@ function setReel(text, cls){ const r = $('reel'); r.className = 'reel'; void r.o
 function spin(){
   if (spinning) return; spinning = true;
   $('preSpin').hidden = false; $('postSpin').hidden = true; $('spinBtn').disabled = true;
-  deckReset(); setReel('? ? ?', 'q'); $('howRow').hidden = didDare(); $('adultTag').hidden = true; $('dNum').textContent = '· · ·';
+  deckReset(); setReel('? ? ?', 'q'); $('howRow').hidden = didDare(); $('spProof').hidden = true; $('adultTag').hidden = true; $('dNum').textContent = '· · ·';
   const final = pick();
   /* other dares flick past first, so people see how deep the deck is */
   const others = deckFor().filter(q => q !== final).sort(() => Math.random() - .5);
@@ -349,7 +384,7 @@ const flipTo = () => shLang !== LANG ? LANG : (LANG === 'en' ? 'es' : 'en');
 function paintShow(){
   $('shText').textContent = txtIn(current, shLang);
   $('shText').lang = shLang;
-  $('shAdult').hidden = !isAdult(current); paintBy();
+  $('shAdult').hidden = !isAdult(current); paintBy(); paintProof();
   $('shFlip').textContent = '🌐 ' + LANG_NAME[flipTo()];
 }
 $('showBtn').onclick = () => {
@@ -502,24 +537,24 @@ if (MINE_PREVIEW){
 }
 /* ----- the three intro screens before the spin (29 Nov 2026): who this is, why the shirt, how it works ----- */
 const INTRO = {
-  en:{ hiH:'You just scanned {name}’s shirt', hiHAnon:'You just scanned a STREETDARE shirt', hiP1:'This is {name}.', hiP2:'Open-minded and really down to meet new people, so feel free to go up and say hi.',
-       hiBtn:'How?', skip:'Not your first time? Skip to the dares',
+  en:{ hiH:'You just scanned {name}’s shirt', hiHAnon:'You just scanned a STREETDARE shirt', hiP1:'This is {name}.', hiP2:'Up for meeting new people. Go say hi.',
+       hiBtn:'Get a dare', skip:'How does it work?',
        whyH:'{name} wants to do dares with strangers', whyHAnon:'They want to do dares with strangers', whyP:'That’s what the shirt is for. STREETDARE is a shirt with a game inside: you scan it, get a dare and do it together.',
        nL:'dares done with strangers so far', whyBtn:'How does it work?',
-       howH:'Here’s how it works', s1:'Spin a dare', s1p:'Right here on your phone.', s2:'Go up to {name}', s2Anon:'Go up to them', s2p:'Show them the dare on your screen.',
-       s3:'Do the dare together', s3p:'That’s it.', ag:'Don’t like the dare? Spin again.', agp:'As many times as you want. Either of you can always say no.', howBtn:'Spin a dare' },
-  es:{ hiH:'Acabas de escanear la camiseta de {name}', hiHAnon:'Acabas de escanear una camiseta STREETDARE', hiP1:'Te presentamos a {name}.', hiP2:'Mente abierta y con muchas ganas de conocer gente nueva, así que acércate sin miedo.',
-       hiBtn:'¿Cómo?', skip:'¿No es tu primera vez? Ir directo a los retos',
+       howH:'Here’s how it works', s1:'Spin a dare', s1p:'On your phone.', s2:'Go up to {name}', s2Anon:'Go up to them', s2p:'Show them your screen.',
+       s3:'Do the dare together', s3p:'That’s it.', ag:'Don’t like it? Spin again.', agp:'Either of you can say no.', howBtn:'Spin a dare' },
+  es:{ hiH:'Acabas de escanear la camiseta de {name}', hiHAnon:'Acabas de escanear una camiseta STREETDARE', hiP1:'Te presentamos a {name}.', hiP2:'Con ganas de conocer gente nueva. Ve a saludar.',
+       hiBtn:'Saca un reto', skip:'¿Cómo funciona?',
        whyH:'{name} quiere hacer retos con desconocidos', whyHAnon:'Quiere hacer retos con desconocidos', whyP:'Para eso es la camiseta. STREETDARE es una camiseta con un juego dentro: la escaneas, te sale un reto y lo hacéis juntos.',
        nL:'retos hechos con desconocidos', whyBtn:'¿Cómo funciona?',
-       howH:'Así funciona', s1:'Saca un reto', s1p:'Aquí mismo, en tu móvil.', s2:'Acércate a {name}', s2Anon:'Acércate', s2p:'Enséñale el reto en tu pantalla.',
-       s3:'Haced el reto juntos', s3p:'Y ya está.', ag:'¿No te gusta el reto? Gira otra vez.', agp:'Todas las veces que quieras. Cualquiera de los dos puede decir que no.', howBtn:'Saca un reto' },
-  hu:{ hiH:'Most szkennelted be {name} pólóját', hiHAnon:'Most szkenneltél be egy STREETDARE pólót', hiP1:'Ő itt {name}.', hiP2:'Nyitott, és nagyon szívesen ismerkedik új emberekkel, úgyhogy nyugodtan menj oda hozzá.',
-       hiBtn:'Hogyan?', skip:'Nem először jársz itt? Ugorj a kihívásokhoz',
+       howH:'Así funciona', s1:'Saca un reto', s1p:'En tu móvil.', s2:'Acércate a {name}', s2Anon:'Acércate', s2p:'Enséñale tu pantalla.',
+       s3:'Haced el reto juntos', s3p:'Y ya está.', ag:'¿No te gusta? Gira otra vez.', agp:'Cualquiera puede decir que no.', howBtn:'Saca un reto' },
+  hu:{ hiH:'Most szkennelted be {name} pólóját', hiHAnon:'Most szkenneltél be egy STREETDARE pólót', hiP1:'Ő itt {name}.', hiP2:'Szívesen ismerkedik. Menj, köszönj neki.',
+       hiBtn:'Kérek egy kihívást', skip:'Hogy működik?',
        whyH:'{name} kihívásokat akar csinálni idegenekkel', whyHAnon:'Kihívásokat akar csinálni idegenekkel', whyP:'Ezért hordja a pólót. A STREETDARE egy póló, benne egy játékkal: beszkenneled, kapsz egy kihívást, és együtt megcsináljátok.',
        nL:'kihívás idegenekkel eddig', whyBtn:'Hogy működik?',
-       howH:'Így működik', s1:'Pörgess egy kihívást', s1p:'Itt, a telefonodon.', s2:'Menj oda hozzá', s2Anon:'Menj oda hozzá', s2p:'Mutasd meg neki a kihívást a képernyődön.',
-       s3:'Csináljátok meg együtt', s3p:'Ennyi.', ag:'Nem tetszik a kihívás? Pörgess újra.', agp:'Ahányszor csak akarod. Bármelyikőtök mondhat nemet.', howBtn:'Pörgess egy kihívást' }
+       howH:'Így működik', s1:'Pörgess egy kihívást', s1p:'A telefonodon.', s2:'Menj oda hozzá', s2Anon:'Menj oda hozzá', s2p:'Mutasd meg neki a képernyőd.',
+       s3:'Csináljátok meg együtt', s3p:'Ennyi.', ag:'Nem tetszik? Pörgess újra.', agp:'Bármelyikőtök mondhat nemet.', howBtn:'Pörgess egy kihívást' }
 };
 /* pictures the wearer chose to show (profiles.dare_photos) and their done-dare count, from shirt_intro */
 let intro = { n: 0, photos: [] };
@@ -569,8 +604,10 @@ async function loadIntro(){
   try{ const r = await sbGet('rpc/shirt_intro?p_id=' + encodeURIComponent(SHIRT.toLowerCase()));
     if (r && r[0]){ intro = { n: Number(r[0].dares_done) || 0, photos: Array.isArray(r[0].photos) ? r[0].photos : [] }; paintIntro(); } }catch(e){}
 }
-$('hiBtn').onclick = () => show('why');
-$('hiSkip').onclick = () => show('spin');
+/* 15 Dec 2026: people tapped through everything after the first picture, so the picture screen
+   now goes straight to the dares; how it works is one tap away for whoever wants it */
+$('hiBtn').onclick = () => { show('spin'); if (!current) spin(); };
+$('hiSkip').onclick = () => show('how');
 $('whyBtn').onclick = () => show('how');
 $('howBtn').onclick = () => { show('spin'); if (!current) spin(); };
 document.querySelectorAll('[data-back]').forEach(b => { b.onclick = () => show(b.dataset.back); });
@@ -595,6 +632,7 @@ document.addEventListener('langchange', () => {
   } else $('foundKicker').textContent = t('foundAnon');
   const safeName = who().replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   $('spinSub').innerHTML = (owner && owner.name) ? t('spinSub').replace('{name}', safeName) : t('spinSubAnon');
+  $('spinSub').hidden = true;  /* the 1-2-3 row says it shorter (15 Dec 2026) */
   $('how2').textContent = (owner && owner.name) ? fill('how2') : t('how2Anon');
   $('devNote').textContent = fill('devilNote');
   $('cfTitleH').textContent = (owner && owner.name) ? fill('cfTitleN') : t('cfTitle');
@@ -658,6 +696,7 @@ async function farCheck(){
 
 if (!restoreCur()) show('hi');
 try{ if (!demo && !sessionStorage.getItem('sd_scan')){ sessionStorage.setItem('sd_scan','1'); track('scan'); sbLog('scan'); } }catch(e){}
+loadCard();
 loadLiveDecks();
 loadIntro();
 checkMine();
