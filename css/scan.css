@@ -126,3 +126,12 @@ html.night .sighint{color:#c9bdb6}
 .consent.raised{bottom:max(18px,env(safe-area-inset-bottom));padding:18px 16px 16px;font-size:.95rem;border:2.5px solid #fbf8ef;box-shadow:5px 5px 0 var(--red);animation:cdUp .35s cubic-bezier(.2,.9,.3,1.15) both}
 .consent.raised button{padding:12px 14px;font-size:.95rem}
 @keyframes cdIn{from{opacity:0}}@keyframes cdUp{from{opacity:0;transform:translateY(30px)}}
+
+/* the spin screen breathes (15 Dec 2026, Aron: too crowded) */
+#v-spin .who{margin:6px 0 4px}
+#v-spin .machine{margin:22px 0 28px}
+#v-spin #spProof{margin:0 auto 26px}
+#v-spin .how.row{gap:12px 20px;margin:0 0 28px}
+#v-spin .stack{gap:14px}
+#v-spin .devil{margin:30px 0 6px}
+#v-spin .mempill{margin-bottom:18px}
