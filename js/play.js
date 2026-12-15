@@ -683,6 +683,7 @@ document.addEventListener('langchange', () => {
     $('foundKicker').innerHTML = parts.map(x => x.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';')).join('<button type="button" class="namebtn" id="nameBtn">' + nm + '</button>');
     $('nameBtn').onclick = igTip;
   } else $('foundKicker').textContent = t('foundAnon');
+  $('foundKicker').hidden = true;  /* the first screen already says whose shirt it is (15 Dec 2026) */
   const safeName = who().replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   $('spinSub').innerHTML = (owner && owner.name) ? t('spinSub').replace('{name}', safeName) : t('spinSubAnon');
   $('spinSub').hidden = true;  /* the 1-2-3 row says it shorter (15 Dec 2026) */

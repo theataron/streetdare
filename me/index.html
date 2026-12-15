@@ -272,7 +272,9 @@ html.night .nudge .btn{background:#fff;color:#1b1412}
             <div class="sigset" id="sigSet" hidden><b id="sigStep"></b><div id="sigBig"></div><button class="mini plain" type="button" id="sigCancel"></button></div>
             <button class="mini red" type="button" id="sigBtn"></button>
           </div>
-          <details class="pinalt" id="pinAlt"><summary id="pinSum"></summary>
+          <p class="sub" id="sigOld" hidden style="margin:4px 0 0;font-size:.88rem;text-align:center"></p>
+          <!-- the 4-digit code is gone from here (Aron, 15 Dec: the star signature replaces it). It only stays in the database until the owner draws a shape. -->
+          <details class="pinalt" id="pinAlt" hidden><summary id="pinSum"></summary>
           <div class="code" id="codeVal">····</div>
           <form class="codeedit" id="codeForm">
             <input id="codeIn" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="1234" aria-label="Code">
@@ -373,7 +375,7 @@ const T = {
        setupDone:'{n} of 4 done',
        guideH:'How your shirt works',
        g:[['What happens when someone scans you','They land on your page, see your picture and name, and spin a dare. When they accept it, they show you their phone and you do it together. Every dare is optional: either of you can say no or spin again.'],
-          ['Your star signature','When you both say yes to a dare, you draw your secret shape through the stars on their phone to seal it, before you do it. That is what makes the dare count on your profile. If they skip it, you can still draw it afterwards to unlock your Instagram. You can change your shape whenever you like, or use a 4-digit code instead.'],
+          ['Your star signature','When you both say yes to a dare, you draw your secret shape through the stars on their phone to seal it, before you do it. That is what makes the dare count on your profile. If they skip it, you can still draw it afterwards to unlock your Instagram. You can change your shape whenever you like.'],
           ['Wild mode and 18+ dares','On the scan page there’s a Wild mode switch that adds bolder dares. Some dares are about drinks and are marked 18+. Water always counts, nobody has to drink.'],
           ['Your own dares','Add as many dares as you like that only your shirt has. They’re mixed into the deck when someone scans you. Keep them fun and safe for strangers.'],
           ['Picture and Instagram','Your picture shows next to your name so people know who to look for. Your Instagram only shows after a completed dare, and only if you switch it on.'],
@@ -403,7 +405,7 @@ const T = {
        setupDone:'{n}/4 kész',
        guideH:'Így működik a pólód',
        g:[['Mi történik, amikor valaki beszkennel','Megnyílik az oldalad, látja a fotódat és a nevedet, és pörget egy kihívást. Ha elfogadja, megmutatja neked a telefonját, és együtt megcsináljátok. Minden kihívás önkéntes: bármelyikőtök mondhat nemet, vagy pörgethet újat.'],
-          ['A csillagaláírásod','Amikor mindketten igent mondtatok a kihívásra, a titkos formádat rajzolod meg a csillagokon át az ő telefonján, hogy megpecsételjétek – még mielőtt megcsinálnátok. Ettől kerül fel a kihívás a profilodra. Ha kihagyja, utólag is megrajzolhatod, hogy láthassa az Instagramodat. A formát bármikor megváltoztathatod, vagy használhatsz helyette 4 jegyű kódot.'],
+          ['A csillagaláírásod','Amikor mindketten igent mondtatok a kihívásra, a titkos formádat rajzolod meg a csillagokon át az ő telefonján, hogy megpecsételjétek – még mielőtt megcsinálnátok. Ettől kerül fel a kihívás a profilodra. Ha kihagyja, utólag is megrajzolhatod, hogy láthassa az Instagramodat. A formát bármikor megváltoztathatod.'],
           ['Vad mód és 18+ kihívások','A szkennelési oldalon van egy Vad mód kapcsoló, ami merészebb kihívásokat tesz a pakliba. Néhány kihívás italról szól, ezek 18+ jelölést kapnak. A víz mindig ér, inni senkinek nem kötelező.'],
           ['Saját kihívások','Adj hozzá annyi kihívást, amennyit csak szeretnél, ami csak a te pólódon van. Bekeverjük őket a pakliba, amikor valaki beszkennel. Legyenek viccesek és biztonságosak idegenek számára is.'],
           ['Fotó és Instagram','A fotód a neved mellett jelenik meg, hogy tudják, kit keresnek. Az Instagramod csak egy teljesített kihívás után látszik, és csak ha bekapcsolod.'],
@@ -433,7 +435,7 @@ const T = {
        setupDone:'{n} de 4 hechos',
        guideH:'Cómo funciona tu camiseta',
        g:[['Qué pasa cuando alguien te escanea','Llega a tu página, ve tu foto y tu nombre, y saca un reto. Cuando lo acepta, te enseña el móvil y lo hacéis juntos. Todos los retos son opcionales: cualquiera de los dos puede decir que no o sacar otro.'],
-          ['Tu firma de estrellas','Cuando los dos decís que sí a un reto, dibujas tu forma secreta entre las estrellas de su móvil para sellarlo, antes de hacerlo. Eso es lo que hace que el reto cuente en tu perfil. Si se lo salta, puedes dibujarla después para desbloquear tu Instagram. Cambia la forma cuando quieras, o usa un código de 4 cifras.'],
+          ['Tu firma de estrellas','Cuando los dos decís que sí a un reto, dibujas tu forma secreta entre las estrellas de su móvil para sellarlo, antes de hacerlo. Eso es lo que hace que el reto cuente en tu perfil. Si se lo salta, puedes dibujarla después para desbloquear tu Instagram. Cambia la forma cuando quieras.'],
           ['Modo Salvaje y retos +18','En la página del escaneo hay un interruptor de Modo Salvaje que añade retos más atrevidos. Algunos retos van de bebidas y están marcados +18. El agua siempre vale, nadie tiene que beber.'],
           ['Tus propios retos','Añade todos los retos que quieras, que solo tiene tu camiseta. Se mezclan en la baraja cuando alguien te escanea. Que sean divertidos y seguros para desconocidos.'],
           ['Foto e Instagram','Tu foto sale junto a tu nombre para que sepan a quién buscar. Tu Instagram solo aparece después de un reto completado, y solo si lo activas.'],
@@ -945,9 +947,9 @@ $('ccForm').onsubmit = async e => {
    shirt_codes.code holds either 4 digits or "S:" + the stars in order. The signature is set by
    drawing it twice; the 4-digit code is still there, folded away, for anyone who prefers it. */
 const SGT = {
-  en:{ set:'Set up my star signature', change:'Change my shape', cur:'Your shape. Only you should know it.', d1:'Draw your secret shape through at least 4 stars', d2:'Draw it once more to confirm', miss:'They didn’t match. Start again.', short:'Connect at least 4 stars', saved:'Star signature saved', cancel:'Cancel', pin:'Use a 4-digit code instead', pinOn:'You’re using the 4-digit code', pinNow:'Now using your 4-digit code' },
-  hu:{ set:'Beállítom a csillagaláírásomat', change:'Új formát rajzolok', cur:'A formád. Csak te ismerd.', d1:'Rajzold meg a titkos formádat legalább 4 csillagon át', d2:'Rajzold meg még egyszer a megerősítéshez', miss:'Nem egyezett. Kezdd újra.', short:'Köss össze legalább 4 csillagot', saved:'Csillagaláírás elmentve', cancel:'Mégse', pin:'Inkább 4 jegyű kódot használok', pinOn:'A 4 jegyű kódot használod', pinNow:'Mostantól a 4 jegyű kódodat használod' },
-  es:{ set:'Crear mi firma de estrellas', change:'Cambiar mi forma', cur:'Tu forma. Solo tú deberías conocerla.', d1:'Dibuja tu forma secreta por al menos 4 estrellas', d2:'Dibújala otra vez para confirmar', miss:'No coinciden. Empieza otra vez.', short:'Une al menos 4 estrellas', saved:'Firma de estrellas guardada', cancel:'Cancelar', pin:'Usar un código de 4 cifras', pinOn:'Estás usando el código de 4 cifras', pinNow:'Ahora usas tu código de 4 cifras' }
+  en:{ set:'Set up my star signature', change:'Change my shape', cur:'Your shape. Only you should know it.', d1:'Draw your secret shape through at least 4 stars', d2:'Draw it once more to confirm', miss:'They didn’t match. Start again.', short:'Connect at least 4 stars', saved:'Star signature saved', cancel:'Cancel', pin:'Use a 4-digit code instead', pinOn:'You’re using the 4-digit code', pinNow:'Now using your 4-digit code', old:'Until you draw one, people still type your old code: {c}' },
+  hu:{ set:'Beállítom a csillagaláírásomat', change:'Új formát rajzolok', cur:'A formád. Csak te ismerd.', d1:'Rajzold meg a titkos formádat legalább 4 csillagon át', d2:'Rajzold meg még egyszer a megerősítéshez', miss:'Nem egyezett. Kezdd újra.', short:'Köss össze legalább 4 csillagot', saved:'Csillagaláírás elmentve', cancel:'Mégse', pin:'Inkább 4 jegyű kódot használok', pinOn:'A 4 jegyű kódot használod', pinNow:'Mostantól a 4 jegyű kódodat használod', old:'Amíg nem rajzolsz egyet, a régi kódodat írják be: {c}' },
+  es:{ set:'Crear mi firma de estrellas', change:'Cambiar mi forma', cur:'Tu forma. Solo tú deberías conocerla.', d1:'Dibuja tu forma secreta por al menos 4 estrellas', d2:'Dibújala otra vez para confirmar', miss:'No coinciden. Empieza otra vez.', short:'Une al menos 4 estrellas', saved:'Firma de estrellas guardada', cancel:'Cancelar', pin:'Usar un código de 4 cifras', pinOn:'Estás usando el código de 4 cifras', pinNow:'Ahora usas tu código de 4 cifras', old:'Hasta que dibujes una, siguen escribiendo tu código antiguo: {c}' }
 };
 const sgt = k => ((SGT[L] || SGT.en)[k] || SGT.en[k]);
 let curCode = '', sigMini = null, sigBig = null, sigFirst = null;
@@ -959,6 +961,7 @@ function paintSig(){
   $('sigCancel').textContent = sgt('cancel');
   $('pinSum').textContent = isSig ? sgt('pin') : sgt('pinOn');
   $('codeVal').textContent = isSig ? '····' : (curCode || '····');
+  $('sigOld').hidden = isSig || !curCode || !$('sigSet').hidden; $('sigOld').textContent = sgt('old').replace('{c}', curCode);
 }
 async function loadCode(){
   const { data } = await sb.from('shirt_codes').select('code').eq('shirt_id', shirt.id).maybeSingle();
