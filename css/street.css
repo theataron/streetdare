@@ -72,3 +72,6 @@ body.street #v-done .exits #leaveBtn.stbye{grid-column:1/-1;margin-top:8px;font:
 .stwho .ipic{margin:0;width:112px;height:112px;border-radius:50%;overflow:hidden;border:3px solid var(--ink);background:var(--sky,#e3ebfb);box-shadow:0 5px 0 var(--skyl,#c9d8f7);display:flex;align-items:center;justify-content:center}
 .stwho img{width:100%;height:100%;object-fit:cover}
 .stwho b{font:400 2.6rem "Caprasimo",Georgia,serif;color:var(--blue,#2a5bd7)}
+
+/* while an owner's own scan page is being looked up from "Try a dare", don't flash the demo */
+html.lookingup main{visibility:hidden}

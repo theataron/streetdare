@@ -2,6 +2,24 @@
 const VIEWS = ['hi','why','how','spin','show','accept','confirm','done','bye','sent','thanks','keep'];
 let owner = SHIRTS[SHIRT.toLowerCase()] || null;
 const demo = !SHIRT || SHIRT === 'demo';
+/* "Try a dare" from anywhere (menu, homepage, any page) lands on the demo. An owner who is logged in
+   goes to their OWN scan page instead, so they see what people see when they scan them
+   (Aron, 17 Dec). Nothing is counted there (?mine=1). ?s=demo&deck=street stays the demo. */
+(function ownInsteadOfDemo(){
+  const q = new URLSearchParams(location.search);
+  if (!demo || q.has('deck') || q.get('demo') === '1' || typeof loggedIn !== 'function' || !loggedIn()) return;
+  const go = id => location.replace('/p/?s=' + encodeURIComponent(id) + '&mine=1');
+  let cached = ''; try{ cached = sessionStorage.getItem('sd_myshirt') || ''; }catch(e){}
+  if (cached && cached !== '-') return go(cached);
+  if (cached === '-') return;
+  document.documentElement.classList.add('lookingup');
+  const done = () => document.documentElement.classList.remove('lookingup');
+  setTimeout(done, 2500);
+  sbSession().then(s => s && fetch(SB.url + '/rest/v1/rpc/owner_home', { method:'POST', headers:{ apikey: SB.key, Authorization:'Bearer ' + s.access_token, 'Content-Type':'application/json' }, body:'{}' }))
+    .then(r => r && r.ok ? r.json() : null)
+    .then(h => { if (!h){ done(); return; } const id = (h.shirts && h.shirts[0]) || '-'; try{ sessionStorage.setItem('sd_myshirt', id); }catch(e){} if (id !== '-') go(id); else done(); })
+    .catch(done);
+})();
 let current = null, spinning = false, seen = [];
 
 const who = () => (owner && owner.name) ? owner.name : t('thePerson');
