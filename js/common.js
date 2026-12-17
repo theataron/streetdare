@@ -48,7 +48,8 @@ function paintAccount(){
   const a = ACCT[LANG] || ACCT.en, right = document.querySelector('.top .right'), menu = $('menu');
   if (window.STAGE) return;
   if (right && !$('acctBtn')){ const l = document.createElement('a'); l.id = 'acctBtn'; l.className = 'acct'; right.appendChild(l);  /* far right of the header */ }
-  if (menu && !$('mLogin')){
+  /* only once: mLogin never exists, so the old check let every repaint add a second set of empty rows */
+  if (menu && !$('mPass')){
     /* Everything we add goes above the dark-mode row, so that row stays at the bottom. */
     const foot = menu.querySelector('.nightrow') || menu.querySelector('.foot');
     const mk = id => { const el = document.createElement('a'); el.id = id; el.innerHTML = '<span></span><small></small>'; menu.insertBefore(el, foot); return el; };

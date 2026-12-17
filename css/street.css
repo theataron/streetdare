@@ -49,7 +49,7 @@ body.street .mempill{box-shadow:0 3px 0 var(--skyl)}
 #stIn{font:800 1.2rem "DM Sans",sans-serif;letter-spacing:0}
 .sttext{flex:1;margin:0;font:400 clamp(1.35rem,6.4vw,1.6rem)/1.2 "Caprasimo",Georgia,serif}
 .stchips{display:flex;flex-wrap:wrap;gap:6px}
-.stchips span{display:inline-flex;align-items:center;gap:5px;background:var(--sky,#e3ebfb);color:#1d46ad;border-radius:99px;padding:5px 11px;font-size:.82rem;font-weight:700}
+.stchips span{display:inline-flex;align-items:center;gap:5px;background:var(--sky,#e3ebfb);color:var(--skyt,#1d46ad);border-radius:99px;padding:5px 11px;font-size:.82rem;font-weight:700}
 .stchips svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .stnav{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 16px;font-weight:700;font-size:.95rem;color:var(--blue,#2a5bd7)}
 .stround{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
@@ -75,3 +75,15 @@ body.street #v-done .exits #leaveBtn.stbye{grid-column:1/-1;margin-top:8px;font:
 
 /* while an owner's own scan page is being looked up from "Try a dare", don't flash the demo */
 html.lookingup main{visibility:hidden}
+
+/* ===== Street Deck at night (html.night): same layout, dark cards, blue stays the lead colour ===== */
+html.night body.street{--card:#1e1a19;--sky:#1b2645;--skyl:#2b3f78;--skyt:#a9c1ff;--blush:#1b2645;--redt:#8fb0ff;--blue:#3d6cf0;--red:#3d6cf0;--red-d:#3d6cf0;--sh:0 4px 0 #000}
+html.night body.street .sttimes button,html.night body.street .stsay,html.night body.street .stcard,html.night body.street .stlv,html.night body.street .stround,html.night body.street .stback{border-color:#3a3330}
+html.night body.street .sttimes button{box-shadow:0 4px 0 #000}
+html.night body.street .sttimes button.hl{border-color:var(--blue);box-shadow:0 4px 0 var(--blue)}
+html.night body.street .stnudge,html.night body.street .stnav{color:var(--skyt)}
+html.night body.street .sttop span:last-child{color:var(--skyt)}
+html.night body.street .stwho .ipic{border-color:#f3ece3}
+html.night body.street .stwho b{color:var(--skyt)}
+html.night body.street #v-done .exits #leaveBtn.stbye{border-color:#f3ece3}
+html.night body.street .sigbox{--red:#e20000;box-shadow:0 6px 0 #000}
