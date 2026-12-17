@@ -60,8 +60,15 @@
     if (!opt.mini){
       box.style.touchAction = 'none'; svg.style.touchAction = 'none';
       box.style.overscrollBehavior = 'none'; box.style.userSelect = 'none'; box.style.webkitUserSelect = 'none';
-      box.addEventListener('touchstart', e => { if (!locked && e.cancelable) e.preventDefault(); }, { passive:false });
-      box.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive:false });
+      /* the whole card around the stars, padding included, and the touch is followed at document level:
+         a finger that starts on the pad never scrolls or refreshes the page, wherever it moves to */
+      const area = box.closest('.sigbox') || box;
+      area.style.touchAction = 'none'; area.style.overscrollBehavior = 'none';
+      let held = false;
+      area.addEventListener('touchstart', e => { held = true; if (e.cancelable) e.preventDefault(); }, { passive:false });
+      document.addEventListener('touchmove', e => { if (held && e.cancelable) e.preventDefault(); }, { passive:false });
+      const release = () => { held = false; };
+      document.addEventListener('touchend', release, { passive:true }); document.addEventListener('touchcancel', release, { passive:true });
     }
     box.addEventListener('pointerdown', e => {
       if (locked || opt.mini) return; e.preventDefault();
