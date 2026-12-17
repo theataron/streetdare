@@ -513,15 +513,23 @@ function openInfo(text){
 (function myScanPage(){
   const KEY = 'sd_myshirt';
   const mine = () => { try{ return sessionStorage.getItem(KEY) || ''; }catch(e){ return ''; } };
+  const ownHome = s => fetch(SB.url + '/rest/v1/rpc/owner_home', { method:'POST', headers:{ apikey: SB.key, Authorization:'Bearer ' + s.access_token, 'Content-Type':'application/json' }, body:'{}' })
+    .then(r => r.ok ? r.json() : null).then(h => { if (!h) return ''; const id = (h.shirts && h.shirts[0]) || '-'; try{ sessionStorage.setItem(KEY, id); }catch(e){} return id; });
+  const go = id => { location.href = '/p/?s=' + encodeURIComponent(id) + '&mine=1'; };
   document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a[href*="p/?s=demo"]'); const id = mine();
-    if (!a || !id || id === '-') return;
-    e.preventDefault(); location.href = '/p/?s=' + encodeURIComponent(id) + '&mine=1';
+    const a = e.target.closest && e.target.closest('a[href*="p/?s=demo"]'); if (!a) return;
+    const id = mine();
+    if (id && id !== '-'){ e.preventDefault(); return go(id); }
+    /* logged in but the shirt isn't known yet in this tab (new tab, home-screen app, a quick tap):
+       look it up now instead of falling back to the demo (Aron, 17 Dec) */
+    if (id === '-' || typeof loggedIn !== 'function' || !loggedIn()) return;
+    e.preventDefault();
+    const demoHref = a.href;
+    sbSession().then(s => s ? ownHome(s) : '-').then(x => x && x !== '-' ? go(x) : (location.href = demoHref)).catch(() => { location.href = demoHref; });
   }, true);
   if (mine() || typeof loggedIn !== 'function' || !loggedIn()) return;
   setTimeout(() => sbSession().then(s => {
     if (!s) return;
-    return fetch(SB.url + '/rest/v1/rpc/owner_home', { method:'POST', headers:{ apikey: SB.key, Authorization:'Bearer ' + s.access_token, 'Content-Type':'application/json' }, body:'{}' })
-      .then(r => r.ok ? r.json() : null).then(h => { const id = h && h.shirts && h.shirts[0]; try{ sessionStorage.setItem(KEY, id || '-'); }catch(e){} });
+    return ownHome(s);
   }).catch(() => {}), 300);
 })();

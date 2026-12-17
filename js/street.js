@@ -105,6 +105,10 @@
   function paintAll(){
     if (!on) return;
     $('stFirstK').textContent = S('firstK');
+    /* the wearer's own picture and name, so it feels like meeting a person, not a page */
+    const src = owner && owner.photo, ok = !!(src && /^https:\/\/[a-z0-9.-]+\.supabase\.co\//.test(src));
+    $('stPic').hidden = !ok; if (ok){ $('stPic').src = src; $('stPic').alt = who(); }
+    $('stInit').hidden = ok; $('stInit').textContent = (named() ? owner.name.trim()[0] : '?').toUpperCase();
     $('stFirstH').textContent = named() ? nm(S('firstH')) : S('firstHA');
     $('stS1').textContent = named() ? nm(S('s1')) : S('s1A'); $('stS2').textContent = S('s2'); $('stS3').textContent = S('s3');
     $('stNudge').textContent = S('nudge'); $('stTimeQ').textContent = S('timeQ'); $('stFoot').textContent = S('foot');
