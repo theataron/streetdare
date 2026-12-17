@@ -552,7 +552,9 @@ function applyClaimFromUrl(){
 }
 
 async function loadShirts(pick){
-  const { data } = await sb.from('shirts').select('id,name,status,active_deck').eq('owner_id', user.id).order('created_at');
+  let { data, error } = await sb.from('shirts').select('id,name,status,active_deck').eq('owner_id', user.id).order('created_at');
+  /* never lose the shirts over the deck column: without it the shirt simply plays the Party Deck */
+  if (error) ({ data } = await sb.from('shirts').select('id,name,status').eq('owner_id', user.id).order('created_at'));
   shirts = data || [];
   $('p-claim').hidden = !!shirts.length; $('shirtArea').hidden = !shirts.length;
   $('shirtPick').innerHTML = shirts.map(s => '<button data-id="' + esc(s.id) + '">👕 ' + esc(s.id) + '</button>').join('') + '<button type="button" id="claimMore">+ ' + esc(t('addClaim')) + '</button>';
