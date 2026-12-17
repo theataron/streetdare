@@ -113,6 +113,8 @@ let NIGHTS = [];     /* shirt nights, newest first */
 let urls = {};       /* signed picture urls by path */
 let codeShown = false;
 let NAMES = {};      /* the owner's own names for their nights, by night key */
+let ACTIVE = 'classic'; /* the deck playing on the shirt */
+const deckName = () => ACTIVE === 'street' ? t('streetTag') : t('party');
 
 /* ---------- loading ---------- */
 async function load(){
@@ -125,6 +127,8 @@ async function load(){
     sb.from('profiles').select('name,avatar_url,role').eq('id', S.user.id).maybeSingle()
   ]);
   try{ const { data: nn } = await sb.from('night_names').select('night_key,name'); (nn || []).forEach(r => { NAMES[r.night_key] = r.name; }); }catch(e){}
+  /* which deck is playing on the shirt (Street Deck early access, 17 Dec 2026) */
+  try{ const { data: sh } = await sb.from('shirts').select('active_deck').eq('owner_id', S.user.id).order('created_at').limit(1); ACTIVE = (sh && sh[0] && sh[0].active_deck) || 'classic'; }catch(e){}
   D = { home: h.data || null, mine: m.data || [], pass: p.data || [], prof: pr.data || {} };
   if (params.get('admin') !== null && D.prof.role === 'admin'){
     const { data } = await sb.rpc('admin_encounters', { p_shirt: params.get('admin') || null });
@@ -275,7 +279,7 @@ function renderOwner(app){
   if (!live && (hr >= 17 || hr < 3)){
     const ph = !!(D.prof && D.prof.avatar_url);
     html += '<section class="going"><h2 class="display">' + esc(t('goingH')) + '</h2><p>' + esc(t('goingP')) + '</p>' +
-      '<a class="gorow dark" href="/me/#s-decks"><span>' + esc(t('deck')) + '</span><b>' + esc(t('party')) + ' →</b></a>' +
+      '<a class="gorow dark" href="/me/#s-decks"><span>' + esc(t('deck')) + '</span><b>' + esc(deckName()) + ' →</b></a>' +
       '<a class="gorow" href="/me/"><span>' + esc(t('photo')) + '</span><b>' + esc(ph ? t('photoOk') : t('photoAdd')) + '</b></a></section>';
   }
   html += skyHtml();
@@ -294,7 +298,7 @@ function liveCard(n, h){
   let s = h.code ? '<div class="codecard"><small>' + esc(t('yourCode')) + '</small><div class="coderow"><b class="display' + (codeShown ? '' : ' masked') + '">' + esc(codeShown ? h.code : '••••') + '</b>' +
     '<button type="button" class="eyebtn" id="eyeBtn" aria-pressed="' + codeShown + '" aria-label="' + esc(codeShown ? t('hideCode') : t('showCode')) + '">' + EYE + '</button></div><span>' + esc(codeShown ? t('codeP') : t('codeTap')) + '</span></div>' : '';
   s += '<section class="livecard">' + stars() + '<div class="livek"><i class="dot"></i>' + esc(t('live')) + '</div><h1 class="display">' + esc(nightName(n)) + '</h1>' +
-    '<p>' + esc(t('since', { t: hm(n.start), deck: t('party') })) + '</p><div class="tiles3">' +
+    '<p>' + esc(t('since', { t: hm(n.start), deck: deckName() })) + '</p><div class="tiles3">' +
     '<div><b class="display y">' + n.people + '</b><span>' + esc(tn('people', n.people)) + '</span></div>' +
     '<div><b class="display">' + n.dares + '</b><span>' + esc(tn('dares', n.dares)) + '</span></div>' +
     '<div><b class="display">' + n.scans + '</b><span>' + esc(tn('scans', n.scans)) + '</span></div></div>' +

@@ -90,6 +90,8 @@ function useCard(c){
   /* A shirt can be printed and handed over before anyone has claimed it, and then it has no
      name yet: it stays on the anonymous card until its owner claims it. */
   hasIg = !!c.has_ig;
+  /* the deck playing on this shirt: the Street Deck has its own look and flow (js/street.js, 17 Dec 2026) */
+  if (window.sdStreetCard) sdStreetCard(c.deck);
   const nm = (c.name || '').trim();
   if (nm) owner = Object.assign({}, owner, { name: nm, ig: c.ig || (owner && owner.ig) || '', photo: c.photo || '' });
   if (c.photo && /^https:\/\//.test(c.photo)){ const im = new Image(); im.src = c.photo; }
@@ -265,6 +267,7 @@ const hasLang = (q, l) => {
 const deckFor = () => { const d = deck().filter(q => hasLang(q, LANG)); return d.length ? d : deck(); };
 /* the card says which deck the dare is from and its number in that deck, like the Instagram dare card (11 Dec 2026) */
 function dareLabel(q){
+  if (q && q.deck === 'street' && window.sdStreetLabel) return sdStreetLabel(q);
   if (q && q.deck === 'shirt') return { deck: '', num: '' };
   const wild = !!(q && (q.deck === 'spicy' || DECKS.spicy.includes(q)));
   const list = wild ? DECKS.spicy : DECKS.classic;
