@@ -39,7 +39,7 @@ body.street .mempill{box-shadow:0 3px 0 var(--skyl)}
 .ststack{position:relative;min-height:300px;margin:0 0 14px}
 .stback{position:absolute;inset:16px 12px 0;border:2.5px solid var(--ink);border-radius:26px;background:var(--sky,#e3ebfb);transform:rotate(5deg)}
 .stback.b1{inset:8px 6px 4px;background:var(--card);transform:rotate(-3deg)}
-.stcard{position:relative;min-height:290px;box-sizing:border-box;background:var(--card);border:2.5px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 var(--skyl,#c9d8f7);padding:20px 22px;display:flex;flex-direction:column;gap:14px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.stcard{position:relative;min-height:290px;box-sizing:border-box;background:var(--card);border:2.5px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 var(--skyl,#c9d8f7);padding:20px 22px;display:flex;flex-direction:column;gap:14px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .stcard.in{animation:stIn .28s cubic-bezier(.2,.9,.3,1.1)}
 @keyframes stIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.stcard.in{animation:none}}
@@ -87,3 +87,6 @@ html.night body.street .stwho .ipic{border-color:#f3ece3}
 html.night body.street .stwho b{color:var(--skyt)}
 html.night body.street #v-done .exits #leaveBtn.stbye{border-color:#f3ece3}
 html.night body.street .sigbox{--red:#e20000;box-shadow:0 6px 0 #000}
+
+/* while swiping cards, the page must not pull-to-refresh or bounce (Aron, 17 Dec) */
+html.stswipe,html.stswipe body{overscroll-behavior:none}

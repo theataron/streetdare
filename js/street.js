@@ -69,6 +69,9 @@
     $('stPrev').onclick = () => next(-1);
     $('stNext').onclick = () => fling(-1);
     bindSwipe($('stCard'));
+    /* no pull-to-refresh or overscroll bounce while the swipe screen is open */
+    const sw = $('v-swipe'), mark = () => document.documentElement.classList.toggle('stswipe', !sw.hidden);
+    new MutationObserver(mark).observe(sw, { attributes:true, attributeFilter:['hidden'] }); mark();
     load();
     paintAll();
     document.addEventListener('langchange', paintAll);
@@ -151,6 +154,8 @@
     setTimeout(() => { c.style.transition = 'none'; c.style.transform = ''; next(1); }, 220);
   }
   function bindSwipe(c){
+    /* the card takes the whole gesture, so the browser never turns a swipe into a refresh or a scroll */
+    c.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive:false });
     let x0 = null, y0 = 0, dx = 0, id = null, horiz = null;
     c.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; dx = 0; horiz = null; id = e.pointerId; c.style.transition = 'none'; });
     c.addEventListener('pointermove', e => {

@@ -59,6 +59,9 @@ html.night #xPhotoBox .btn{color:#1b1412;background:#fbf8ef}
 
 /* tapping the code keys fast must not zoom the page (double-tap zoom off on the scan buttons) */
 #v-confirm,#v-confirm *,.play button,.play .btn,.play label{touch-action:manipulation}
+/* the star signature pad takes the whole gesture (no refresh while drawing) */
+#v-confirm .sigbox,#v-confirm .sigbox *{touch-action:none}
+html:has(#v-confirm:not([hidden])),html:has(#v-confirm:not([hidden])) body{overscroll-behavior:none}
 .dialpad button{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 
 /* ===== 15 Dec 2026, after the first night out ===== */

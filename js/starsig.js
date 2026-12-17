@@ -55,6 +55,14 @@
       }
     }
     function reset(){ seq = []; tip = null; locked = false; box.classList.remove('bad', 'good'); paint(); }
+    /* drawing owns the touch: no scrolling, no pull-to-refresh, no bounce while a finger is on the stars
+       (Aron, 17 Dec: dragging down on the pad refreshed the page). Set inline so no page CSS can undo it. */
+    if (!opt.mini){
+      box.style.touchAction = 'none'; svg.style.touchAction = 'none';
+      box.style.overscrollBehavior = 'none'; box.style.userSelect = 'none'; box.style.webkitUserSelect = 'none';
+      box.addEventListener('touchstart', e => { if (!locked && e.cancelable) e.preventDefault(); }, { passive:false });
+      box.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive:false });
+    }
     box.addEventListener('pointerdown', e => {
       if (locked || opt.mini) return; e.preventDefault();
       reset(); down = true; try{ box.setPointerCapture(e.pointerId); }catch(x){}
