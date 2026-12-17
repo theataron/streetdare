@@ -947,6 +947,8 @@ html.night .a-shirt .qbg{fill:#fff;stroke:#1b1412}
 .xretake{width:auto}
 .xwin{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .xwin .btn{box-shadow:none;padding:13px 10px}
+/* Both / Nobody: a tie is a result too, set smaller under the two names */
+#xWinBoth,#xWinNone{padding:9px 10px;font-size:.9rem;border-width:2px}
 .xhint{font-size:.85rem;color:var(--redt);margin:0;font-weight:700}
 .byebar{display:flex;align-items:center;gap:10px;margin:14px 0 4px}
 .byetrack{flex:1;height:10px;border-radius:99px;background:var(--blush);overflow:hidden}

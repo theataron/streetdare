@@ -22,7 +22,7 @@ const T = {
        nightsH:'Your nights', nightsEmpty:'No nights yet. Wear your shirt out and your first night shows up here.', passTag:'Shirtless night', openFeed:'Open the Group Feed →',
        pm:'{p} people met · {d} dares', launch:'During the launch phase, Aron and the STREETDARE team can see your timeline too.',
        back:'← Home', rename:'Rename', renameQ:'Name this night', done:'Done together ✓', ownDare:'Your own dare', partyTag:'Party Deck', streetTag:'Street Deck', devilTag:'Wild mode',
-       photoDare:'picture dare', private:'What happened here stays between you two.', someone:'Someone', youWon:'You won', theyWon:'{n} won',
+       photoDare:'picture dare', private:'What happened here stays between you two.', someone:'Someone', youWon:'You won', theyWon:'{n} won', bothWon:'You both won', noneWon:'Nobody won this one',
        msgTomorrow:'Message for tomorrow', sealedOne:'A message is waiting for you. It opens tomorrow morning.', noMsg:'{n} said goodbye without leaving a message.',
        addNote:'Add a note', addPhoto:'Add a picture', notePh:'What do you want to remember?', save:'Save', noteSaved:'Saved', photoUp:'Uploading…',
        hide:'Remove this moment', hideQ:'Remove this encounter from your timeline? You can’t undo this.',
@@ -50,7 +50,7 @@ const T = {
        nightsH:'Tus noches', nightsEmpty:'Todavía no hay noches. Sal con tu camiseta y aquí aparecerá la primera.', passTag:'Noche Shirtless', openFeed:'Abrir el Group Feed →',
        pm:'{p} personas · {d} retos', launch:'Durante la fase de lanzamiento, Aron y el equipo de STREETDARE también pueden ver tu línea de tiempo.',
        back:'← Inicio', rename:'Renombrar', renameQ:'Ponle nombre a esta noche', done:'Hecho juntos ✓', ownDare:'Tu propio reto', partyTag:'Party Deck', streetTag:'Street Deck', devilTag:'Modo Salvaje',
-       photoDare:'reto con foto', private:'Lo que pasó aquí queda entre vosotros dos.', someone:'Alguien', youWon:'Ganaste tú', theyWon:'Ganó {n}',
+       photoDare:'reto con foto', private:'Lo que pasó aquí queda entre vosotros dos.', someone:'Alguien', youWon:'Ganaste tú', theyWon:'Ganó {n}', bothWon:'Ganasteis los dos', noneWon:'Esta vez no ganó nadie',
        msgTomorrow:'Mensaje para mañana', sealedOne:'Te espera un mensaje. Se abre mañana por la mañana.', noMsg:'{n} se despidió sin dejar mensaje.',
        addNote:'Añadir una nota', addPhoto:'Añadir una foto', notePh:'¿Qué quieres recordar?', save:'Guardar', noteSaved:'Guardado', photoUp:'Subiendo…',
        hide:'Quitar este momento', hideQ:'¿Quitar este encuentro de tu línea de tiempo? No se puede deshacer.',
@@ -78,7 +78,7 @@ const T = {
        nightsH:'Az estéid', nightsEmpty:'Még nincs egy este sem. Vedd fel a pólódat, és itt jelenik meg az első.', passTag:'Shirtless este', openFeed:'A Group Feed megnyitása →',
        pm:'{p} új ember · {d} kihívás', launch:'Az indulási időszakban Áron és a STREETDARE csapata is láthatja az idővonaladat.',
        back:'← Kezdőlap', rename:'Átnevezés', renameQ:'Adj nevet ennek az estének', done:'Együtt megcsináltátok ✓', ownDare:'A saját kihívásod', partyTag:'Party Deck', streetTag:'Street Deck', devilTag:'Vad mód',
-       photoDare:'fotós kihívás', private:'Ami itt történt, az kettőtök között marad.', someone:'Valaki', youWon:'Te nyertél', theyWon:'{n} nyert',
+       photoDare:'fotós kihívás', private:'Ami itt történt, az kettőtök között marad.', someone:'Valaki', youWon:'Te nyertél', theyWon:'{n} nyert', bothWon:'Mindketten nyertetek', noneWon:'Most senki sem nyert',
        msgTomorrow:'Üzenet holnapra', sealedOne:'Egy üzenet vár rád. Holnap reggel nyílik meg.', noMsg:'{n} üzenet nélkül köszönt el.',
        addNote:'Jegyzet hozzáadása', addPhoto:'Fotó hozzáadása', notePh:'Mire akarsz emlékezni?', save:'Mentés', noteSaved:'Elmentve', photoUp:'Feltöltés…',
        hide:'Pillanat eltávolítása', hideQ:'Eltávolítod ezt a találkozást az idővonaladról? Nem vonható vissza.',
@@ -207,7 +207,7 @@ const dareText = d => (L === 'es' && d.text_es) ? d.text_es : (L === 'hu' && d.t
 const tag = d => d.own ? t('ownDare') : d.deck === 'spicy' ? t('devilTag') : d.deck === 'street' ? t('streetTag') : t('partyTag');
 function answerHtml(d, who, perspective){
   let h = '';
-  if (d.winner){ const youWin = (perspective === 'owner') === (d.winner === 'owner'); h += '<div class="ans"><small>🏆</small><b>' + esc(youWin ? t('youWon') : t('theyWon', { n: who })) + '</b></div>'; }
+  if (d.winner){ const youWin = (perspective === 'owner') === (d.winner === 'owner'); const wt = d.winner === 'both' ? t('bothWon') : d.winner === 'none' ? t('noneWon') : youWin ? t('youWon') : t('theyWon', { n: who }); h += '<div class="ans"><small>🏆</small><b>' + esc(wt) + '</b></div>'; }
   if (d.a1 || d.a2){
     const lab = d['label_' + L] || d.label_en || '';
     let v;

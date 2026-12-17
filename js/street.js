@@ -45,10 +45,17 @@
   const forced = new URLSearchParams(location.search).get('deck') === 'street' && demo;
 
   window.sdStreetCard = deck => { if (deck === 'street' || forced) start(); };
+  /* "Street Deck · 5 min" and the dare's number inside its level. A dare restored after a reload may
+     come back without its level, so every level is searched; with no match the number is left out
+     instead of showing "??" (Aron, 17 Dec). */
   window.sdStreetLabel = q => {
-    const lv = q.level || level, list = dares[lv] || [];
-    let i = list.findIndex(x => x === q || (q.id && x.id === q.id));
-    return { deck: S('deck') + ' · ' + S('lv')[lv - 1], num: t('dareNo') + ' ' + (i >= 0 ? String(i + 1).padStart(2, '0') : '??') };
+    let lv = q.level, i = -1;
+    for (const l of (lv ? [lv] : [1, 2, 3, 4])){
+      i = (dares[l] || []).findIndex(x => x === q || (q.id && x.id == q.id) || (x[0] && x[0] === q[0]));
+      if (i >= 0){ lv = l; break; }
+    }
+    lv = lv || level;
+    return { deck: S('deck') + ' · ' + S('lv')[lv - 1], num: i >= 0 ? t('dareNo') + ' ' + String(i + 1).padStart(2, '0') : S('deck') + ' · ' + S('lv')[lv - 1] };
   };
 
   if (forced) setTimeout(start, 0);
@@ -91,6 +98,7 @@
       dares = d;
     }catch(e){ /* stays on "getting the dares", the arrows try again */ }
     loaded = true; shuffle(); paintSwipe();
+    try{ if (current && current.deck === 'street' && window.paintNum) paintNum(); }catch(e){}
   }
   function shuffle(){
     const n = lvList().length;

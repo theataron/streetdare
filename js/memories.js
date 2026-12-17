@@ -5,7 +5,7 @@
    Loaded after js/play.js and uses its globals (current, verified, owner, who, show, practice …). */
 (function(){
 const MEM = {
-  en:{ photoL:'Take the picture for this dare', photoBtn:'Open camera', retake:'Take another', winL:'Who won?', you:'You', hintPhoto:'Take the picture to finish.', hintWin:'Tap who won to finish.', hintAns:'Fill this in to finish.', ansYou:'You',
+  en:{ photoL:'Take the picture for this dare', photoBtn:'Open camera', retake:'Take another', winL:'Who won?', you:'You', both:'Both of you', none:'Nobody', hintPhoto:'Take the picture to finish.', hintWin:'Tap who won to finish.', hintAns:'Fill this in to finish.', ansYou:'You',
        sayBye:'Say goodbye', sayByeS:'and swap Instagrams', doneSub:'Now you know each other. Tap a box to fill it in.',
        mcH:'Your memories with {name}', mcN:'{n} of 4', mcAdd:'Add your part', tDare:'Dare', tPhoto:'Picture', tName:'Name', tMsgT:'Message', shirtLink:'Get your own shirt', shirtS:'With your own QR, people come up to you.', xTag:'Posting it? Tag @street.dare', igK:'STREETDARE on Instagram', igB:'The best dares end up on our page', igBtn:'Follow', picUp:'…',
        byeH:'Your memories with {name}', byeP:'Fill in the gaps. {name} wakes up to this tomorrow.',
@@ -19,7 +19,7 @@ const MEM = {
        stampA:'Sent ✓', stampB:'LANDS TOMORROW', more:'+ Add something',
        noIgK:'{name} GETS YOURS. THEY HAVEN’T ADDED THEIRS YET', connK:'YOU TWO ARE CONNECTED', connBtn:'Follow @{ig}', wantK:'ALMOST THERE', wantBtn:'Add your Instagram', you2:'You',
        saveH:'Keep a copy for yourself', saveP:'Tonight’s pictures and dares, on your own page.', saveBtn:'Save my copy', saveNote:'With Google or email, 20 seconds, no password.', notNow:'Not now' },
-  es:{ photoL:'Haz la foto de este reto', photoBtn:'Abrir la cámara', retake:'Hacer otra', winL:'¿Quién ha ganado?', you:'Tú', hintPhoto:'Haz la foto para terminar.', hintWin:'Toca quién ha ganado para terminar.', hintAns:'Rellena esto para terminar.', ansYou:'Tú',
+  es:{ photoL:'Haz la foto de este reto', photoBtn:'Abrir la cámara', retake:'Hacer otra', winL:'¿Quién ha ganado?', you:'Tú', both:'Los dos', none:'Nadie', hintPhoto:'Haz la foto para terminar.', hintWin:'Toca quién ha ganado para terminar.', hintAns:'Rellena esto para terminar.', ansYou:'Tú',
        sayBye:'Despídete', sayByeS:'e intercambiad Instagram', doneSub:'Ya os conocéis. Toca una casilla para rellenarla.',
        mcH:'Tus recuerdos con {name}', mcN:'{n} de 4', mcAdd:'Añade tu parte', tDare:'Reto', tPhoto:'Foto', tName:'Nombre', tMsgT:'Mensaje', shirtLink:'Consigue tu propia camiseta', shirtS:'Con tu propio QR, la gente viene a ti.', xTag:'¿La subes? Etiqueta a @street.dare', igK:'STREETDARE en Instagram', igB:'Los mejores retos acaban en nuestra página', igBtn:'Seguir', picUp:'…',
        byeH:'Tus recuerdos con {name}', byeP:'Rellena los huecos. {name} se despierta mañana con esto.',
@@ -33,7 +33,7 @@ const MEM = {
        stampA:'Enviado ✓', stampB:'LLEGA MAÑANA', more:'+ Añadir algo',
        noIgK:'{name} RECIBE EL TUYO. AÚN NO HA AÑADIDO EL SUYO', connK:'YA ESTÁIS CONECTADOS', connBtn:'Sigue a @{ig}', wantK:'YA CASI', wantBtn:'Añade tu Instagram', you2:'Tú',
        saveH:'Guárdate una copia', saveP:'Las fotos y los retos de esta noche, en tu propia página.', saveBtn:'Guardar mi copia', saveNote:'Con Google o email, 20 segundos, sin contraseña.', notNow:'Ahora no' },
-  hu:{ photoL:'Készítsd el a kihíváshoz a fotót', photoBtn:'Kamera megnyitása', retake:'Új fotó', winL:'Ki nyert?', you:'Te', hintPhoto:'A befejezéshez készítsd el a fotót.', hintWin:'A befejezéshez koppints arra, aki nyert.', hintAns:'A befejezéshez töltsd ki.', ansYou:'Te',
+  hu:{ photoL:'Készítsd el a kihíváshoz a fotót', photoBtn:'Kamera megnyitása', retake:'Új fotó', winL:'Ki nyert?', you:'Te', both:'Mindketten', none:'Senki', hintPhoto:'A befejezéshez készítsd el a fotót.', hintWin:'A befejezéshez koppints arra, aki nyert.', hintAns:'A befejezéshez töltsd ki.', ansYou:'Te',
        sayBye:'Köszönj el', sayByeS:'és cseréljetek Instagramot', doneSub:'Most már ismeritek egymást. Koppints egy mezőre a kitöltéshez.',
        mcH:'Közös emlékeitek: {name}', mcN:'{n} / 4', mcAdd:'Add hozzá a részed', tDare:'Kihívás', tPhoto:'Fotó', tName:'Név', tMsgT:'Üzenet', shirtLink:'Legyen saját pólód', shirtS:'A saját QR-kódoddal hozzád jönnek oda.', xTag:'Kiteszed? Jelöld be: @street.dare', igK:'STREETDARE az Instagramon', igB:'A legjobb kihívások felkerülnek az oldalunkra', igBtn:'Követés', picUp:'…',
        byeH:'Közös emlékeitek: {name}', byeP:'Töltsd ki a hiányzó részeket. {name} holnap erre ébred.',
@@ -104,8 +104,10 @@ function paintExtras(){
   $('xPhotoL').textContent = m('photoL'); $('xTag').textContent = m('xTag'); $('xPhotoBtnT').textContent = m('photoBtn'); $('xRetake').textContent = m('retake');
   $('xThumbWrap').hidden = !ex.thumb; $('xPhotoBtn').hidden = !!ex.thumb; if (ex.thumb) $('xThumb').src = ex.thumb;
   $('xWinL').textContent = m('winL'); $('xWinMe').textContent = m('you'); $('xWinThem').textContent = who();
-  $('xWinMe').setAttribute('aria-checked', ex.winner === 'scanner'); $('xWinThem').setAttribute('aria-checked', ex.winner === 'owner');
-  $('xWinMe').classList.toggle('red', ex.winner === 'scanner'); $('xWinThem').classList.toggle('red', ex.winner === 'owner');
+  /* a tie is a real result (both guessed right, or nobody did), so it can be picked too (Aron, 17 Dec) */
+  $('xWinBoth').textContent = m('both'); $('xWinNone').textContent = m('none');
+  [['xWinMe','scanner'],['xWinThem','owner'],['xWinBoth','both'],['xWinNone','none']].forEach(([id, v]) => {
+    $(id).setAttribute('aria-checked', ex.winner === v); $(id).classList.toggle('red', ex.winner === v); });
   const lab = x.lab || {};
   $('xAnsL').textContent = lab[LANG] || lab.en || '';
   $('xA2').hidden = !x.two;
@@ -138,6 +140,8 @@ $('xPhotoIn').addEventListener('input', takeDarePic);
 $('xRetake').onclick = () => $('xPhotoIn').click();
 $('xWinMe').onclick = () => { ex.winner = 'scanner'; paintExtras(); };
 $('xWinThem').onclick = () => { ex.winner = 'owner'; paintExtras(); };
+$('xWinBoth').onclick = () => { ex.winner = 'both'; paintExtras(); };
+$('xWinNone').onclick = () => { ex.winner = 'none'; paintExtras(); };
 $('xA1').oninput = check; $('xA2').oninput = check;
 async function collectExtras(){
   const w = wants(), x = xOf(), out = {};
