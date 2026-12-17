@@ -652,9 +652,22 @@ function paintHiPics(x){
   list.forEach((u, i) => {
     const d = document.createElement('div'), im = document.createElement('img');
     d.className = 'ph'; d.style.setProperty('--r', ['-6deg','3deg','-2deg'][i]); d.style.setProperty('--d', (.35 + i * .15) + 's');
-    im.src = u; im.alt = ''; d.appendChild(im); box.appendChild(d);
+    im.src = u; im.alt = ''; im.onload = fitHiPics; d.appendChild(im); box.appendChild(d);
   });
+  fitHiPics();
 }
+/* 17 Dec (Aron: pictures didn't fill their frames): each frame takes its picture's own shape,
+   portrait or landscape. All frames share one height, picked so the row fits the screen width. */
+function fitHiPics(){
+  const box = $('hiPics'); if (!box || box.hidden) return;
+  const ph = [...box.querySelectorAll('.ph')]; if (!ph.length) return;
+  const ar = ph.map(d => { const i = d.querySelector('img'); const r = i && i.naturalWidth ? i.naturalWidth / i.naturalHeight : .75; return Math.min(1.6, Math.max(.56, r)); });
+  const W = Math.min(box.clientWidth || 340, 360), PAD = 15, OVER = 12 * (ph.length - 1) - 28;
+  const maxH = window.innerHeight < 700 ? 110 : (ph.length === 1 ? 160 : 150);
+  const h = Math.max(70, Math.min(maxH, (W + OVER - PAD * ph.length) / ar.reduce((a, b) => a + b, 0)));
+  ph.forEach((d, i) => { d.style.width = Math.round(h * ar[i] + 15) + 'px'; d.style.aspectRatio = 'auto'; d.querySelector('img').style.height = Math.round(h) + 'px'; });
+}
+window.addEventListener('resize', () => { try{ fitHiPics(); }catch(e){} });
 function paintPics(x){
   const box = $('whyPics'), list = intro.photos.filter(okPic).slice(0, 3);
   box.hidden = !list.length; box.className = 'istack n' + list.length;
